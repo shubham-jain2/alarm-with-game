@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+
+class AppImages{
+
+
+
+  static const String imagesPath = 'assets/images/';
+
+  static const String logo = imagesPath + 'logo.png';
+  static const String ic_stats = imagesPath + 'ic_stats.png';
+  static const String ic_alarm = imagesPath + 'ic_alarm.png';
+  static const String ic_setting = imagesPath + 'ic_setting.png';
+
+
+}
+
+class AppIcons{
+
+
+  static const String iconPath = "assets/icons/";
+
+  static const String alarmActive = iconPath + "ic_alarm_active.png";
+  static const String alarmInactive = iconPath + "ic_alarm_inactive.png";
+  static const String settingActive = iconPath + "ic_setting_active.png";
+  static const String settingInActive = iconPath + "ic_setting_inactive.png";
+  static const String statsActive = iconPath + "ic_stats_active.png";
+  static const String statsInActive = iconPath + "ic_stats_inactive.png";
+
+}
+
