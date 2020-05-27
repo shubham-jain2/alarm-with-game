@@ -1,0 +1,210 @@
+import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/theme.dart';
+import 'package:behend/utils/theme_helper.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class AlarmViewScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColor.appBackgroundColor,
+      child: Padding(
+        padding: EdgeInsets.only(left: 20, right: 20.0),
+        child: ListView(
+
+          children: <Widget>[
+            _getAlarmWidget(context),
+            _getTitle(context),
+            _getAlarmType(context),
+            _getRepeatType(context),
+      _soundSelection(context),
+            _gameSelection(context)
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _getAlarmWidget(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        showTimePicker(context: context, initialTime: TimeOfDay.now());
+      },
+      child: Container(
+        margin: EdgeInsets.only(top: 10.0),
+        alignment: Alignment.center,
+        height: 150,
+        child: Text(
+          "07:00 AM",
+          style: ThemeHelper.subHeadingStyle(context)
+              .copyWith(fontSize: 48.0, fontWeight: FontWeight.bold),
+        ),
+        decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(10.0))),
+      ),
+    );
+  }
+
+  Widget _getTitle(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(top: 16.0),
+      padding: EdgeInsets.only(left: 10.0, right: 10.0),
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.all(Radius.circular(10.0))),
+      height: 50,
+      child: TextField(
+          decoration:  InputDecoration(
+              hintText: " Title",
+              enabledBorder: UnderlineInputBorder(
+                borderSide: BorderSide(color: Colors.transparent),
+              ),
+
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(color: Colors.transparent),
+              ),
+              labelStyle: new TextStyle(color: const Color(0xFF424242)),
+              border: UnderlineInputBorder(
+                  borderSide: new BorderSide(color: Colors.red)))),
+    );
+  }
+
+  Widget _getAlarmType(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(top: 16),
+      height: 50,
+      child: Row(
+
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+
+          Expanded(
+            child: GestureDetector(
+              onTap: (){},
+              child: Container(
+                alignment: Alignment.center,
+                height: 50,
+                child: Text("Reminder", style: ThemeHelper.body1Style(context).copyWith(color: Colors.white),),
+                decoration: BoxDecoration(
+      color: AppColor.primaryColor,
+      borderRadius: BorderRadius.all(Radius.circular(10.0))),
+              ),
+            ),
+          ),
+SizedBox(width: 10,),
+          Expanded(
+            child: GestureDetector(
+              onTap: (){},
+              child: Container(
+                alignment: Alignment.center,
+                height: 50,
+                child: Text("Wake UP", style: ThemeHelper.body1Style(context).copyWith(color: Colors.white),),
+                decoration: BoxDecoration(
+      color: AppColor.primaryColor,
+      borderRadius: BorderRadius.all(Radius.circular(10.0))),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+
+
+  }
+
+  Widget _getRepeatType(BuildContext context) {
+    List<Widget> days  = [];
+    for(int i=0; i<7; i++){
+      days.add(
+        Container(
+          alignment: Alignment.center,
+width: 40,
+          height: 50,
+          child: Text("M"),
+          decoration: BoxDecoration(
+            color: AppColor.primaryColor,
+            borderRadius: BorderRadius.all(Radius.circular(14.0))
+          ),
+
+        )
+      );
+    }
+
+
+    return Container (
+      height: 100,
+margin: EdgeInsets.only(top: 20),
+      child:  Column (
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          ThemeHelper.body1Text(context, "Repeat"),
+         Row(
+           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+           children: days,
+         )
+
+        ],
+      ),
+    );
+
+
+  }
+
+Widget _soundSelection(BuildContext context){
+    return Container(
+      height: 100,
+      margin: EdgeInsets.only(top: 10.0),
+      child: Column (
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          ThemeHelper.body1Text(context, "Sound"),
+          Container(
+            child: ListTile(
+
+             title: Text("Select", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor),),
+              trailing: Icon(Icons.keyboard_arrow_down),
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14.0),
+              color: Colors.white
+            ),
+          )
+
+        ],
+      ),
+    );
+
+}
+
+  Widget _gameSelection(BuildContext context){
+    return Container(
+      height: 100,
+      margin: EdgeInsets.only(top: 10.0),
+      child: Column (
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          ThemeHelper.body1Text(context, "Game"),
+          Container(
+            child: ListTile(
+
+              title: Text("Select", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor),),
+              trailing: Icon(Icons.keyboard_arrow_down),
+            ),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14.0),
+                color: Colors.white
+            ),
+          )
+
+        ],
+      ),
+    );
+
+  }
+
+}

@@ -1,4 +1,4 @@
-import 'package:behend/screen/alaram_screen.dart';
+import 'package:behend/screen/alarm_screen.dart';
 import 'package:behend/screen/setting_screen.dart';
 import 'package:behend/screen/stats_screen.dart';
 import 'package:flutter/cupertino.dart';

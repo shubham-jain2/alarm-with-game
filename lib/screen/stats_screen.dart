@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:charts_flutter/flutter.dart' as charts;
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -94,7 +95,7 @@ class StatsScreen extends StatelessWidget {
                   IconButton(icon: Icon(Icons.arrow_forward_ios))
                 ],
               ),
-              Expanded(child: SimpleBarChart.withSampleData()),
+              Expanded(child: BarChartSample1()),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
 
@@ -115,99 +116,179 @@ class StatsScreen extends StatelessWidget {
 
 }
 
-class SimpleBarChart extends StatelessWidget {
-  final List<charts.Series> seriesList;
-  final bool animate;
+class BarChartSample1 extends StatefulWidget {
 
-  SimpleBarChart(this.seriesList, {this.animate});
 
-  /// Creates a [BarChart] with sample data and no transition.
-  factory SimpleBarChart.withSampleData() {
-    return new SimpleBarChart(
-      _createSampleData(),
-      // Disable animations for image tests.
-      animate: false,
-    );
-  }
+  @override
+  State<StatefulWidget> createState() => BarChartSample1State();
+}
 
-  // EXCLUDE_FROM_GALLERY_DOCS_START
-  // This section is excluded from being copied to the gallery.
-  // It is used for creating random series data to demonstrate animation in
-  // the example app only.
-  factory SimpleBarChart.withRandomData() {
-    return new SimpleBarChart(_createRandomData());
-  }
+class BarChartSample1State extends State<BarChartSample1> {
+  final Color barBackgroundColor = AppColor.primaryColor.withOpacity(0.2);
+  final Duration animDuration = const Duration(milliseconds: 250);
 
-  /// Create random data.
-  static List<charts.Series<OrdinalSales, String>> _createRandomData() {
-    final random = new Random();
+  int touchedIndex;
 
-    final data = [
-      new OrdinalSales('2014', random.nextInt(5)),
-      new OrdinalSales('2015', random.nextInt(5)),
-      new OrdinalSales('2016', random.nextInt(5)),
-      new OrdinalSales('2017', random.nextInt(5)),
-    ];
 
-    return [
-      new charts.Series<OrdinalSales, String>(
-        id: 'Sales',
-        colorFn: (_, __) => charts.MaterialPalette.blue.shadeDefault,
-        domainFn: (OrdinalSales sales, _) => sales.year,
-        measureFn: (OrdinalSales sales, _) => sales.sales,
-        data: data,
-      )
-    ];
-  }
-  // EXCLUDE_FROM_GALLERY_DOCS_END
 
   @override
   Widget build(BuildContext context) {
-    return new charts.BarChart(
-      seriesList,
-      animate: animate,
-      defaultRenderer: charts.BarRendererConfig(
-        // By default, bar renderer will draw rounded bars with a constant
-        // radius of 30.
-        // To not have any rounded corners, use [NoCornerStrategy]
-        // To change the radius of the bars, use [ConstCornerStrategy]
-        fillPattern: charts.FillPatternType.solid,
-          cornerStrategy: const charts.ConstCornerStrategy(30)),
-
+    return AspectRatio(
+      aspectRatio: 1,
+      child: Stack(
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: BarChart(
+                 mainBarData(),
+                swapAnimationDuration: animDuration,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
-  /// Create one series with sample hard coded data.
-  static List<charts.Series<OrdinalSales, String>> _createSampleData() {
-    final data = [
-      OrdinalSales('S', 5),
-      OrdinalSales('M', 4),
-      OrdinalSales('T', 2),
-      OrdinalSales('W', 0),
-      OrdinalSales('T', 3),
-      OrdinalSales('F', 4),
-      OrdinalSales('S', 4),
-
-
-    ];
-
-    return [
-      charts.Series<OrdinalSales, String>(
-        id: 'Sales',
-        colorFn: (_, __) => charts.MaterialPalette.blue.shadeDefault,
-
-        domainFn: (OrdinalSales sales, _) => sales.year,
-        measureFn: (OrdinalSales sales, _) => sales.sales,
-        data: data,
-      )
-    ];
+  BarChartGroupData makeGroupData(
+      int x,
+      double y, {
+        bool isTouched = false,
+        Color barColor = AppColor.primaryColor,
+        double width = 16,
+        List<int> showTooltips = const [],
+      }) {
+    return BarChartGroupData(
+      x: x,
+      barRods: [
+        BarChartRodData(
+          y: isTouched ? y + 1 : y,
+          color: isTouched ? Colors.yellow : barColor,
+          width: width,
+          backDrawRodData: BackgroundBarChartRodData(
+            show: true,
+            y: 5,
+            color: barBackgroundColor,
+          ),
+        ),
+      ],
+      showingTooltipIndicators: showTooltips,
+    );
   }
-}
 
-/// Sample ordinal data type.
-class OrdinalSales {
-  final String year;
-  final int sales;
+  List<BarChartGroupData> showingGroups() => List.generate(7, (i) {
+    switch (i) {
+      case 0:
+        return makeGroupData(0, 2, isTouched: i == touchedIndex);
+      case 1:
+        return makeGroupData(1, 4, isTouched: i == touchedIndex);
+      case 2:
+        return makeGroupData(2, 3, isTouched: i == touchedIndex);
+      case 3:
+        return makeGroupData(3, 5, isTouched: i == touchedIndex);
+      case 4:
+        return makeGroupData(4, 4, isTouched: i == touchedIndex);
+      case 5:
+        return makeGroupData(5, 5, isTouched: i == touchedIndex);
+      case 6:
+        return makeGroupData(6, 3, isTouched: i == touchedIndex);
+      default:
+        return null;
+    }
+  });
 
-  OrdinalSales(this.year, this.sales);
+  BarChartData mainBarData() {
+    return BarChartData(
+      maxY: 5,
+      barTouchData: BarTouchData(
+        touchTooltipData: BarTouchTooltipData(
+            tooltipBgColor: Colors.blueGrey,
+            getTooltipItem: (group, groupIndex, rod, rodIndex) {
+              String weekDay;
+              switch (group.x.toInt()) {
+                case 0:
+                  weekDay = 'Monday';
+                  break;
+                case 1:
+                  weekDay = 'Tuesday';
+                  break;
+                case 2:
+                  weekDay = 'Wednesday';
+                  break;
+                case 3:
+                  weekDay = 'Thursday';
+                  break;
+                case 4:
+                  weekDay = 'Friday';
+                  break;
+                case 5:
+                  weekDay = 'Saturday';
+                  break;
+                case 6:
+                  weekDay = 'Sunday';
+                  break;
+              }
+              return BarTooltipItem(
+                  weekDay + '\n' + (rod.y - 1).toString(), TextStyle(color: Colors.yellow));
+            }),
+        touchCallback: (barTouchResponse) {
+          setState(() {
+            if (barTouchResponse.spot != null &&
+                barTouchResponse.touchInput is! FlPanEnd &&
+                barTouchResponse.touchInput is! FlLongPressEnd) {
+              touchedIndex = barTouchResponse.spot.touchedBarGroupIndex;
+            } else {
+              touchedIndex = -1;
+            }
+          });
+        },
+      ),
+      titlesData: FlTitlesData(
+        show: true,
+        bottomTitles: SideTitles(
+          showTitles: true,
+          textStyle: TextStyle(color: AppColor.appGreyColor, fontWeight: FontWeight.bold, fontSize: 14),
+          margin: 16,
+          getTitles: (double value) {
+            switch (value.toInt()) {
+              case 0:
+                return 'M';
+              case 1:
+                return 'T';
+              case 2:
+                return 'W';
+              case 3:
+                return 'T';
+              case 4:
+                return 'F';
+              case 5:
+                return 'S';
+              case 6:
+                return 'S';
+              default:
+                return '';
+            }
+          },
+        ),
+        leftTitles: SideTitles(
+          showTitles: true,
+          textStyle: TextStyle(color: AppColor.appGreyColor, fontWeight: FontWeight.bold, fontSize: 14),
+          margin: 16,
+          getTitles: (double value) {
+            return value.toString();
+          },
+        ),
+      ),
+      borderData: FlBorderData(
+        show: false,
+      ),
+      barGroups: showingGroups(),
+    );
+  }
+
+
+
+
 }

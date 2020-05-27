@@ -1,3 +1,4 @@
+import 'package:behend/screen/alarm_view_screen.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
@@ -22,6 +23,12 @@ class AlarmScreen extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(bottom: 8.0),
             child: FloatingActionButton(
+              onPressed: (){
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => AlarmViewScreen()),
+                );
+              },
               backgroundColor: AppColor.appYellowColor,
               child: Icon(Icons.add),
             ),
