@@ -28,7 +28,12 @@ class AppIcons{
   static const String statsInActive = iconPath + "ic_stats_inactive.png";
   static const String activeThumbImage = iconPath + "active_thumb_circle.png";
   static const String inactiveThumbImage = iconPath + "inactive_thumb_image.png";
-  static const String vector1 = iconPath + "Vector-1.png";
+  static const String memory_path = iconPath + "memory_path.png";
+  static const String knownColor = iconPath + "known_color.png";
+  static const String easySort = iconPath + "easy_sort.png";
+  static const String smilesForMiles = iconPath + "smiles_for_miles.png";
+  static const String surpriseMe = iconPath + "surprise_me.png";
+
 
 }
 

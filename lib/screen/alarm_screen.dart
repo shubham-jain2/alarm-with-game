@@ -63,7 +63,7 @@ class AlarmScreen extends StatelessWidget {
                               Container(
                                 height: 50,
                                 width: 50,
-                                child: Image.asset(AppIcons.vector1, color: Colors.white,),
+                                child: Image.asset(AppIcons.memory_path, color: Colors.white,),
                                 decoration: BoxDecoration(
                                   shape: BoxShape.rectangle,
                                   color: AppColor.appPinkColor,

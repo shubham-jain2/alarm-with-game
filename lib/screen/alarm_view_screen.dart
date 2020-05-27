@@ -1,3 +1,4 @@
+import 'package:behend/screen/game_selctor_screen.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
@@ -8,19 +9,51 @@ class AlarmViewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColor.appBackgroundColor,
-      child: Padding(
-        padding: EdgeInsets.only(left: 20, right: 20.0),
-        child: ListView(
+      child: Scaffold(
+        backgroundColor: AppColor.appBackgroundColor,
+        appBar: AppBar(
+          iconTheme: IconThemeData(
+            color: AppColor.appGreyColor
+          ),
+          backgroundColor: AppColor.appBackgroundColor,
+          elevation: 0.0,
+          actionsIconTheme: IconThemeData(
+            color: AppColor.primaryColor
+          ),
+          actions: <Widget>[
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: SizedBox(
+                height: 20,
+                width: 80,
+                child: RaisedButton(
+                  elevation: 0.0,
+                  onPressed: () {
 
-          children: <Widget>[
-            _getAlarmWidget(context),
-            _getTitle(context),
-            _getAlarmType(context),
-            _getRepeatType(context),
-      _soundSelection(context),
-            _gameSelection(context)
+                  },
+                  color: AppColor.primaryColor,
+                  child: Text("Save", style: TextStyle(color: Colors.white),),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30.0)
+                  ),
+                ),
+              ),
+            )
           ],
+        ),
+        body: Padding(
+          padding: EdgeInsets.only(left: 20, right: 20.0),
+          child: ListView(
+
+            children: <Widget>[
+              _getAlarmWidget(context),
+              _getTitle(context),
+              _getAlarmType(context),
+              _getRepeatType(context),
+        _soundSelection(context),
+              _gameSelection(context)
+            ],
+          ),
         ),
       ),
     );
@@ -194,6 +227,12 @@ Widget _soundSelection(BuildContext context){
 
               title: Text("Select", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor),),
               trailing: Icon(Icons.keyboard_arrow_down),
+              onTap: (){
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => GameSelectorScreen()),
+                );
+              },
             ),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14.0),
