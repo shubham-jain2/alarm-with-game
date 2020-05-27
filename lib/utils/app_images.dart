@@ -10,6 +10,7 @@ class AppImages{
   static const String ic_stats = imagesPath + 'ic_stats.png';
   static const String ic_alarm = imagesPath + 'ic_alarm.png';
   static const String ic_setting = imagesPath + 'ic_setting.png';
+  static const String crown = imagesPath + 'crown.png';
 
 
 }
@@ -25,6 +26,9 @@ class AppIcons{
   static const String settingInActive = iconPath + "ic_setting_inactive.png";
   static const String statsActive = iconPath + "ic_stats_active.png";
   static const String statsInActive = iconPath + "ic_stats_inactive.png";
+  static const String activeThumbImage = iconPath + "active_thumb_circle.png";
+  static const String inactiveThumbImage = iconPath + "inactive_thumb_image.png";
+  static const String vector1 = iconPath + "Vector-1.png";
 
 }
 

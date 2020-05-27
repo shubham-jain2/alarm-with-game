@@ -18,18 +18,20 @@ class HomeScreen extends StatelessWidget {
                child: Column(
                  children: <Widget>[
                    Center(child: Image.asset(AppImages.logo)),
+                   SizedBox(height: 10.0,),
                    model.child,
                  ],
                ),
              ),
            ), // new
            bottomNavigationBar: BottomNavigationBar(
+             elevation: 0.0,
              onTap: model.setCurrentIndex,
              currentIndex: model.currentIndex, // new
              items: [
                BottomNavigationBarItem(
                  icon: Image.asset(AppIcons.alarmInactive),
-                 activeIcon: Image.asset(AppIcons.alarmInactive),
+                 activeIcon: Image.asset(AppIcons.alarmActive),
                    title: Text("")
                ),
                BottomNavigationBarItem(

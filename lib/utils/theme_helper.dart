@@ -134,7 +134,7 @@ class ThemeHelper {
       Theme.of(context).textTheme.body2.copyWith(
           color: color ?? Theme.of(context).textTheme.body2.color,
           fontWeight: weight,
-          letterSpacing: letterSpacing);
+          letterSpacing: letterSpacing, fontSize: 14.0);
 
   static TextStyle body1Style(BuildContext context,
           {Color color,
@@ -200,16 +200,16 @@ class ThemeHelper {
           {TextStyle style,
           TextAlign textAlign = TextAlign.start,
           int maxLines}) =>
-      Text(text, style: Theme.of(context).textTheme.display3);
+      Text(text, style: TextStyle(fontSize: 26));
 
   static Text heading3Text(context, String text,
           {TextStyle style,
           TextAlign textAlign = TextAlign.start,
           int maxLines}) =>
-      Text(text, style: Theme.of(context).textTheme.display2);
+      Text(text, style: TextStyle(fontSize: 26.0, fontWeight: FontWeight.bold));
 
   static Text heading4Text(context, String text) =>
-      Text(text, style: Theme.of(context).textTheme.display1);
+      Text(text, style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold));
 
   static Text heading5Text(context, String text) =>
       Text(text, style: Theme.of(context).textTheme.headline);
