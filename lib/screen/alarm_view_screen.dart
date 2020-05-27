@@ -1,4 +1,6 @@
 import 'package:behend/screen/game_selctor_screen.dart';
+import 'package:behend/screen/sound_selector_screen.dart';
+import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
@@ -70,8 +72,7 @@ class AlarmViewScreen extends StatelessWidget {
         height: 150,
         child: Text(
           "07:00 AM",
-          style: ThemeHelper.subHeadingStyle(context)
-              .copyWith(fontSize: 48.0, fontWeight: FontWeight.bold),
+          style: AppFont.getCircular48Style(),
         ),
         decoration: BoxDecoration(
             color: Colors.white,
@@ -91,6 +92,7 @@ class AlarmViewScreen extends StatelessWidget {
       child: TextField(
           decoration:  InputDecoration(
               hintText: " Title",
+              hintStyle: AppFont.getRoboto14Style(color: AppColor.appGreyColor),
               enabledBorder: UnderlineInputBorder(
                 borderSide: BorderSide(color: Colors.transparent),
               ),
@@ -173,7 +175,7 @@ margin: EdgeInsets.only(top: 20),
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          ThemeHelper.body1Text(context, "Repeat"),
+          Text("Repeat", style: AppFont.getCircular18Style(),),
          Row(
            mainAxisAlignment: MainAxisAlignment.spaceBetween,
            children: days,
@@ -194,11 +196,15 @@ Widget _soundSelection(BuildContext context){
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          ThemeHelper.body1Text(context, "Sound"),
+        Text("Sound", style: AppFont.getCircular18Style(),),
           Container(
             child: ListTile(
-
-             title: Text("Select", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor),),
+onTap: (){
+  Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => SoundSelectorScreen()));
+},
+             title: Text("Select", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
               trailing: Icon(Icons.keyboard_arrow_down),
             ),
             decoration: BoxDecoration(
@@ -221,11 +227,11 @@ Widget _soundSelection(BuildContext context){
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          ThemeHelper.body1Text(context, "Game"),
+          Text("Game", style: AppFont.getCircular18Style(),),
           Container(
             child: ListTile(
 
-              title: Text("Select", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor),),
+              title: Text("Select", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
               trailing: Icon(Icons.keyboard_arrow_down),
               onTap: (){
                 Navigator.push(

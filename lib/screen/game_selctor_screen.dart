@@ -1,3 +1,4 @@
+import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
@@ -47,8 +48,8 @@ final List<Color> _colors = [
           itemCount: _titles.length,
           itemBuilder: (context, position){
             return ListTile(
-              title: Text(_titles[position], style: ThemeHelper.body1Style(context).copyWith(fontWeight: FontWeight.bold),),
-              subtitle: Text(_subtitles[position], style: ThemeHelper.captionStyle(context).copyWith(color: AppColor.appGreyColor),) ,
+              title: Text(_titles[position], style: AppFont.getCircular18Style(),),
+              subtitle: Text(_subtitles[position], style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),) ,
               leading: Image.asset(_images[position], color: _colors[position],),
 
             );

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
@@ -72,43 +73,45 @@ class StatsScreen extends StatelessWidget {
   }
 
   Widget _getGraph(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.only(left: 20, right: 20.0),
-      width: MediaQuery.of(context).size.height * 0.7,
-      height: MediaQuery.of(context).size.height * 0.6,
-      child: Card(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(15.0))
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(10.0),
-          child: Column(
-            children: <Widget>[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  IconButton(icon: Icon(Icons.arrow_back_ios),),
-                  GestureDetector(
-                    onTap: () {},
-                    child: ThemeHelper.heading4Text(context, "May"),
-                  ),
-                  IconButton(icon: Icon(Icons.arrow_forward_ios))
-                ],
-              ),
-              Expanded(child: BarChartSample1()),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-
-                children: <Widget>[
-                  ThemeHelper.heading4Text(context, "12 Crowns"),
-                  Text("Wake up on time everyday of the week to earn crowns!!", style: ThemeHelper.body2Style(context).copyWith(color: AppColor.appGreyColor), textAlign: TextAlign.center,)
-                ],
-
-              ),
-            ],
+    return SingleChildScrollView(
+      child: Container(
+        padding: EdgeInsets.only(left: 20, right: 20.0),
+        width: MediaQuery.of(context).size.height * 0.7,
+        height: MediaQuery.of(context).size.height * 0.6,
+        child: Card(
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(15.0))
           ),
-        ),
-        ),
+          child: Padding(
+            padding: EdgeInsets.all(10.0),
+            child: Column(
+              children: <Widget>[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    IconButton(icon: Icon(Icons.arrow_back_ios),),
+                    GestureDetector(
+                      onTap: () {},
+                      child: Text("May", style: AppFont.getCircular18Style(),),
+                    ),
+                    IconButton(icon: Icon(Icons.arrow_forward_ios))
+                  ],
+                ),
+                Expanded(child: BarChartSample1()),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+
+                  children: <Widget>[
+                     Text("12 Crowns", style: AppFont.getCircular18Style(),),
+                    Text("Wake up on time everyday of the week to earn crowns!!", style: AppFont.getRoboto14Style(), textAlign: TextAlign.center,)
+                  ],
+
+                ),
+              ],
+            ),
+          ),
+          ),
+      ),
     );
 
 
@@ -133,22 +136,9 @@ class BarChartSample1State extends State<BarChartSample1> {
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 1,
-      child: Stack(
-        children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: BarChart(
-                 mainBarData(),
-                swapAnimationDuration: animDuration,
-              ),
-            ),
-          ),
-        ],
-      ),
+    return BarChart(
+       mainBarData(),
+      swapAnimationDuration: animDuration,
     );
   }
 

@@ -1,3 +1,4 @@
+import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,8 +11,8 @@ class SettingScreen extends StatelessWidget {
       shrinkWrap: true,
       children: <Widget>[
         ListTile (
-          title: ThemeHelper.heading4Text(context, "Alarms"),
-          subtitle: Text("Allow alarms in Do not Disturb mode", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor),),
+          title: Text("Alarms", style: AppFont.getCircular18Style(),),
+          subtitle: Text("Allow alarms in Do not Disturb mode", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
           trailing: Checkbox(
             activeColor: AppColor.primaryColor,
             value: true,
@@ -22,7 +23,7 @@ class SettingScreen extends StatelessWidget {
 
         ),
         ListTile (
-          title: ThemeHelper.heading4Text(context, "Overlay"),
+          title: Text("Overlay", style: AppFont.getCircular18Style(),),
           subtitle: Text("Show upon other apps", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor)),
           trailing: Checkbox(
             activeColor: AppColor.primaryColor,
@@ -35,7 +36,7 @@ class SettingScreen extends StatelessWidget {
 
         ),
         ListTile (
-          title: ThemeHelper.heading4Text(context,"Weekend Streak"),
+          title: Text("Weekend Streak", style: AppFont.getCircular18Style(),),
           trailing: Checkbox(
             activeColor: AppColor.primaryColor,
             focusColor: AppColor.appGreyColor,
@@ -47,7 +48,7 @@ class SettingScreen extends StatelessWidget {
 
         ),
         ListTile (
-          title: ThemeHelper.heading4Text(context, "Colorful Theme"),
+          title: Text("Colorful Theme", style: AppFont.getCircular18Style(),),
 
           trailing: Checkbox(
             activeColor: AppColor.primaryColor,
@@ -59,14 +60,15 @@ class SettingScreen extends StatelessWidget {
 
         ),
         ListTile (
-          title: ThemeHelper.heading4Text(context, "Privacy Policy"),
+          title: Text("Privacy Policy", style: AppFont.getCircular18Style(),)
+
         ),
         ListTile (
-          title: ThemeHelper.heading4Text(context, "Copyright License"),
+          title: Text("Copyright License", style: AppFont.getCircular18Style(),),
         ),
         ListTile (
-          title: ThemeHelper.heading4Text(context, "Contact Us"),
-          subtitle: Text("behendapp@gmail.com", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor)),
+          title:  Text("Contact Us", style: AppFont.getCircular18Style(),),
+          subtitle: Text("behendapp@gmail.com", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
         )
       ],
 

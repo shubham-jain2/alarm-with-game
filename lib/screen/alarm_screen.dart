@@ -1,4 +1,5 @@
 import 'package:behend/screen/alarm_view_screen.dart';
+import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
@@ -75,8 +76,8 @@ class AlarmScreen extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
-                                    ThemeHelper.heading3Text(context, "7:00 AM"),
-                                    Text("Workout reminder", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor),)
+                                     Text("7:00 AM" , style: AppFont.getCircular26Style(), ),
+                                    Text("Workout reminder", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
                                   ],
                                 ),
                               )
@@ -111,11 +112,11 @@ class AlarmScreen extends StatelessWidget {
                   children: <Widget>[
                     Padding(
                       padding: const EdgeInsets.only(left: 10.0),
-                      child: Text("Mon", style: ThemeHelper.body2Style(context).copyWith(color: AppColor.appPinkColor),),
+                      child: Text("Mon", style: AppFont.getRoboto12Style(color: AppColor.appPinkColor),),
                     ),
                     Padding(
                       padding: EdgeInsets.only(left: 10.0),
-                      child: Text("Tue", style: ThemeHelper.body2Style(context).copyWith(color: AppColor.appPinkColor),),
+                      child: Text("Tue", style: AppFont.getRoboto12Style(color: AppColor.appPinkColor),),
                     )
 
                   ],
