@@ -239,7 +239,7 @@ class BarChartSample1State extends State<BarChartSample1> {
         show: true,
         bottomTitles: SideTitles(
           showTitles: true,
-          textStyle: TextStyle(color: AppColor.appGreyColor, fontWeight: FontWeight.bold, fontSize: 14),
+          textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
           getTitles: (double value) {
             switch (value.toInt()) {
@@ -264,10 +264,10 @@ class BarChartSample1State extends State<BarChartSample1> {
         ),
         leftTitles: SideTitles(
           showTitles: true,
-          textStyle: TextStyle(color: AppColor.appGreyColor, fontWeight: FontWeight.bold, fontSize: 14),
+          textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
           getTitles: (double value) {
-            return value.toString();
+            return value.toInt().toString();
           },
         ),
       ),

@@ -1,5 +1,8 @@
 import 'package:behend/provider/home_provider.dart';
+import 'package:behend/utils/app_font.dart';
+import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -15,10 +18,11 @@ class HomeScreen extends StatelessWidget {
          return Scaffold(
            body: SafeArea(
              child: Container(
+               color: AppColor.appBackgroundColor,
                child: Column(
                  children: <Widget>[
                    Center(child: Image.asset(AppImages.logo)),
-                   SizedBox(height: 10.0,),
+                   SizedBox(height: 20.0,),
                    model.child,
                  ],
                ),

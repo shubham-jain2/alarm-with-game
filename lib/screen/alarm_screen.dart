@@ -44,57 +44,61 @@ class AlarmScreen extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 8.0),
       padding: EdgeInsets.only(left: 20, right: 20.0),
       child: Card(
+        clipBehavior: Clip.hardEdge,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(15.0))
+          borderRadius: BorderRadius.all(Radius.circular(14.0))
         ),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(10.0, 10.0, 10.0, 5.0),
+          padding: EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 5.0),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          Row(
-                            children: <Widget>[
-                              Container(
-                                height: 50,
-                                width: 50,
-                                child: Image.asset(AppIcons.memory_path, color: Colors.white,),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.rectangle,
-                                  color: AppColor.appPinkColor,
-                                  borderRadius: BorderRadius.all(Radius.circular(10.0))
+              Padding(
+                padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 18.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            Row(
+                              children: <Widget>[
+                                Container(
+                                  height: 50,
+                                  width: 50,
+                                  child: Image.asset(AppIcons.memory_path, color: Colors.white,),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.rectangle,
+                                    color: AppColor.appPinkColor,
+                                    borderRadius: BorderRadius.all(Radius.circular(14.0))
+                                  ),
                                 ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 16.0),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                     Text("7:00 AM" , style: AppFont.getCircular26Style(), ),
-                                    Text("Workout reminder", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  CupertinoSwitch(
-                    activeColor: AppColor.appPinkColor,
-                    trackColor: AppColor.appBackgroundColor,
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 16.0),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                       Text("7:00 AM" , style: AppFont.getCircular26Style(), ),
+                                      Text("Workout reminder", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    CupertinoSwitch(
+                      activeColor: AppColor.appPinkColor,
+                      trackColor: AppColor.appBackgroundColor,
 
-                    value: true,
-                    onChanged: (value) {},
-                  )
-                ],
+                      value: true,
+                      onChanged: (value) {},
+                    )
+                  ],
+                ),
               ),
               SizedBox(
                 height: 10.0,

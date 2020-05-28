@@ -1,7 +1,7 @@
+
 import 'package:behend/screen/game_selctor_screen.dart';
 import 'package:behend/screen/sound_selector_screen.dart';
 import 'package:behend/utils/app_font.dart';
-import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
 import 'package:flutter/cupertino.dart';
@@ -53,7 +53,10 @@ class AlarmViewScreen extends StatelessWidget {
               _getAlarmType(context),
               _getRepeatType(context),
         _soundSelection(context),
-              _gameSelection(context)
+              _gameSelection(context),
+              SizedBox(
+                height: 50,
+              )
             ],
           ),
         ),
@@ -64,7 +67,25 @@ class AlarmViewScreen extends StatelessWidget {
   Widget _getAlarmWidget(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        showTimePicker(context: context, initialTime: TimeOfDay.now());
+        showTimePicker(
+            context: context, initialTime: TimeOfDay.now(),
+        builder: (BuildContext context, Widget child){
+              return SingleChildScrollView(
+                child: Theme(
+                  child: child,
+                  data: ThemeData(
+                    buttonTheme: ButtonThemeData(textTheme: ButtonTextTheme.accent),
+                    primaryColor: Colors.white,
+
+                      accentColor: AppColor.primaryColor,
+                      splashColor: AppColor.primaryColor,
+                    buttonColor: AppColor.primaryColor,
+
+                  ),
+                ),
+              );
+        }
+        );
       },
       child: Container(
         margin: EdgeInsets.only(top: 10.0),
@@ -101,8 +122,7 @@ class AlarmViewScreen extends StatelessWidget {
                 borderSide: BorderSide(color: Colors.transparent),
               ),
               labelStyle: new TextStyle(color: const Color(0xFF424242)),
-              border: UnderlineInputBorder(
-                  borderSide: new BorderSide(color: Colors.red)))),
+              )),
     );
   }
 
@@ -121,10 +141,10 @@ class AlarmViewScreen extends StatelessWidget {
               child: Container(
                 alignment: Alignment.center,
                 height: 50,
-                child: Text("Reminder", style: ThemeHelper.body1Style(context).copyWith(color: Colors.white),),
+                child: Text("Reminder", style: AppFont.getCircular16Style(color: Colors.white),),
                 decoration: BoxDecoration(
       color: AppColor.primaryColor,
-      borderRadius: BorderRadius.all(Radius.circular(10.0))),
+      borderRadius: BorderRadius.all(Radius.circular(14.0))),
               ),
             ),
           ),
@@ -135,10 +155,10 @@ SizedBox(width: 10,),
               child: Container(
                 alignment: Alignment.center,
                 height: 50,
-                child: Text("Wake UP", style: ThemeHelper.body1Style(context).copyWith(color: Colors.white),),
+                child: Text("Wake Up", style: AppFont.getCircular16Style(color: AppColor.appBlackColor),),
                 decoration: BoxDecoration(
-      color: AppColor.primaryColor,
-      borderRadius: BorderRadius.all(Radius.circular(10.0))),
+      color: Colors.white,
+      borderRadius: BorderRadius.all(Radius.circular(14.0))),
               ),
             ),
           )
@@ -157,7 +177,7 @@ SizedBox(width: 10,),
           alignment: Alignment.center,
 width: 40,
           height: 50,
-          child: Text("M"),
+          child: Text("M", style: AppFont.getRoboto14Style(color: Colors.white, isBold: true),),
           decoration: BoxDecoration(
             color: AppColor.primaryColor,
             borderRadius: BorderRadius.all(Radius.circular(14.0))

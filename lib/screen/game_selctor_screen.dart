@@ -36,7 +36,7 @@ final List<Color> _colors = [
     return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       appBar: AppBar(
-        title: Text("Games", style: ThemeHelper.body1Style(context).copyWith(fontWeight: FontWeight.bold)),
+        title: Text("Games", style: AppFont.getCircular20Style()),
         centerTitle: true,
         backgroundColor: AppColor.appBackgroundColor,
         elevation: 0.0,
@@ -44,17 +44,20 @@ final List<Color> _colors = [
           color: AppColor.appGreyColor
         ),
       ),
-      body: ListView.builder(
-          itemCount: _titles.length,
-          itemBuilder: (context, position){
-            return ListTile(
-              title: Text(_titles[position], style: AppFont.getCircular18Style(),),
-              subtitle: Text(_subtitles[position], style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),) ,
-              leading: Image.asset(_images[position], color: _colors[position],),
+      body: Padding(
+        padding: EdgeInsets.only(top: 20.0),
+        child: ListView.builder(
+            itemCount: _titles.length,
+            itemBuilder: (context, position){
+              return ListTile(
+                title: Text(_titles[position], style: AppFont.getCircular18Style(),),
+                subtitle: Text(_subtitles[position], style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),) ,
+                leading: Image.asset(_images[position], color: _colors[position],),
 
-            );
+              );
 
-          }),
+            }),
+      ),
 
     );
   }

@@ -22,13 +22,25 @@ class AppFont{
 
   }
 
-  static getCircular18Style({Color color}) {
-    return TextStyle(fontFamily: "Circular", fontSize: 18.0, color: color ?? AppColor.appBlackColor);
+  static getCircular18Style({Color color, bool isBold = false}) {
+    return TextStyle(fontFamily: "Circular", fontSize: 18.0,
+        color: color ?? AppColor.appBlackColor,
+        fontWeight: isBold ? FontWeight.bold : FontWeight.normal
+    );
+
   }
 
-  static getRoboto14Style({Color color}) {
-    return TextStyle(fontFamily: "Roboto", fontSize: 14.0, color: color ?? AppColor.appBlackColor);
+  static getCircular16Style({Color color}) {
+    return TextStyle(fontFamily: "Circular", fontSize: 16.0, color: color ?? AppColor.appBlackColor);
   }
+
+  static getRoboto14Style({Color color, bool isBold = false}) {
+    return TextStyle(fontFamily: "Roboto",
+        fontSize: 14.0,
+        color: color ?? AppColor.appBlackColor,
+        fontWeight: isBold ? FontWeight.bold : FontWeight.normal);
+  }
+
 
   static getRoboto12Style({Color color}) {
     return TextStyle(fontFamily: "Roboto", fontSize: 12.0, color: color ?? AppColor.appBlackColor, fontWeight: FontWeight.bold);

@@ -33,6 +33,7 @@ class AppIcons{
   static const String easySort = iconPath + "easy_sort.png";
   static const String smilesForMiles = iconPath + "smiles_for_miles.png";
   static const String surpriseMe = iconPath + "surprise_me.png";
+  static const String music = iconPath + "music.png";
 
 
 }
