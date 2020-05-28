@@ -1,9 +1,11 @@
+import 'package:behend/provider/setting_provider.dart';
+import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
-import 'package:behend/utils/theme_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class GameSelectorScreen extends StatelessWidget {
 final List<String> _titles = ["Memory Path", "Easy Sort", "Smiles for Miles", "Known Color", "Suprise Me"];
@@ -34,29 +36,48 @@ final List<Color> _colors = [
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.appBackgroundColor,
-      appBar: AppBar(
-        title: Text("Games", style: AppFont.getCircular20Style()),
-        centerTitle: true,
-        backgroundColor: AppColor.appBackgroundColor,
-        elevation: 0.0,
-        iconTheme: IconThemeData(
-          color: AppColor.appGreyColor
-        ),
-      ),
-      body: Padding(
-        padding: EdgeInsets.only(top: 20.0),
-        child: ListView.builder(
-            itemCount: _titles.length,
-            itemBuilder: (context, position){
-              return ListTile(
-                title: Text(_titles[position], style: AppFont.getCircular18Style(),),
-                subtitle: Text(_subtitles[position], style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),) ,
-                leading: Image.asset(_images[position], color: _colors[position],),
+      body: Consumer<SettingProvider>(
+        builder: (context, model, child){
+        return Container(
+          decoration: BoxDecoration(
+            gradient: getLinerGradient(model),
+          ),
+          child: Column(
+            children: <Widget>[
+              AppBar(
+                title: Text("Game", style: AppFont.getCircular20Style()),
+                centerTitle: true,
+                backgroundColor: Colors.transparent,
+                elevation: 0.0,
+                iconTheme: IconThemeData(
+                    color: AppColor.appGreyColor
+                ),
+              ),
+              Container(
+                width: MediaQuery.of(context).size.width * 0.9,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14.0),
+                  color: AppColor.appBackgroundColor
+                ),
+                padding: EdgeInsets.only(top: 20.0),
+                child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: _titles.length,
+                    itemBuilder: (context, position){
+                      return ListTile(
+                        title: Text(_titles[position], style: AppFont.getCircular18Style(),),
+                        subtitle: Text(_subtitles[position], style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),) ,
+                        leading: Image.asset(_images[position], color: _colors[position],),
 
-              );
+                      );
 
-            }),
+                    }),
+              ),
+            ],
+          ),
+        );
+        },
+
       ),
 
     );

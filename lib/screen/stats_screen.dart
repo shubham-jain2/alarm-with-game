@@ -6,7 +6,6 @@ import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:charts_flutter/flutter.dart' as charts;
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class StatsScreen extends StatelessWidget {
@@ -54,9 +53,10 @@ class StatsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                 ThemeHelper.heading4Text(context, "12 Crowns"),
+                  Text("12 Crowns", style: AppFont.getCircular18Style(),),
 
-                  Text("Wake up on time everyday of the week to earn crowns!!", style: ThemeHelper.body2Style(context).copyWith(color: AppColor.appGreyColor),)
+
+                  Text("Wake up on time everyday of the week to earn crowns!!", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
 
                 ],
 
@@ -77,7 +77,7 @@ class StatsScreen extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.only(left: 20, right: 20.0),
         width: MediaQuery.of(context).size.height * 0.7,
-        height: MediaQuery.of(context).size.height * 0.6,
+        height: MediaQuery.of(context).size.height * 0.5,
         child: Card(
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(15.0))
@@ -97,13 +97,15 @@ class StatsScreen extends StatelessWidget {
                     IconButton(icon: Icon(Icons.arrow_forward_ios))
                   ],
                 ),
+                SizedBox(height: 20.0,),
                 Expanded(child: BarChartSample1()),
+                SizedBox(height: 10.0,),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
 
                   children: <Widget>[
                      Text("12 Crowns", style: AppFont.getCircular18Style(),),
-                    Text("Wake up on time everyday of the week to earn crowns!!", style: AppFont.getRoboto14Style(), textAlign: TextAlign.center,)
+                    Text("Wake up on time everyday of the week to earn crowns!!", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor), textAlign: TextAlign.center,)
                   ],
 
                 ),

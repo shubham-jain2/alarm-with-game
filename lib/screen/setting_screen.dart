@@ -1,77 +1,98 @@
+import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info/package_info.dart';
+import 'package:provider/provider.dart';
 
 class SettingScreen extends StatelessWidget {
+
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      shrinkWrap: true,
-      children: <Widget>[
-        ListTile (
-          title: Text("Alarms", style: AppFont.getCircular18Style(),),
-          subtitle: Text("Allow alarms in Do not Disturb mode", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
-          trailing: Checkbox(
-            activeColor: AppColor.primaryColor,
-            value: true,
-            onChanged: (value) {
+    String appName = "";
+    String version = "";
+    PackageInfo.fromPlatform().then((PackageInfo packageInfo) {
+      appName = packageInfo.appName;
+     version = packageInfo.version;
+    });
+    return Container(
 
-            },
-          ),
+      child: Consumer<SettingProvider>(
+        builder: (context, model, child){
+       return Container(
+         width: MediaQuery.of(context).size.width * 0.9,
+         decoration: BoxDecoration(
+           color: AppColor.appBackgroundColor,
+           borderRadius: BorderRadius.circular(14.0)
+         ),
+         child: ListView(
+           shrinkWrap: true,
+           children: <Widget>[
+             ListTile (
+               title: Text("Alarms", style: AppFont.getCircular18Style(),),
+               subtitle: Text("Allow alarms in Do not Disturb mode", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
+               trailing: Checkbox(
+                 activeColor: AppColor.primaryColor,
+                 value: model.isDndOn,
+                 onChanged: model.setDnd,
+               ),
 
-        ),
-        ListTile (
-          title: Text("Overlay", style: AppFont.getCircular18Style(),),
-          subtitle: Text("Show upon other apps", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor)),
-          trailing: Checkbox(
-            activeColor: AppColor.primaryColor,
-            value: false,
-            onChanged: (value) {
+             ),
+             ListTile (
+               title: Text("Overlay", style: AppFont.getCircular18Style(),),
+               subtitle: Text("Show upon other apps", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor)),
+               trailing: Checkbox(
+                 activeColor: AppColor.primaryColor,
+                 value: model.isOverlay,
+                 onChanged: model.setOverlay,
+               ),
 
-            },
+             ),
+             ListTile (
+               title: Text("Weekend Streak", style: AppFont.getCircular18Style(),),
+               trailing: Checkbox(
+                 activeColor: AppColor.primaryColor,
+                 focusColor: AppColor.appGreyColor,
+                 value: model.weekendStreakActivated,
+                 onChanged: model.setweekendStreakActivated,
+               ),
 
-          ),
+             ),
+             ListTile (
+               title: Text("Colorful Theme", style: AppFont.getCircular18Style(),),
 
-        ),
-        ListTile (
-          title: Text("Weekend Streak", style: AppFont.getCircular18Style(),),
-          trailing: Checkbox(
-            activeColor: AppColor.primaryColor,
-            focusColor: AppColor.appGreyColor,
-            value: false,
-            onChanged: (value) {
+               trailing: Checkbox(
+                 activeColor: AppColor.primaryColor,
+                 value: model.activateColorfulTheme,
+                 onChanged: model.activeColorfulTheme,
+               ),
 
-            },
-          ),
+             ),
+             ListTile (
+                 title: Text("Privacy Policy", style: AppFont.getCircular18Style(),)
 
-        ),
-        ListTile (
-          title: Text("Colorful Theme", style: AppFont.getCircular18Style(),),
+             ),
+             ListTile (
+               title: Text("Copyright License", style: AppFont.getCircular18Style(),),
+             ),
+             ListTile (
+               title:  Text("Contact Us", style: AppFont.getCircular18Style(),),
+               subtitle: Text("behendapp@gmail.com", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
+             ),
 
-          trailing: Checkbox(
-            activeColor: AppColor.primaryColor,
-            value: false,
-            onChanged: (value) {
+             ListTile (
+               title:  Text(appName, style: AppFont.getCircular18Style(),),
+               subtitle: Text("Version $version", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
+             )
+           ],
 
-            },
-          ),
+         ),
+       );
+        },
 
-        ),
-        ListTile (
-          title: Text("Privacy Policy", style: AppFont.getCircular18Style(),)
-
-        ),
-        ListTile (
-          title: Text("Copyright License", style: AppFont.getCircular18Style(),),
-        ),
-        ListTile (
-          title:  Text("Contact Us", style: AppFont.getCircular18Style(),),
-          subtitle: Text("behendapp@gmail.com", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
-        )
-      ],
-
+      ),
     );
   }
 
