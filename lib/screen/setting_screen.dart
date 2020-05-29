@@ -1,4 +1,5 @@
 import 'package:behend/provider/setting_provider.dart';
+import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:behend/utils/theme_helper.dart';

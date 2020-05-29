@@ -5,4 +5,6 @@ class PreferenceKeys {
   static const String weekendStreak = "weekendStreak";
   static const String colorFulTheme = "colorfulTheme";
 
+  static const String alarms = "alarms";
+
 }

@@ -102,8 +102,8 @@ class PreferenceUtil {
     return await _prefs.setInt("$key", value);
   }
 
-  Future<bool> writeString(int key, String value) async {
-    return await _prefs.setString("$key", value);
+  Future<bool> writeString(String key, String value) async {
+    return await _prefs.setString(key, value);
   }
 
   SharedPreferences get prefs => _prefs;

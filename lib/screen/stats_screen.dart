@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';

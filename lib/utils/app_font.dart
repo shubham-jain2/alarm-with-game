@@ -1,3 +1,4 @@
+import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:flutter/material.dart';
 

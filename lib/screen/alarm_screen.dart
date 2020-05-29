@@ -1,4 +1,7 @@
+import 'package:behend/entity/alarm_entity.dart';
+import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/alarm_view_screen.dart';
+import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/theme.dart';
@@ -6,40 +9,46 @@ import 'package:behend/utils/theme_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
+import 'package:provider/provider.dart';
 
 class AlarmScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Stack(
-        alignment: AlignmentDirectional.bottomCenter,
-        children: <Widget>[
+    return Consumer<AlarmProvider>(
+      builder: (context, provider, child){
+        return Expanded(
+          child: Stack(
+            alignment: AlignmentDirectional.bottomCenter,
+            children: <Widget>[
 
-          ListView.builder(
-            itemCount: 10,
-            itemBuilder: (context, position) {
-              return getWidget(context);
-            },
+              ListView.builder(
+                itemCount: provider.getsavedAlarms() == null ? 0 : provider.getsavedAlarms().length,
+                itemBuilder: (context, position) {
+                  return getWidget(context, provider, position);
+                },
+              ),
+              Padding(
+                padding: EdgeInsets.only(bottom: 8.0),
+                child: FloatingActionButton(
+                  onPressed: (){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => AlarmViewScreen()),
+                    );
+                  },
+                  backgroundColor: AppColor.appYellowColor,
+                  child: Icon(Icons.add),
+                ),
+              ),
+            ],
           ),
-          Padding(
-            padding: EdgeInsets.only(bottom: 8.0),
-            child: FloatingActionButton(
-              onPressed: (){
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => AlarmViewScreen()),
-                );
-              },
-              backgroundColor: AppColor.appYellowColor,
-              child: Icon(Icons.add),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  Widget getWidget(BuildContext context) {
+  Widget getWidget(BuildContext context, AlarmProvider provider, int position) {
+    AlarmEntity entity = provider.getsavedAlarms()[position];
     return Container(
       margin: EdgeInsets.only(bottom: 8.0),
       padding: EdgeInsets.only(left: 20, right: 20.0),
@@ -79,8 +88,8 @@ class AlarmScreen extends StatelessWidget {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
-                                       Text("7:00 AM" , style: AppFont.getCircular26Style(), ),
-                                      Text("Workout reminder", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
+                                       Text(entity.time , style: AppFont.getCircular26Style(), ),
+                                      Text(entity.title, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
                                     ],
                                   ),
                                 )

@@ -3,6 +3,7 @@ import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/game_selctor_screen.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/screen/sound_selector_screen.dart';
+import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class AlarmViewScreen extends StatelessWidget {
-  final _weekDays = ["M", "T", "W", "T", "F", "S", "S"];
+
   final _alramTitleController = TextEditingController();
 
   @override
@@ -228,7 +229,7 @@ class AlarmViewScreen extends StatelessWidget {
           width: 40,
           height: 50,
           child: Text(
-            _weekDays[i],
+           "${provider.weekDays[i][0]}",
             style: AppFont.getRoboto14Style(
                 color: !provider.getRepeatDays().contains(i)
                     ? AppColor.appGreyColor

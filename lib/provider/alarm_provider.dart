@@ -1,10 +1,30 @@
+import 'dart:convert';
+
 import 'package:behend/entity/alarm_entity.dart';
+import 'package:behend/utils/app_preference_util.dart';
+import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class AlarmProvider extends ChangeNotifier {
+  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  List<AlarmEntity> _savedAlarms;
 
- AlarmEntity _currentAlarm = AlarmEntity();
+  List<AlarmEntity> getsavedAlarms() {
+    print(AppPreferenceUtil().readString(PreferenceKeys.alarms));
+_savedAlarms.clear();
+    if(AppPreferenceUtil().readString(PreferenceKeys.alarms).length > 20) {
+      List<dynamic> items  = jsonDecode(AppPreferenceUtil().readString(PreferenceKeys.alarms));
+      for(dynamic item in items) {
+        this._savedAlarms.add(AlarmEntity.fromJson(item));
+      }
+    }
+    return _savedAlarms;
+
+  }
+
+
+  AlarmEntity _currentAlarm = AlarmEntity();
 
 
  List<int> getRepeatDays() {
@@ -56,14 +76,14 @@ String setAlarmTitle(String title) {
    builder: (BuildContext context){
      return AlertDialog(
        title: Text("Save"),
-       content: Text("Do you really want to save this"),
+       content: Text("Do you really want to save this?"),
        actions: <Widget>[
          FlatButton(
            onPressed: () => Navigator.of(context).pop(),
            child: Text("Cancel"),
          ),
          FlatButton(
-           onPressed: () => Navigator.of(context).pop(),
+           onPressed: () => _onSave(context),
            child: Text("Ok"),
          )
        ],
@@ -72,6 +92,21 @@ String setAlarmTitle(String title) {
    }
    );
 
+
+ }
+ void _onSave(BuildContext context) {
+
+   if (_savedAlarms == null){
+     _savedAlarms = [_currentAlarm];
+   }else{
+     this._savedAlarms.add(_currentAlarm);
+   }
+
+ _currentAlarm = AlarmEntity();
+   print(jsonEncode(_savedAlarms));
+   AppPreferenceUtil().writeString(PreferenceKeys.alarms, jsonEncode(_savedAlarms));
+   Navigator.of(context).pop();
+   Navigator.of(context).pop();
 
  }
 }
