@@ -4,8 +4,7 @@ import 'package:behend/screen/alarm_view_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
-import 'package:behend/utils/theme.dart';
-import 'package:behend/utils/theme_helper.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
@@ -103,7 +102,7 @@ class AlarmScreen extends StatelessWidget {
                       activeColor: AppColor.appPinkColor,
                       trackColor: AppColor.appBackgroundColor,
 
-                      value: true,
+                      value: entity.active,
                       onChanged: (value) {},
                     )
                   ],

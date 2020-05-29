@@ -43,7 +43,7 @@ AlarmEntity();
     (jsonDecode(json['days']) as List<dynamic>).map((e) => repeatDays.add(e));
     this.active = json['isActive'];
     this.gameType = json['gameType'];
-   game = GameEntity(gameImages[gameType], gameColor[gameType], gameColor[gameType].withOpacity(0.3));
+    game = GameEntity(gameImages[gameType], gameColor[gameType], gameColor[gameType].withOpacity(0.3));
 
 
 

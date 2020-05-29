@@ -12,103 +12,118 @@ class AlarmProvider extends ChangeNotifier {
 
   List<AlarmEntity> getsavedAlarms() {
     print(AppPreferenceUtil().readString(PreferenceKeys.alarms));
-_savedAlarms.clear();
-    if(AppPreferenceUtil().readString(PreferenceKeys.alarms).length > 20) {
-      List<dynamic> items  = jsonDecode(AppPreferenceUtil().readString(PreferenceKeys.alarms));
-      for(dynamic item in items) {
+    if (_savedAlarms != null) {
+      _savedAlarms.clear();
+    }
+    if (AppPreferenceUtil()
+        .readString(PreferenceKeys.alarms)
+        .length > 20) {
+      List<dynamic> items = jsonDecode(
+          AppPreferenceUtil().readString(PreferenceKeys.alarms));
+      for (dynamic item in items) {
         this._savedAlarms.add(AlarmEntity.fromJson(item));
       }
     }
     return _savedAlarms;
-
   }
 
 
   AlarmEntity _currentAlarm = AlarmEntity();
 
 
- List<int> getRepeatDays() {
-   return _currentAlarm.repeatDays;
- }
-
- String getTime() {
-   return _currentAlarm.time;
- }
-
- void setTime(TimeOfDay tod){
-   final now = new DateTime.now();
-   final dt = DateTime(now.year, now.month, now.day, tod.hour, tod.minute);
-   final format = DateFormat.jm();  //"6:00 AM"
-   _currentAlarm.time = format.format(dt);
-   notifyListeners();
- }
-
-  String getAlarmTitle() {
-   return _currentAlarm.title;
+  List<int> getRepeatDays() {
+    return _currentAlarm.repeatDays;
   }
 
-String setAlarmTitle(String title) {
-   _currentAlarm.title = title;
-   notifyListeners();
-}
+  String getTime() {
+    return _currentAlarm.time;
+  }
+
+  void setTime(TimeOfDay tod) {
+    final now = new DateTime.now();
+    final dt = DateTime(now.year, now.month, now.day, tod.hour, tod.minute);
+    final format = DateFormat.jm(); //"6:00 AM"
+    _currentAlarm.time = format.format(dt);
+    notifyListeners();
+  }
+
+  String getAlarmTitle() {
+    return _currentAlarm.title;
+  }
+
+  String setAlarmTitle(String title) {
+    _currentAlarm.title = title;
+    notifyListeners();
+  }
 
 
- void setRepeatfor(int day) {
-   if (_currentAlarm.repeatDays.contains(day)){
-    _currentAlarm.repeatDays.remove(day);
-   }else{
-     _currentAlarm.repeatDays.add(day);
-   }
-   notifyListeners();
- }
+  void setRepeatfor(int day) {
+    if (_currentAlarm.repeatDays.contains(day)) {
+      _currentAlarm.repeatDays.remove(day);
+    } else {
+      _currentAlarm.repeatDays.add(day);
+    }
+    notifyListeners();
+  }
 
- bool isReminder() {
- return _currentAlarm.isReminder;
- }
+  bool isReminder() {
+    return _currentAlarm.isReminder;
+  }
 
- void setalarmType(bool toReminder) {
-   _currentAlarm.isReminder = toReminder;
-   notifyListeners();
- }
+  void setalarmType(bool toReminder) {
+    _currentAlarm.isReminder = toReminder;
+    notifyListeners();
+  }
 
- void saveAlarm(BuildContext context) {
-   showDialog(context: context,
-   builder: (BuildContext context){
-     return AlertDialog(
-       title: Text("Save"),
-       content: Text("Do you really want to save this?"),
-       actions: <Widget>[
-         FlatButton(
-           onPressed: () => Navigator.of(context).pop(),
-           child: Text("Cancel"),
-         ),
-         FlatButton(
-           onPressed: () => _onSave(context),
-           child: Text("Ok"),
-         )
-       ],
+  void saveAlarm(BuildContext context) {
+    showDialog(context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text("Save"),
+            content: Text("Do you really want to save this?"),
+            actions: <Widget>[
+              FlatButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text("Cancel"),
+              ),
+              FlatButton(
+                onPressed: () => _onSave(context),
+                child: Text("Ok"),
+              )
+            ],
 
-     );
-   }
-   );
+          );
+        }
+    );
+  }
+
+  void _onSave(BuildContext context) {
+    if (_savedAlarms == null) {
+      _savedAlarms = [_currentAlarm];
+    } else {
+      this._savedAlarms.add(_currentAlarm);
+    }
+
+    _currentAlarm = AlarmEntity();
+    print(jsonEncode(_savedAlarms));
+   _saveAlarmModification();
+    Navigator.of(context).pop();
+    Navigator.of(context).pop();
+  }
+
+  void _saveAlarmModification() {
+    AppPreferenceUtil().writeString(
+        PreferenceKeys.alarms, jsonEncode(_savedAlarms));
+  }
+
+  void setAlarmActivation(int index, bool active) {
+    this._savedAlarms[index].active = active;
+    _saveAlarmModification();
+    notifyListeners();
 
 
- }
- void _onSave(BuildContext context) {
+  }
 
-   if (_savedAlarms == null){
-     _savedAlarms = [_currentAlarm];
-   }else{
-     this._savedAlarms.add(_currentAlarm);
-   }
 
- _currentAlarm = AlarmEntity();
-   print(jsonEncode(_savedAlarms));
-   AppPreferenceUtil().writeString(PreferenceKeys.alarms, jsonEncode(_savedAlarms));
-   Navigator.of(context).pop();
-   Navigator.of(context).pop();
 
- }
-
- 
 }
