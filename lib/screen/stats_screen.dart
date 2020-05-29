@@ -149,7 +149,7 @@ class BarChartSample1State extends State<BarChartSample1> {
       double y, {
         bool isTouched = false,
         Color barColor = AppColor.primaryColor,
-        double width = 16,
+        double width = 20,
         List<int> showTooltips = const [],
       }) {
     return BarChartGroupData(

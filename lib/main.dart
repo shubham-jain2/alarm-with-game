@@ -1,3 +1,4 @@
+import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_font.dart';
@@ -13,7 +14,8 @@ void main() {
     AppPreferenceUtil(pref: value);
     runApp(MultiProvider(
         providers: [
-          ChangeNotifierProvider(create: (_) => SettingProvider(),)
+          ChangeNotifierProvider(create: (_) => SettingProvider(),),
+          ChangeNotifierProvider(create: (_) => AlarmProvider(),)
 
         ],
 
