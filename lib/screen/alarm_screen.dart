@@ -99,7 +99,7 @@ class AlarmScreen extends StatelessWidget {
                                   children: <Widget>[
                                      Text(entity.time , style: AppFont.getCircular26Style(), ),
                                     Container(
-                                      width: MediaQuery.of(context).size.width * 0.4,
+                                      width: MediaQuery.of(context).size.width * 0.45,
                                         child: Text(entity.title, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor), overflow: TextOverflow.ellipsis,))
                                   ],
                                 )
