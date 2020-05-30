@@ -3,6 +3,8 @@ import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/app_preference_util.dart';
+import 'package:behend/utils/prefrence_keys.dart';
 import 'package:behend/utils/theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +14,13 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!AppPreferenceUtil().readBool(PreferenceKeys.isFreshPreviously)){
+      AppPreferenceUtil().writeString(PreferenceKeys.alarms,
+          '[{"id":null,"title":"New Alarm ","time":"07:00 AM","isReminder":false,"days":"[0,1,2,3,4,5]","isActive":false,"gameType":3}]');
+        AppPreferenceUtil().writeBool(PreferenceKeys.isFreshPreviously, true);
+    }
+
+
    return Consumer<SettingProvider>(
      builder: (context, s, child){
        return ChangeNotifierProvider(
@@ -35,6 +44,7 @@ class HomeScreen extends StatelessWidget {
                    ),
                ), // new
                bottomNavigationBar: BottomNavigationBar(
+                 backgroundColor: AppColor.appBackgroundColor,
                  elevation: 0.0,
                  onTap: model.setCurrentIndex,
                  currentIndex: model.currentIndex, // new

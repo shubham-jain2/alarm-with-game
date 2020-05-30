@@ -14,7 +14,7 @@ class AlarmEntity {
   bool isReminder = false;
   List<int> repeatDays = [];//0 monday .... 6 sunday
   bool active = true;
-  int gameType = -1; // 0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me
+  int gameType = 5; //  0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me , 5 is reminder
   String gameName;
 
   int soundType = -1;
@@ -22,8 +22,8 @@ class AlarmEntity {
 
   // UI Prespective
   GameEntity game;
-  List<String> gameImages = [AppIcons.memory_path, AppIcons.easySort, AppIcons.smilesForMiles, AppIcons.knownColor, AppIcons.surpriseMe];
-  List<Color> gameColor = [AppColor.appPinkColor, AppColor.appRedColor, AppColor.appBlueColor, AppColor.appAmberColor, AppColor.primaryColor];
+  List<String> gameImages = [AppIcons.memory_path, AppIcons.easySort, AppIcons.smilesForMiles, AppIcons.knownColor, AppIcons.surpriseMe, AppIcons.reminder];
+  List<Color> gameColor = [AppColor.appPinkColor, AppColor.appRedColor, AppColor.appBlueColor, AppColor.appAmberColor, AppColor.primaryColor, AppColor.appBlueColor];
 
 AlarmEntity();
 

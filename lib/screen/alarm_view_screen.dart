@@ -353,6 +353,16 @@ if (provider.getRepeatDays().isEmpty) {
   return;
 }
 
+if (provider.currentAlarm.soundType == -1) {
+  showErrorDialogue("Please Select a sound", context);
+  return;
+}
+
+if (!provider.currentAlarm.isReminder && provider.currentAlarm.gameType == 5 )  {
+  showErrorDialogue("Please Select a game", context);
+  return;
+}
+
 provider.setAlarmTitle(_alramTitleController.text);
 provider.saveAlarm(context);
 

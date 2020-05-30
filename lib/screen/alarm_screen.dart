@@ -54,16 +54,17 @@ class AlarmScreen extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: 8.0),
       padding: EdgeInsets.only(left: 20, right: 20.0),
-      foregroundDecoration: entity.active ? BoxDecoration() : BoxDecoration(
-        color: Colors.grey,
-        backgroundBlendMode: BlendMode.saturation,
-      ),
+
       child: Card(
         clipBehavior: Clip.hardEdge,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(14.0))
         ),
-        child: Padding(
+        child: Container(
+          foregroundDecoration: entity.active ? BoxDecoration() : BoxDecoration(
+            color: Colors.white,
+            backgroundBlendMode: BlendMode.saturation,
+          ),
           padding: EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 5.0),
           child: Column(
             mainAxisSize: MainAxisSize.max,
@@ -97,7 +98,9 @@ class AlarmScreen extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                      Text(entity.time , style: AppFont.getCircular26Style(), ),
-                                    Text(entity.title, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor), overflow: TextOverflow.ellipsis,)
+                                    Container(
+                                      width: MediaQuery.of(context).size.width * 0.4,
+                                        child: Text(entity.title, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor), overflow: TextOverflow.ellipsis,))
                                   ],
                                 )
                               ],

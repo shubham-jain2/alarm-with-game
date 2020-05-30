@@ -1,4 +1,5 @@
 class PreferenceKeys {
+  static const String isFreshPreviously = "isFreshPreviously";
 
   static const String offDND = "offDND";
   static const String overlay = "overlay";

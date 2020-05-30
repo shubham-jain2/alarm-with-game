@@ -15,16 +15,16 @@ class AlarmProvider extends ChangeNotifier {
     if (_savedAlarms != null) {
       _savedAlarms.clear();
     }
-    String jsonString = '[{"id":null,"title":"New Alarm ","time":"07:00 AM","isReminder":false,"days":"[0,1,2,3,4,5]","isActive":false,"gameType":3}]';
+
     if (AppPreferenceUtil()
         .readString(PreferenceKeys.alarms)
         .length > 20) {
-      jsonString =  AppPreferenceUtil().readString(PreferenceKeys.alarms);
-    }
-    List<dynamic> items = jsonDecode(jsonString);
-    for (dynamic item in items) {
+      final jsonString = AppPreferenceUtil().readString(PreferenceKeys.alarms);
 
-      this._savedAlarms.add(AlarmEntity.fromJson(item));
+      List<dynamic> items = jsonDecode(jsonString);
+      for (dynamic item in items) {
+        this._savedAlarms.add(AlarmEntity.fromJson(item));
+      }
     }
     return _savedAlarms;
   }
@@ -76,6 +76,9 @@ class AlarmProvider extends ChangeNotifier {
 
   void setalarmType(bool toReminder) {
     _currentAlarm.isReminder = toReminder;
+    if(toReminder) {
+      _currentAlarm.gameType = 5;
+    }
     notifyListeners();
   }
 

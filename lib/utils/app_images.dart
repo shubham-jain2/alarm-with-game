@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 
-class AppImages{
-
-
-
+class AppImages {
   static const String imagesPath = 'assets/images/';
 
   static const String logo = imagesPath + 'logo.png';
@@ -11,13 +8,9 @@ class AppImages{
   static const String ic_alarm = imagesPath + 'ic_alarm.png';
   static const String ic_setting = imagesPath + 'ic_setting.png';
   static const String crown = imagesPath + 'crown.png';
-
-
 }
 
-class AppIcons{
-
-
+class AppIcons {
   static const String iconPath = "assets/icons/";
 
   static const String alarmActive = iconPath + "ic_alarm_active.png";
@@ -27,14 +20,13 @@ class AppIcons{
   static const String statsActive = iconPath + "ic_stats_active.png";
   static const String statsInActive = iconPath + "ic_stats_inactive.png";
   static const String activeThumbImage = iconPath + "active_thumb_circle.png";
-  static const String inactiveThumbImage = iconPath + "inactive_thumb_image.png";
+  static const String inactiveThumbImage =
+      iconPath + "inactive_thumb_image.png";
   static const String memory_path = iconPath + "memory_path.png";
   static const String knownColor = iconPath + "known_color.png";
   static const String easySort = iconPath + "easy_sort.png";
   static const String smilesForMiles = iconPath + "smiles_for_miles.png";
   static const String surpriseMe = iconPath + "surprise_me.png";
   static const String music = iconPath + "music.png";
-
-
+  static const String reminder = iconPath + "reminder.png";
 }
-

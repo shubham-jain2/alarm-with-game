@@ -16,73 +16,75 @@ class SettingScreen extends StatelessWidget {
     return Consumer<SettingProvider>(
       builder: (context, model, child){
         model.getappInfo();
-     return Container(
-       width: MediaQuery.of(context).size.width * 0.9,
-       decoration: BoxDecoration(
-         color: AppColor.appBackgroundColor,
-         borderRadius: BorderRadius.circular(14.0)
-       ),
-       child: ListView(
-         shrinkWrap: true,
-         children: <Widget>[
-           ListTile (
-             title: Text("Alarms", style: AppFont.getCircular18Style(),),
-             subtitle: Text("Allow alarms in Do not Disturb mode", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
-             trailing: Checkbox(
-               activeColor: AppColor.primaryColor,
-               value: model.isDndOn,
-               onChanged: model.setDnd,
+     return Expanded(
+       child: Container(
+         width: MediaQuery.of(context).size.width * 0.9,
+         decoration: BoxDecoration(
+           color: AppColor.appBackgroundColor,
+           borderRadius: BorderRadius.circular(14.0)
+         ),
+         child: ListView(
+           shrinkWrap: true,
+           children: <Widget>[
+             ListTile (
+               title: Text("Alarms", style: AppFont.getCircular18Style(),),
+               subtitle: Text("Allow alarms in Do not Disturb mode", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
+               trailing: Checkbox(
+                 activeColor: AppColor.primaryColor,
+                 value: model.isDndOn,
+                 onChanged: model.setDnd,
+               ),
+
+             ),
+             ListTile (
+               title: Text("Overlay", style: AppFont.getCircular18Style(),),
+               subtitle: Text("Show upon other apps", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor)),
+               trailing: Checkbox(
+                 activeColor: AppColor.primaryColor,
+                 value: model.isOverlay,
+                 onChanged: model.setOverlay,
+               ),
+
+             ),
+             ListTile (
+               title: Text("Weekend Streak", style: AppFont.getCircular18Style(),),
+               trailing: Checkbox(
+                 activeColor: AppColor.primaryColor,
+                 focusColor: AppColor.appGreyColor,
+                 value: model.weekendStreakActivated,
+                 onChanged: model.setweekendStreakActivated,
+               ),
+
+             ),
+             ListTile (
+               title: Text("Colorful Theme", style: AppFont.getCircular18Style(),),
+
+               trailing: Checkbox(
+                 activeColor: AppColor.primaryColor,
+                 value: model.activateColorfulTheme,
+                 onChanged: model.activeColorfulTheme,
+               ),
+
+             ),
+             ListTile (
+                 title: Text("Privacy Policy", style: AppFont.getCircular18Style(),)
+
+             ),
+             ListTile (
+               title: Text("Copyright License", style: AppFont.getCircular18Style(),),
+             ),
+             ListTile (
+               title:  Text("Contact Us", style: AppFont.getCircular18Style(),),
+               subtitle: Text("behendapp@gmail.com", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
              ),
 
-           ),
-           ListTile (
-             title: Text("Overlay", style: AppFont.getCircular18Style(),),
-             subtitle: Text("Show upon other apps", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor)),
-             trailing: Checkbox(
-               activeColor: AppColor.primaryColor,
-               value: model.isOverlay,
-               onChanged: model.setOverlay,
-             ),
+             ListTile (
+               title:  Text(model.appName, style: AppFont.getCircular18Style(),),
+               subtitle: Text("Version"  + model.version, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
+             )
+           ],
 
-           ),
-           ListTile (
-             title: Text("Weekend Streak", style: AppFont.getCircular18Style(),),
-             trailing: Checkbox(
-               activeColor: AppColor.primaryColor,
-               focusColor: AppColor.appGreyColor,
-               value: model.weekendStreakActivated,
-               onChanged: model.setweekendStreakActivated,
-             ),
-
-           ),
-           ListTile (
-             title: Text("Colorful Theme", style: AppFont.getCircular18Style(),),
-
-             trailing: Checkbox(
-               activeColor: AppColor.primaryColor,
-               value: model.activateColorfulTheme,
-               onChanged: model.activeColorfulTheme,
-             ),
-
-           ),
-           ListTile (
-               title: Text("Privacy Policy", style: AppFont.getCircular18Style(),)
-
-           ),
-           ListTile (
-             title: Text("Copyright License", style: AppFont.getCircular18Style(),),
-           ),
-           ListTile (
-             title:  Text("Contact Us", style: AppFont.getCircular18Style(),),
-             subtitle: Text("behendapp@gmail.com", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
-           ),
-
-           ListTile (
-             title:  Text(model.appName, style: AppFont.getCircular18Style(),),
-             subtitle: Text("Version"  + model.version, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
-           )
-         ],
-
+         ),
        ),
      );
       },
