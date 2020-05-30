@@ -16,6 +16,8 @@ class AlarmEntity {
   bool active = true;
   int gameType = -1; // 0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me
   String gameName;
+
+  int soundType = -1;
   String soundName;
 
   // UI Prespective

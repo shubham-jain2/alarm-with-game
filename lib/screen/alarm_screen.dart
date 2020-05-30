@@ -22,7 +22,11 @@ class AlarmScreen extends StatelessWidget {
               ListView.builder(
                 itemCount: provider.getsavedAlarms() == null ? 0 : provider.getsavedAlarms().length,
                 itemBuilder: (context, position) {
-                  return getWidget(context, provider, position);
+                  return Dismissible(
+                    key: ObjectKey(provider.getsavedAlarms()[position]),
+                    onDismissed: (_) => provider.onDeleteAt(position, context),
+
+                      child: getWidget(context, provider, position));
                 },
               ),
               Padding(
@@ -62,6 +66,7 @@ class AlarmScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 5.0),
           child: Column(
+            mainAxisSize: MainAxisSize.max,
             children: [
               Padding(
                 padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 18.0),
@@ -74,6 +79,7 @@ class AlarmScreen extends StatelessWidget {
                         Row(
                           children: <Widget>[
                             Row(
+                              mainAxisSize: MainAxisSize.max,
                               children: <Widget>[
                                 Container(
                                   height: 50,
@@ -85,15 +91,14 @@ class AlarmScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.all(Radius.circular(14.0))
                                   ),
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 16.0),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                       Text(entity.time , style: AppFont.getCircular26Style(), ),
-                                      Text(entity.title, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
-                                    ],
-                                  ),
+                                SizedBox(width: 16.0,),
+                                Column(
+                                  mainAxisSize: MainAxisSize.max,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                     Text(entity.time , style: AppFont.getCircular26Style(), ),
+                                    Text(entity.title, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor), overflow: TextOverflow.ellipsis,)
+                                  ],
                                 )
                               ],
                             ),

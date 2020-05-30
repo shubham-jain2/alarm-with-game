@@ -92,12 +92,14 @@ class StatsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    IconButton(icon: Icon(Icons.arrow_back_ios),),
+                    IconButton(icon: Icon(Icons.arrow_back_ios),
+                    onPressed: () {},
+                    ),
                     GestureDetector(
                       onTap: () {},
                       child: Text("May", style: AppFont.getCircular18Style(),),
                     ),
-                    IconButton(icon: Icon(Icons.arrow_forward_ios))
+                    IconButton(icon: Icon(Icons.arrow_forward_ios), onPressed: (){},)
                   ],
                 ),
                 SizedBox(height: 20.0,),

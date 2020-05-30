@@ -15,15 +15,16 @@ class AlarmProvider extends ChangeNotifier {
     if (_savedAlarms != null) {
       _savedAlarms.clear();
     }
+    String jsonString = '[{"id":null,"title":"New Alarm ","time":"07:00 AM","isReminder":false,"days":"[0,1,2,3,4,5]","isActive":false,"gameType":3}]';
     if (AppPreferenceUtil()
         .readString(PreferenceKeys.alarms)
         .length > 20) {
-      List<dynamic> items = jsonDecode(
-          AppPreferenceUtil().readString(PreferenceKeys.alarms));
-      for (dynamic item in items) {
+      jsonString =  AppPreferenceUtil().readString(PreferenceKeys.alarms);
+    }
+    List<dynamic> items = jsonDecode(jsonString);
+    for (dynamic item in items) {
 
-        this._savedAlarms.add(AlarmEntity.fromJson(item));
-      }
+      this._savedAlarms.add(AlarmEntity.fromJson(item));
     }
     return _savedAlarms;
   }
@@ -106,8 +107,10 @@ class AlarmProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setSoundName(String name) {
+  void setSoundName(int value, String name) {
+    _currentAlarm.soundType = value;
     _currentAlarm.soundName = name;
+    notifyListeners();
   }
 
 
@@ -126,6 +129,7 @@ class AlarmProvider extends ChangeNotifier {
     _currentAlarm = AlarmEntity();
     print(jsonEncode(_savedAlarms));
    _saveAlarmModification();
+   notifyListeners();
     Navigator.of(context).pop();
     Navigator.of(context).pop();
   }
@@ -143,6 +147,14 @@ class AlarmProvider extends ChangeNotifier {
 
   }
 
+  void onDeleteAt(int position, BuildContext context) {
+    _savedAlarms.removeAt(position);
+    _saveAlarmModification();
+    Scaffold.of(context).showSnackBar(SnackBar(
+        content: Text("Item deleted"),
+        ));
+    notifyListeners();
+  }
 
 
 }

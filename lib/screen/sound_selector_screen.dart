@@ -1,3 +1,4 @@
+import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
@@ -14,34 +15,29 @@ class SoundSelectorScreen extends StatelessWidget {
     return Container(
       child: Material(
         child: Scaffold(
-          body: Consumer<SettingProvider>(
-            builder: (context, model, child){
-              return  Container(
-                decoration: BoxDecoration(
-                    gradient: getLinerGradient(model)
-                ),
-                child: Column(
-                  children: [
-                AppBar(
-                title: Text("Sound", style: AppFont.getCircular20Style()),
-                centerTitle: true,
-                backgroundColor: Colors.transparent,
-                elevation: 0.0,
-                iconTheme: IconThemeData(
-                    color: AppColor.appGreyColor
-                ),
-              ),
+          body: Consumer<SettingProvider>(builder: (context, model, child) {
+            return Consumer<AlarmProvider>(
+              builder: (BuildContext context, AlarmProvider provider, Widget child) {
+                return Container(
+                  decoration: BoxDecoration(gradient: getLinerGradient(model)),
+                  child: Column(children: [
+                    AppBar(
+                      title: Text("Sound", style: AppFont.getCircular20Style()),
+                      centerTitle: true,
+                      backgroundColor: Colors.transparent,
+                      elevation: 0.0,
+                      iconTheme: IconThemeData(color: AppColor.appGreyColor),
+                    ),
                     Container(
                       width: MediaQuery.of(context).size.width * 0.9,
                       height: 400,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14.0),
-                        color: AppColor.appBackgroundColor
-                      ),
+                          borderRadius: BorderRadius.circular(14.0),
+                          color: AppColor.appBackgroundColor),
                       child: Padding(
                         padding: EdgeInsets.only(left: 20.0),
                         child: ListView.builder(
-                          shrinkWrap: true,
+                            shrinkWrap: true,
                             itemBuilder: (context, index) {
                               if (index == 0) {
                                 return Text(
@@ -56,16 +52,18 @@ class SoundSelectorScreen extends StatelessWidget {
                                   style: AppFont.getCircular18Style(),
                                 ),
                                 leading: Image.asset(AppIcons.music),
+                                onTap: () => provider.setSoundName(index,  "Sound $index"),
+                                trailing: provider.currentAlarm.soundType == index ? Icon(Icons.check) : Container(width: 1,),
                               );
                             },
-                            itemCount: 4),
+                            itemCount: 8),
                       ),
                     ),
-                  ]
-                ),
-              );
-            }
-          ),
+                  ]),
+                );
+              },
+            );
+          }),
         ),
       ),
     );

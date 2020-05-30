@@ -1,7 +1,6 @@
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/home_screen.dart';
-import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
