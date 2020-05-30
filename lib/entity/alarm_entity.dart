@@ -13,13 +13,15 @@ class AlarmEntity {
   String time = "07:00 AM";
   bool isReminder = false;
   List<int> repeatDays = [];//0 monday .... 6 sunday
-  bool active;
-  int gameType; // 0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me
+  bool active = true;
+  int gameType = -1; // 0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me
+  String gameName;
+  String soundName;
 
   // UI Prespective
   GameEntity game;
   List<String> gameImages = [AppIcons.memory_path, AppIcons.easySort, AppIcons.smilesForMiles, AppIcons.knownColor, AppIcons.surpriseMe];
-  List<Color> gameColor = [AppColor.appPinkColor, AppColor.appRedColor, AppColor.appBlueColor, AppColor.appYellowColor, AppColor.primaryColor];
+  List<Color> gameColor = [AppColor.appPinkColor, AppColor.appRedColor, AppColor.appBlueColor, AppColor.appAmberColor, AppColor.primaryColor];
 
 AlarmEntity();
 
@@ -35,15 +37,17 @@ AlarmEntity();
     return data;
   }
 
-  AlarmEntity.fromJson(Map<String, dynamic> json) {
-    this.id = json['id'];
-    this.title = json['title'];
-    this.time = json['time'];
-    this.isReminder = json['isReminder'];
-    (jsonDecode(json['days']) as List<dynamic>).map((e) => repeatDays.add(e));
-    this.active = json['isActive'];
-    this.gameType = json['gameType'];
-    game = GameEntity(gameImages[gameType], gameColor[gameType], gameColor[gameType].withOpacity(0.3));
+  AlarmEntity.fromJson(Map<String, dynamic> parsedJson) {
+    this.id = parsedJson['id'];
+    this.title = parsedJson['title'];
+    this.time = parsedJson['time'];
+    this.isReminder = parsedJson['isReminder'];
+
+    this.repeatDays = ((json.decode(parsedJson['days'])) as List<dynamic>).map((e) => e as int).toList();
+    repeatDays.sort();
+    this.active = parsedJson['isActive'];
+    this.gameType = parsedJson['gameType'];
+    game = GameEntity(gameImages[gameType], gameColor[gameType], gameColor[gameType].withOpacity(0.15));
 
 
 

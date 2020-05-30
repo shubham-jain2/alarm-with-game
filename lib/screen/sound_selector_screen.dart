@@ -52,7 +52,7 @@ class SoundSelectorScreen extends StatelessWidget {
                               }
                               return ListTile(
                                 title: Text(
-                                  index.toString(),
+                                  "Sound $index",
                                   style: AppFont.getCircular18Style(),
                                 ),
                                 leading: Image.asset(AppIcons.music),

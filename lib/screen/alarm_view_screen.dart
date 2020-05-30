@@ -1,6 +1,6 @@
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
-import 'package:behend/screen/game_selctor_screen.dart';
+import 'package:behend/screen/game_selector_screen.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/screen/sound_selector_screen.dart';
 import 'package:behend/utils/app_color.dart';
@@ -73,12 +73,12 @@ class AlarmViewScreen extends StatelessWidget {
                               SizedBox(
                                 height: 20.0,
                               ),
-                              _soundSelection(context),
+                              _soundSelection(context, provider),
                               SizedBox(
                                 height: 20.0,
                               ),
                               if (!provider.isReminder())
-                                _gameSelection(context),
+                                _gameSelection(context, provider),
                               SizedBox(
                                 height: 50,
                               )
@@ -264,7 +264,7 @@ class AlarmViewScreen extends StatelessWidget {
     );
   }
 
-  Widget _soundSelection(BuildContext context) {
+  Widget _soundSelection(BuildContext context, AlarmProvider provider) {
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -286,8 +286,13 @@ class AlarmViewScreen extends StatelessWidget {
                         builder: (context) => SoundSelectorScreen()));
               },
               title: Text(
-                "Select",
-                style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),
+                provider.currentAlarm.soundName == null
+                ? "Select"
+                : provider.currentAlarm.soundName,
+                style: AppFont.getRoboto14Style(
+                    color: provider.currentAlarm.soundName == null
+                    ? AppColor.appGreyColor
+                : AppColor.appBlackColor),
               ),
               trailing: Icon(Icons.keyboard_arrow_down),
             ),
@@ -299,7 +304,7 @@ class AlarmViewScreen extends StatelessWidget {
     );
   }
 
-  Widget _gameSelection(BuildContext context) {
+  Widget _gameSelection(BuildContext context, AlarmProvider provider) {
     return Container(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -315,8 +320,12 @@ class AlarmViewScreen extends StatelessWidget {
           Container(
             child: ListTile(
               title: Text(
-                "Select",
-                style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),
+                provider.currentAlarm.gameName == null
+                    ? "Select"
+                    : provider.currentAlarm.gameName,
+                style: provider.currentAlarm.gameName == null
+                    ? AppFont.getRoboto14Style(color: AppColor.appGreyColor)
+                : AppFont.getRoboto14Style(color: AppColor.appBlackColor),
               ),
               trailing: Icon(Icons.keyboard_arrow_down),
               onTap: () {

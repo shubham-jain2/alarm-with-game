@@ -47,20 +47,22 @@ class StatsScreen extends StatelessWidget {
               lineWidth: 8.0,
               center: Image.asset(AppImages.crown),
             ),
-            Container(
-              padding: EdgeInsets.only(left: 10.0),
-              width: 200,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Text("12 Crowns", style: AppFont.getCircular18Style(),),
+            Expanded(
+              child: Container(
+                padding: EdgeInsets.only(left: 10.0),
+
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text("12 Crowns", style: AppFont.getCircular18Style(),),
 
 
-                  Text("Wake up on time everyday of the week to earn crowns!!", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
+                    Text("Wake up on time everyday of the week to earn crowns!!", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
 
-                ],
+                  ],
 
+                ),
               ),
             )
 
@@ -158,7 +160,7 @@ class BarChartSample1State extends State<BarChartSample1> {
       barRods: [
         BarChartRodData(
           y: isTouched ? y + 1 : y,
-          color: isTouched ? Colors.yellow : barColor,
+          color:  barColor,
           width: width,
           backDrawRodData: BackgroundBarChartRodData(
             show: true,
@@ -195,49 +197,49 @@ class BarChartSample1State extends State<BarChartSample1> {
   BarChartData mainBarData() {
     return BarChartData(
       maxY: 5,
-      barTouchData: BarTouchData(
-        touchTooltipData: BarTouchTooltipData(
-            tooltipBgColor: Colors.blueGrey,
-            getTooltipItem: (group, groupIndex, rod, rodIndex) {
-              String weekDay;
-              switch (group.x.toInt()) {
-                case 0:
-                  weekDay = 'Monday';
-                  break;
-                case 1:
-                  weekDay = 'Tuesday';
-                  break;
-                case 2:
-                  weekDay = 'Wednesday';
-                  break;
-                case 3:
-                  weekDay = 'Thursday';
-                  break;
-                case 4:
-                  weekDay = 'Friday';
-                  break;
-                case 5:
-                  weekDay = 'Saturday';
-                  break;
-                case 6:
-                  weekDay = 'Sunday';
-                  break;
-              }
-              return BarTooltipItem(
-                  weekDay + '\n' + (rod.y - 1).toString(), TextStyle(color: Colors.yellow));
-            }),
-        touchCallback: (barTouchResponse) {
-          setState(() {
-            if (barTouchResponse.spot != null &&
-                barTouchResponse.touchInput is! FlPanEnd &&
-                barTouchResponse.touchInput is! FlLongPressEnd) {
-              touchedIndex = barTouchResponse.spot.touchedBarGroupIndex;
-            } else {
-              touchedIndex = -1;
-            }
-          });
-        },
-      ),
+//      barTouchData: BarTouchData(
+//        touchTooltipData: BarTouchTooltipData(
+//            tooltipBgColor: Colors.blueGrey,
+//            getTooltipItem: (group, groupIndex, rod, rodIndex) {
+//              String weekDay;
+//              switch (group.x.toInt()) {
+//                case 0:
+//                  weekDay = 'Monday';
+//                  break;
+//                case 1:
+//                  weekDay = 'Tuesday';
+//                  break;
+//                case 2:
+//                  weekDay = 'Wednesday';
+//                  break;
+//                case 3:
+//                  weekDay = 'Thursday';
+//                  break;
+//                case 4:
+//                  weekDay = 'Friday';
+//                  break;
+//                case 5:
+//                  weekDay = 'Saturday';
+//                  break;
+//                case 6:
+//                  weekDay = 'Sunday';
+//                  break;
+//              }
+//              return BarTooltipItem(
+//                  weekDay + '\n' + (rod.y - 1).toString(), TextStyle(color: Colors.yellow));
+//            }),
+//        touchCallback: (barTouchResponse) {
+////          setState(() {
+////            if (barTouchResponse.spot != null &&
+////                barTouchResponse.touchInput is! FlPanEnd &&
+////                barTouchResponse.touchInput is! FlLongPressEnd) {
+////              touchedIndex = barTouchResponse.spot.touchedBarGroupIndex;
+////            } else {
+////              touchedIndex = -1;
+////            }
+////          });
+//        },
+//      ),
       titlesData: FlTitlesData(
         show: true,
         bottomTitles: SideTitles(

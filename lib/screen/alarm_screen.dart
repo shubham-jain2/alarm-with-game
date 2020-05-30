@@ -3,7 +3,6 @@ import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/alarm_view_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
-import 'package:behend/utils/app_images.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -51,6 +50,10 @@ class AlarmScreen extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: 8.0),
       padding: EdgeInsets.only(left: 20, right: 20.0),
+      foregroundDecoration: entity.active ? BoxDecoration() : BoxDecoration(
+        color: Colors.grey,
+        backgroundBlendMode: BlendMode.saturation,
+      ),
       child: Card(
         clipBehavior: Clip.hardEdge,
         shape: RoundedRectangleBorder(
@@ -75,10 +78,10 @@ class AlarmScreen extends StatelessWidget {
                                 Container(
                                   height: 50,
                                   width: 50,
-                                  child: Image.asset(AppIcons.memory_path, color: Colors.white,),
+                                  child: Image.asset(entity.game.icon, color: Colors.white,),
                                   decoration: BoxDecoration(
                                     shape: BoxShape.rectangle,
-                                    color: AppColor.appPinkColor,
+                                    color: entity.game.color,
                                     borderRadius: BorderRadius.all(Radius.circular(14.0))
                                   ),
                                 ),
@@ -99,11 +102,11 @@ class AlarmScreen extends StatelessWidget {
                       ],
                     ),
                     CupertinoSwitch(
-                      activeColor: AppColor.appPinkColor,
+                      activeColor: entity.game.color,
                       trackColor: AppColor.appBackgroundColor,
-
                       value: entity.active,
-                      onChanged: (value) {},
+                      onChanged: (value) => provider.setAlarmActivation(position, value)
+                      ,
                     )
                   ],
                 ),
@@ -115,23 +118,18 @@ class AlarmScreen extends StatelessWidget {
                 height: 50,
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),
                 decoration: BoxDecoration(
-                  color: AppColor.appPinkColor.withOpacity(0.15),
+                  color: entity.game.shadeColor,
                   borderRadius: BorderRadius.all(Radius.circular(15)),
                   shape: BoxShape.rectangle
                 ),
                 child: Row(
 
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(left: 10.0),
-                      child: Text("Mon", style: AppFont.getRoboto12Style(color: AppColor.appPinkColor),),
-                    ),
+                  children: entity.repeatDays.map((e) =>
                     Padding(
                       padding: EdgeInsets.only(left: 10.0),
-                      child: Text("Tue", style: AppFont.getRoboto12Style(color: AppColor.appPinkColor),),
+                      child: Text(provider.weekDays[e], style: AppFont.getRoboto12Style(color: entity.game.color),),
                     )
-
-                  ],
+                  ).toList(),
                 ),
               )
             ],
@@ -140,4 +138,6 @@ class AlarmScreen extends StatelessWidget {
       ),
     );
   }
+
+
 }

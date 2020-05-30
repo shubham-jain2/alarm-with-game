@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 
 class AlarmProvider extends ChangeNotifier {
   final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  List<AlarmEntity> _savedAlarms;
+  List<AlarmEntity> _savedAlarms = List<AlarmEntity>();
 
   List<AlarmEntity> getsavedAlarms() {
     print(AppPreferenceUtil().readString(PreferenceKeys.alarms));
@@ -21,6 +21,7 @@ class AlarmProvider extends ChangeNotifier {
       List<dynamic> items = jsonDecode(
           AppPreferenceUtil().readString(PreferenceKeys.alarms));
       for (dynamic item in items) {
+
         this._savedAlarms.add(AlarmEntity.fromJson(item));
       }
     }
@@ -30,6 +31,8 @@ class AlarmProvider extends ChangeNotifier {
 
   AlarmEntity _currentAlarm = AlarmEntity();
 
+
+  AlarmEntity get currentAlarm => _currentAlarm;
 
   List<int> getRepeatDays() {
     return _currentAlarm.repeatDays;
@@ -95,6 +98,22 @@ class AlarmProvider extends ChangeNotifier {
           );
         }
     );
+  }
+
+  void setGameType(int value, String name) {
+    _currentAlarm.gameType = value;
+    _currentAlarm.gameName = name;
+    notifyListeners();
+  }
+
+  void setSoundName(String name) {
+    _currentAlarm.soundName = name;
+  }
+
+
+
+  int getGameType() {
+    return _currentAlarm.gameType;
   }
 
   void _onSave(BuildContext context) {

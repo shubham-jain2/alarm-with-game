@@ -1,6 +1,7 @@
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:package_info/package_info.dart';
 
 
 class SettingProvider extends ChangeNotifier {
@@ -9,6 +10,8 @@ bool _isDndOn = AppPreferenceUtil().readBool(PreferenceKeys.offDND);
 bool _isOverlay = AppPreferenceUtil().readBool(PreferenceKeys.overlay);
 bool _weekendStreakActivated = AppPreferenceUtil().readBool(PreferenceKeys.weekendStreak);
 bool _activateColorfulTheme = AppPreferenceUtil().readBool(PreferenceKeys.colorFulTheme);
+String appName = "";
+String version = "";
 
 bool get isDndOn => _isDndOn;
 
@@ -42,5 +45,15 @@ bool get activateColorfulTheme => _activateColorfulTheme;
   notifyListeners();
 }
 
+
+void getappInfo() {
+   if (version == "") {
+     PackageInfo.fromPlatform().then((PackageInfo packageInfo) {
+       appName = packageInfo.appName;
+       version = packageInfo.version;
+       notifyListeners();
+     });
+   }
+}
 
 }
