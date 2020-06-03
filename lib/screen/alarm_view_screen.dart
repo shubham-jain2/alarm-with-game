@@ -141,6 +141,7 @@ class AlarmViewScreen extends StatelessWidget {
 
 
   Widget _getTitle(BuildContext context, AlarmProvider provider) {
+    _alramTitleController.text = provider.currentAlarm.title;
     return Container(
       padding: EdgeInsets.only(left: 10.0, right: 10.0),
       decoration: BoxDecoration(

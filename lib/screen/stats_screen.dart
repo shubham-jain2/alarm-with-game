@@ -1,81 +1,82 @@
-import 'dart:math';
-
+import 'package:behend/entity/stats_provider.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
-import 'package:behend/utils/theme.dart';
-import 'package:behend/utils/theme_helper.dart';
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:provider/provider.dart';
 
 class StatsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    return Consumer<StatsProvider>(
+      builder: (BuildContext context, StatsProvider value, Widget child) {
+        return Column(
+          children: <Widget>[
+            _getCrown(context, value),
+            SizedBox(
+              height: 10.0,
+            ),
+            _getGraph(context, value)
+          ],
+        );
 
-    return Column(
-      children: <Widget>[
-        _getCrown(context),
-        SizedBox(
-          height: 10.0,
-        ),
-        _getGraph(context)
-      ],
+
+      },
     );
   }
 
-
-  Widget _getCrown(BuildContext context) {
+  Widget _getCrown(BuildContext context, StatsProvider provider) {
     return Container(
       height: MediaQuery.of(context).size.height * 0.2,
       padding: EdgeInsets.only(left: 20.0, right: 20.0),
-      child: Card (
+      child: Card(
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(15.0))
-        ),
+            borderRadius: BorderRadius.all(Radius.circular(15.0))),
         child: Padding(
           padding: const EdgeInsets.only(left: 20.0, right: 20.0),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            CircularPercentIndicator(
-              radius: 100,
-              backgroundColor: AppColor.primaryColor.withOpacity(0.4),
-              progressColor: AppColor.primaryColor,
-              percent: 0.5,
-              lineWidth: 8.0,
-              center: Image.asset(AppImages.crown),
-            ),
-            Expanded(
-              child: Container(
-                padding: EdgeInsets.only(left: 10.0),
-
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Text("12 Crowns", style: AppFont.getCircular18Style(),),
-
-
-                    Text("Wake up on time everyday of the week to earn crowns!!", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)
-
-                  ],
-
-                ),
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              CircularPercentIndicator(
+                radius: 100,
+                backgroundColor: AppColor.primaryColor.withOpacity(0.4),
+                progressColor: AppColor.primaryColor,
+                percent: provider.getcrowns() / 100,
+                lineWidth: 8.0,
+                center: Image.asset(AppImages.crown),
               ),
-            )
-
-          ],
-
+              Expanded(
+                child: Container(
+                  padding: EdgeInsets.only(left: 10.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Text(
+                        "${provider.getcrowns().toInt()} Crowns",
+                        style: AppFont.getCircular18Style(),
+                      ),
+                      Text(
+                        "Wake up on time everyday of the week to earn crowns!!",
+                        style: AppFont.getRoboto14Style(
+                            color: AppColor.appGreyColor),
+                      )
+                    ],
+                  ),
+                ),
+              )
+            ],
           ),
         ),
-
-      ),
-    );
+      )
+      );
   }
 
-  Widget _getGraph(BuildContext context) {
+  Widget _getGraph(BuildContext context, StatsProvider provider) {
     return SingleChildScrollView(
       child: Container(
         padding: EdgeInsets.only(left: 20, right: 20.0),
@@ -83,8 +84,7 @@ class StatsScreen extends StatelessWidget {
         height: MediaQuery.of(context).size.height * 0.5,
         child: Card(
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(15.0))
-          ),
+              borderRadius: BorderRadius.all(Radius.circular(15.0))),
           child: Padding(
             padding: EdgeInsets.all(10.0),
             child: Column(
@@ -92,43 +92,55 @@ class StatsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    IconButton(icon: Icon(Icons.arrow_back_ios),
-                    onPressed: () {},
+                    IconButton(
+                      icon: Icon(Icons.arrow_back_ios),
+                      onPressed: () {},
                     ),
                     GestureDetector(
                       onTap: () {},
-                      child: Text("May", style: AppFont.getCircular18Style(),),
+                      child: Text(
+                        "May",
+                        style: AppFont.getCircular18Style(),
+                      ),
                     ),
-                    IconButton(icon: Icon(Icons.arrow_forward_ios), onPressed: (){},)
+                    IconButton(
+                      icon: Icon(Icons.arrow_forward_ios),
+                      onPressed: () {},
+                    )
                   ],
                 ),
-                SizedBox(height: 20.0,),
+                SizedBox(
+                  height: 20.0,
+                ),
                 Expanded(child: BarChartSample1()),
-                SizedBox(height: 10.0,),
+                SizedBox(
+                  height: 10.0,
+                ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
-
                   children: <Widget>[
-                     Text("12 Crowns", style: AppFont.getCircular18Style(),),
-                    Text("Wake up on time everyday of the week to earn crowns!!", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor), textAlign: TextAlign.center,)
+                    Text(
+                      "${provider.getcrowns().toInt()} Crowns",
+                      style: AppFont.getCircular18Style(),
+                    ),
+                    Text(
+                      "Wake up on time everyday of the week to earn crowns!!",
+                      style: AppFont.getRoboto14Style(
+                          color: AppColor.appGreyColor),
+                      textAlign: TextAlign.center,
+                    )
                   ],
-
                 ),
               ],
             ),
           ),
-          ),
+        ),
       ),
     );
-
-
   }
-
 }
 
 class BarChartSample1 extends StatefulWidget {
-
-
   @override
   State<StatefulWidget> createState() => BarChartSample1State();
 }
@@ -139,30 +151,28 @@ class BarChartSample1State extends State<BarChartSample1> {
 
   int touchedIndex;
 
-
-
   @override
   Widget build(BuildContext context) {
     return BarChart(
-       mainBarData(),
+      mainBarData(),
       swapAnimationDuration: animDuration,
     );
   }
 
   BarChartGroupData makeGroupData(
-      int x,
-      double y, {
-        bool isTouched = false,
-        Color barColor = AppColor.primaryColor,
-        double width = 20,
-        List<int> showTooltips = const [],
-      }) {
+    int x,
+    double y, {
+    bool isTouched = false,
+    Color barColor = AppColor.primaryColor,
+    double width = 20,
+    List<int> showTooltips = const [],
+  }) {
     return BarChartGroupData(
       x: x,
       barRods: [
         BarChartRodData(
           y: isTouched ? y + 1 : y,
-          color:  barColor,
+          color: barColor,
           width: width,
           backDrawRodData: BackgroundBarChartRodData(
             show: true,
@@ -176,25 +186,25 @@ class BarChartSample1State extends State<BarChartSample1> {
   }
 
   List<BarChartGroupData> showingGroups() => List.generate(7, (i) {
-    switch (i) {
-      case 0:
-        return makeGroupData(0, 2, isTouched: i == touchedIndex);
-      case 1:
-        return makeGroupData(1, 4, isTouched: i == touchedIndex);
-      case 2:
-        return makeGroupData(2, 3, isTouched: i == touchedIndex);
-      case 3:
-        return makeGroupData(3, 5, isTouched: i == touchedIndex);
-      case 4:
-        return makeGroupData(4, 4, isTouched: i == touchedIndex);
-      case 5:
-        return makeGroupData(5, 5, isTouched: i == touchedIndex);
-      case 6:
-        return makeGroupData(6, 3, isTouched: i == touchedIndex);
-      default:
-        return null;
-    }
-  });
+        switch (i) {
+          case 0:
+            return makeGroupData(0, 2, isTouched: i == touchedIndex);
+          case 1:
+            return makeGroupData(1, 4, isTouched: i == touchedIndex);
+          case 2:
+            return makeGroupData(2, 3, isTouched: i == touchedIndex);
+          case 3:
+            return makeGroupData(3, 5, isTouched: i == touchedIndex);
+          case 4:
+            return makeGroupData(4, 4, isTouched: i == touchedIndex);
+          case 5:
+            return makeGroupData(5, 5, isTouched: i == touchedIndex);
+          case 6:
+            return makeGroupData(6, 3, isTouched: i == touchedIndex);
+          default:
+            return null;
+        }
+      });
 
   BarChartData mainBarData() {
     return BarChartData(
@@ -284,8 +294,4 @@ class BarChartSample1State extends State<BarChartSample1> {
       barGroups: showingGroups(),
     );
   }
-
-
-
-
 }

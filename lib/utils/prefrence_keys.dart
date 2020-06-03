@@ -8,4 +8,7 @@ class PreferenceKeys {
 
   static const String alarms = "alarms";
 
+  //Stats provider
+static const String crownCount = "crownCount";
+
 }

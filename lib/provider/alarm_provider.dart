@@ -33,6 +33,10 @@ class AlarmProvider extends ChangeNotifier {
   AlarmEntity _currentAlarm = AlarmEntity();
 
 
+  set currentAlarm(AlarmEntity value) {
+    _currentAlarm = value;
+  }
+
   AlarmEntity get currentAlarm => _currentAlarm;
 
   List<int> getRepeatDays() {
@@ -151,13 +155,44 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void onDeleteAt(int position, BuildContext context) {
-    _savedAlarms.removeAt(position);
-    _saveAlarmModification();
-    Scaffold.of(context).showSnackBar(SnackBar(
-        content: Text("Item deleted"),
-        ));
-    notifyListeners();
+    showDialog(context: context,
+    builder: (c){
+      return AlertDialog(
+        title: Text("Delete Alarm"),
+        content: Text("Do you really want to delete alarm"),
+        actions: <Widget>[
+          FlatButton(
+            onPressed: () {
+
+              Navigator.of(context).pop();
+              notifyListeners();
+      },
+            child: Text("Cancel"),
+          ),
+          FlatButton(
+            onPressed: () {
+              _savedAlarms.removeAt(position);
+              _saveAlarmModification();
+              Scaffold.of(context).showSnackBar(SnackBar(
+                content: Text("Item deleted"),
+              ));
+              Navigator.of(context).pop();
+              notifyListeners();
+
+            },
+            child: Text("Ok"),
+          )
+        ],
+
+      );
+    }
+    );
+
+
   }
+
+
+
 
 
 }

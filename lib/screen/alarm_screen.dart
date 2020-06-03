@@ -22,22 +22,26 @@ class AlarmScreen extends StatelessWidget {
               ListView.builder(
                 itemCount: provider.getsavedAlarms() == null ? 0 : provider.getsavedAlarms().length,
                 itemBuilder: (context, position) {
-                  return Dismissible(
-                    key: ObjectKey(provider.getsavedAlarms()[position]),
-                    onDismissed: (_) => provider.onDeleteAt(position, context),
-
-                      child: getWidget(context, provider, position));
+                  return GestureDetector(
+                    onTap: () {
+                      provider.currentAlarm = provider.getsavedAlarms()[position];
+                      pushAlarmViewScreen(context);
+                      },
+                    child: Dismissible(
+                      key: ObjectKey(provider.getsavedAlarms()[position]),
+                      onDismissed: (value){
+                        if (value == DismissDirection.endToStart){
+                          provider.onDeleteAt(position, context);
+                        }
+                      },
+                      child: getWidget(context, provider, position)),
+                  );
                 },
               ),
               Padding(
-                padding: EdgeInsets.only(bottom: 8.0),
+                padding: EdgeInsets.only(bottom: 30.0),
                 child: FloatingActionButton(
-                  onPressed: (){
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => AlarmViewScreen()),
-                    );
-                  },
+                  onPressed:() => pushAlarmViewScreen(context),
                   backgroundColor: AppColor.appYellowColor,
                   child: Icon(Icons.add),
                 ),
@@ -46,6 +50,13 @@ class AlarmScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  void pushAlarmViewScreen(context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => AlarmViewScreen()),
     );
   }
 

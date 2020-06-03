@@ -8,7 +8,7 @@ import 'package:behend/utils/app_images.dart';
 import 'package:flutter/material.dart';
 
 class AlarmEntity {
-  String id;
+  int id = DateTime.now().millisecondsSinceEpoch;
   String title;
   String time = "07:00 AM";
   bool isReminder = false;

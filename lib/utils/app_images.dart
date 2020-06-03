@@ -8,6 +8,12 @@ class AppImages {
   static const String ic_alarm = imagesPath + 'ic_alarm.png';
   static const String ic_setting = imagesPath + 'ic_setting.png';
   static const String crown = imagesPath + 'crown.png';
+  static const String blue_left = imagesPath + 'blue_left.png';
+  static const String green_right = imagesPath + 'green_right.png';
+  static const String logo_blue = imagesPath + 'logo_blue.jpg';
+  static const String logo_green = imagesPath + 'logo_green.jpg';
+
+
 }
 
 class AppIcons {

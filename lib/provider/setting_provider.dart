@@ -9,7 +9,7 @@ class SettingProvider extends ChangeNotifier {
 bool _isDndOn = AppPreferenceUtil().readBool(PreferenceKeys.offDND);
 bool _isOverlay = AppPreferenceUtil().readBool(PreferenceKeys.overlay);
 bool _weekendStreakActivated = AppPreferenceUtil().readBool(PreferenceKeys.weekendStreak);
-bool _activateColorfulTheme = AppPreferenceUtil().readBool(PreferenceKeys.colorFulTheme);
+bool _activateColorfulTheme = !AppPreferenceUtil().readBool(PreferenceKeys.colorFulTheme);
 String appName = "";
 String version = "";
 
