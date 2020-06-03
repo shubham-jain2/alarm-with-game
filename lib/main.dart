@@ -59,7 +59,7 @@ class MyApp2 extends StatefulWidget {
 class _MyApp2State extends State<MyApp2> {
   @override
   void initState() {
-    Provider.of<AlarmManager>(context, listen: false).init();
+    Provider.of<AlarmManager>(context, listen: false).init(context);
     super.initState();
   }
 

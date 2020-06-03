@@ -1,12 +1,11 @@
 package com.crinoid.behend
 
 import android.content.Intent
-import android.os.Bundle
-import android.os.PersistableBundle
+import android.database.Cursor
+import android.media.RingtoneManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import io.flutter.plugins.GeneratedPluginRegistrant
 
 
 class MainActivity : FlutterActivity() {
@@ -24,6 +23,21 @@ class MainActivity : FlutterActivity() {
                 handleSendIntent(intent)
                 result.success(sharedData)
                 sharedData.clear()
+            } else if (call.method!!.contentEquals("getRingtoneList")) {
+                var type = call.argument<Int>("type")
+                type = type ?: RingtoneManager.TYPE_ALARM
+                val manager = RingtoneManager(this)
+                manager.setType(type);
+
+                val list: MutableMap<String, String> = HashMap()
+                val cursor: Cursor = manager.cursor
+
+                while (cursor.moveToNext()) {
+                    val notificationTitle: String = cursor.getString(RingtoneManager.TITLE_COLUMN_INDEX)
+                    val notificationUri: String = cursor.getString(RingtoneManager.URI_COLUMN_INDEX).toString() + "/" + cursor.getString(RingtoneManager.ID_COLUMN_INDEX)
+                    list[notificationTitle] = notificationUri
+                }
+                result.success(list)
             }
         }
     }
