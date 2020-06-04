@@ -22,8 +22,6 @@ class StatsScreen extends StatelessWidget {
             _getGraph(context, value)
           ],
         );
-
-
       },
     );
   }
@@ -140,12 +138,8 @@ class StatsScreen extends StatelessWidget {
   }
 }
 
-class BarChartSample1 extends StatefulWidget {
-  @override
-  State<StatefulWidget> createState() => BarChartSample1State();
-}
+class BarChartSample1 extends StatelessWidget {
 
-class BarChartSample1State extends State<BarChartSample1> {
   final Color barBackgroundColor = AppColor.primaryColor.withOpacity(0.2);
   final Duration animDuration = const Duration(milliseconds: 250);
 

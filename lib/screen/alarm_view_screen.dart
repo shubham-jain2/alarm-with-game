@@ -1,3 +1,4 @@
+import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/game_selector_screen.dart';
@@ -23,12 +24,19 @@ class AlarmViewScreen extends StatelessWidget {
             decoration: BoxDecoration(gradient: getLinerGradient(model)),
             child: Consumer<AlarmProvider>(
               builder: (context, provider, child) {
+
                 return Column(
                   children: <Widget>[
                     AppBar(
                       centerTitle: true,
                       backgroundColor: Colors.transparent,
                       elevation: 0.0,
+                      leading:  IconButton(
+                          icon:  Icon(Icons.arrow_back),
+                          onPressed: (){
+                            provider.currentAlarm = AlarmEntity();
+                            Navigator.of(context).pop();
+                          }),
                       iconTheme: IconThemeData(color: AppColor.appGreyColor),
                       actions: <Widget>[
                         Padding(
@@ -388,5 +396,6 @@ provider.saveAlarm(context);
         }
     );
   }
+
 
 }

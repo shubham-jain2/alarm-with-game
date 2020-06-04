@@ -25,9 +25,11 @@ class AlarmScreen extends StatelessWidget {
                   return GestureDetector(
                     onTap: () {
                       provider.currentAlarm = provider.getsavedAlarms()[position];
+                      provider.forEdit = true;
                       pushAlarmViewScreen(context);
                       },
                     child: Dismissible(
+                      direction: DismissDirection.endToStart,
                       key: ObjectKey(provider.getsavedAlarms()[position]),
                       onDismissed: (value){
                         if (value == DismissDirection.endToStart){

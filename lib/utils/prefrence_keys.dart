@@ -10,5 +10,6 @@ class PreferenceKeys {
 
   //Stats provider
 static const String crownCount = "crownCount";
+static const String result = "result";
 
 }
