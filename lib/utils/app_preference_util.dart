@@ -28,7 +28,6 @@ class AppPreferenceUtil extends PreferenceUtil {
   /// TODO: Add unique keys(integer) here
   static const int firstTimeAppOpen = 1;
 
-
 //  static const int userId = 2;
 //  static const int rememberMe = 3;
 //  so on...
@@ -47,10 +46,10 @@ class AppPreferenceUtil extends PreferenceUtil {
   /// }
   ///
   factory AppPreferenceUtil({SharedPreferences pref}) {
-    if (pref != null) _singleton._prefs = pref;
+    if (pref != null && _singleton._prefs == null) _singleton._prefs = pref;
 
     assert(_singleton.prefs != null,
-    "AppPreferenceUtil should be initialized with SharedPreference instance before using it. Check above documentaton on how to initialize.");
+        "AppPreferenceUtil should be initialized with SharedPreference instance before using it. Check above documentaton on how to initialize.");
 
     return _singleton;
   }
@@ -95,7 +94,7 @@ class PreferenceUtil {
   }
 
   Future<bool> writeBool(String key, bool value) async {
-    return await _prefs.setBool( key, value);
+    return await _prefs.setBool(key, value);
   }
 
   Future<bool> writeInt(int key, int value) async {

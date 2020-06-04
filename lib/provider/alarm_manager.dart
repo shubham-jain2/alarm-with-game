@@ -1,4 +1,4 @@
-import 'package:behend/screen/games/easy_sort.dart';
+import 'package:behend/background_alarm_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,39 +11,43 @@ class AlarmManager extends ChangeNotifier {
   var currentArgs = {};
   BuildContext navContext;
 
-  get showAlarm => currentArgs["alarmId"] as int == ALARM_ID;
+  get showAlarm => currentAlarmId > 0;
+
+  get currentAlarmId => ((currentArgs["alarmId"] as int) ?? -1);
 
   Future<Map> _getIntentArgs() async =>
       await platform.invokeMethod('getIntentArgs');
 
-  Future<Map> _getRingtoneList() async =>
+  Future<Map> getRingtoneList() async =>
       await platform.invokeMethod('getRingtoneList');
+
+  playRingtone(String ringtoneUri) async =>
+      await platform.invokeMethod('playRingtone', ringtoneUri);
+
+  stopRingtone() async => await platform.invokeMethod('stopRingtone');
 
   void init(BuildContext context) {
     navContext = context;
-    _getRingtoneList();
+    getRingtoneList().then((value) => print(value));
     _getIntentArgs().then((value) {
       print("got launched with $value");
       currentArgs = value;
-//      notifyListeners();
+      _handleIntent();
+      notifyListeners();
     });
     platform.setMethodCallHandler((call) {
       if (call.method == "onNewIntent") {
         currentArgs = call.arguments;
-        print("got new intent with ${call.arguments} $showAlarm");
+        _handleIntent();
+        print("got new intent with ${call.arguments} show alarm now $showAlarm");
       }
       notifyListeners();
       return Future.value("ok");
     });
   }
 
-//  @override
-//  void notifyListeners() {
-//    if (showAlarm) {
-//      Navigator.of(navContext).push(MaterialPageRoute(builder: (c) {
-//        return EasySortScreen();
-//      }));
-//    }
-//    super.notifyListeners();
-//  }
+  _handleIntent() {
+    if (showAlarm)
+      onAlarmAppear(currentAlarmId);
+  }
 }

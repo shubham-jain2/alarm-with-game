@@ -1,19 +1,24 @@
+import 'dart:io';
 import 'dart:isolate';
 
 import 'package:android_alarm_manager/android_alarm_manager.dart';
+import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/entity/stats_provider.dart';
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
+import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/game_selector_screen.dart';
 import 'package:behend/screen/games/easy_sort.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_preference_util.dart';
+import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'background_alarm_helper.dart';
 import 'screen/home_screen.dart';
 
 Future<void> main() async {
@@ -35,20 +40,10 @@ Future<void> main() async {
       ChangeNotifierProvider(
         create: (_) => StatsProvider(),
       )
-    ], child: MyApp()));
+    ], child: MyApp2()));
   });
-//  Duration duration = const Duration(seconds: 20);
-//  print("schedule one shot alarm in $duration");
-//  await AndroidAlarmManager.oneShot(duration, ALARM_ID, printHello,
-//      wakeup: true);
-}
-
-void printHello() {
-  final DateTime now = DateTime.now();
-  final int isolateId = Isolate.current.hashCode;
-  //MyApp.openController();
-  print("[$now] Hello, world! isolate=${isolateId} function='$printHello'");
-//  MyApp.openController();
+  //TODO remove this after testing is done.
+  scheduleNextAlarm(ALARM_ID);
 }
 
 class MyApp2 extends StatefulWidget {
@@ -93,7 +88,7 @@ class _MyApp2State extends State<MyApp2> {
         home: Consumer<AlarmManager>(
           builder: (context, provider, child) {
             if (provider.showAlarm) {
-              return EasySortScreen();
+              return AlarmAppearScreen();
             } else {
               return HomeScreen();
             }
@@ -134,15 +129,8 @@ class MyApp extends StatelessWidget {
           // closer together (more dense) than on mobile platforms.
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        home: EasySortScreen(),
+        home: HomeScreen(),
       ),
     );
   }
-
-//  static void openController() {
-//    Navigator.push(
-//      c,
-//      MaterialPageRoute(builder: (context) => GameSelectorScreen()),
-//    );
-//  }
 }

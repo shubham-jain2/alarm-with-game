@@ -191,6 +191,12 @@ class AlarmProvider extends ChangeNotifier {
 
   }
 
+  AlarmEntity getAlarmById(int alarmId) {
+    //TODO make it correct for now returning first alarm
+    return getsavedAlarms()[0];
+    return _savedAlarms.firstWhere((element) => element.id==alarmId);
+  }
+
 
 
 
