@@ -36,6 +36,9 @@ AlarmEntity();
     data['days'] = jsonEncode(this.repeatDays);
       data['isActive'] = this.active;
       data['gameType'] = this.gameType;
+      data['gameName'] = this.gameName;
+      data['soundName'] = this.soundName;
+      data['soundType'] = this.soundType;
     return data;
   }
 
@@ -49,6 +52,9 @@ AlarmEntity();
     repeatDays.sort();
     this.active = parsedJson['isActive'];
     this.gameType = parsedJson['gameType'];
+    this.gameName = parsedJson['gameName'];
+    this.soundName = parsedJson['soundName'];
+    this.soundType = parsedJson['soundType'];
     game = GameEntity(gameImages[gameType], gameColor[gameType], gameColor[gameType].withOpacity(0.15));
 
 

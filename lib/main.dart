@@ -6,6 +6,7 @@ import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/game_selector_screen.dart';
 import 'package:behend/screen/games/easy_sort.dart';
+import 'package:behend/screen/games/known_color.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:flutter/material.dart';
@@ -75,7 +76,7 @@ class MyApp extends StatelessWidget {
           // closer together (more dense) than on mobile platforms.
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        home: EasySortScreen(),
+        home: HomeScreen(),
       ),
     );
   }
