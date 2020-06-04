@@ -35,12 +35,12 @@ Future<void> main() async {
       ChangeNotifierProvider(
         create: (_) => StatsProvider(),
       )
-    ], child: MyApp2()));
+    ], child: MyApp()));
   });
-  Duration duration = const Duration(seconds: 20);
-  print("schedule one shot alarm in $duration");
-  await AndroidAlarmManager.oneShot(duration, ALARM_ID, printHello,
-      wakeup: true);
+//  Duration duration = const Duration(seconds: 20);
+//  print("schedule one shot alarm in $duration");
+//  await AndroidAlarmManager.oneShot(duration, ALARM_ID, printHello,
+//      wakeup: true);
 }
 
 void printHello() {
