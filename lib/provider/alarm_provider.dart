@@ -114,8 +114,8 @@ bool forEdit = false;
     notifyListeners();
   }
 
-  void setSoundName(int value, String name) {
-    _currentAlarm.soundType = value;
+  void setSoundName(String value, String name) {
+    _currentAlarm.soundFileUri = value;
     _currentAlarm.soundName = name;
     notifyListeners();
   }
@@ -176,6 +176,7 @@ bool forEdit = false;
               _savedAlarms.removeAt(position);
               _saveAlarmModification();
               Scaffold.of(context).showSnackBar(SnackBar(
+                duration: Duration(milliseconds: 200),
                 content: Text("Item deleted"),
               ));
               Navigator.of(context).pop();

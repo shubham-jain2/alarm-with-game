@@ -14,7 +14,8 @@ class AlarmScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<AlarmProvider>(
       builder: (context, provider, child){
-        return Expanded(
+        return Container(
+          height: double.maxFinite,
           child: Stack(
             alignment: AlignmentDirectional.bottomCenter,
             children: <Widget>[
@@ -80,7 +81,7 @@ class AlarmScreen extends StatelessWidget {
           ),
           padding: EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 5.0),
           child: Column(
-            mainAxisSize: MainAxisSize.max,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
                 padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 18.0),
@@ -106,15 +107,18 @@ class AlarmScreen extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(width: 16.0,),
-                                Column(
-                                  mainAxisSize: MainAxisSize.max,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                     Text(entity.time , style: AppFont.getCircular26Style(), ),
-                                    Container(
-                                      width: MediaQuery.of(context).size.width * 0.45,
-                                        child: Text(entity.title, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor), overflow: TextOverflow.ellipsis,))
-                                  ],
+                                Container(
+                                  width: MediaQuery.of(context).size.width * 0.42,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                       Text(entity.time , style: AppFont.getCircular26Style(), ),
+                                      Container(
+                                        width: MediaQuery.of(context).size.width * 0.45,
+                                          child: Text(entity.title, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor), overflow: TextOverflow.ellipsis,))
+                                    ],
+                                  ),
                                 )
                               ],
                             ),

@@ -2,17 +2,14 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:android_alarm_manager/android_alarm_manager.dart';
-import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/entity/stats_provider.dart';
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
-import 'package:behend/screen/game_selector_screen.dart';
-import 'package:behend/screen/games/easy_sort.dart';
+
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_preference_util.dart';
-import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -70,6 +67,7 @@ class _MyApp2State extends State<MyApp2> {
       child: MaterialApp(
         title: 'Flutter Demo',
         theme: ThemeData(
+
           // This is the theme of your application.
           //
           // Try running your application with "flutter run". You'll see the
@@ -79,7 +77,7 @@ class _MyApp2State extends State<MyApp2> {
           // or simply save your changes to "hot reload" in a Flutter IDE).
           // Notice that the counter didn't reset back to zero; the application
           // is not restarted.
-          primarySwatch: Colors.blue,
+          primarySwatch: Colors.teal,
           // This makes the visual density adapt to the platform that you run
           // the app on. For desktop platforms, the controls will be smaller and
           // closer together (more dense) than on mobile platforms.

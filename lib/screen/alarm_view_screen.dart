@@ -112,20 +112,10 @@ class AlarmViewScreen extends StatelessWidget {
           initialTime: TimeOfDay.now(),
 
           builder: (BuildContext context, Widget child) {
-            return Theme(
-              data: ThemeData(
-                buttonTheme:
-                ButtonThemeData(textTheme: ButtonTextTheme.accent),
-                primaryColor: Colors.white,
-                accentColor: AppColor.primaryColor,
-                splashColor: AppColor.primaryColor,
-                buttonColor: AppColor.primaryColor,
-              ),
-              child: MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                    alwaysUse24HourFormat: false),
-                child: child,
-              ),
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                  alwaysUse24HourFormat: false),
+              child: child,
             );
           },
         ).then((value) {
@@ -362,7 +352,7 @@ if (provider.getRepeatDays().isEmpty) {
   return;
 }
 
-if (provider.currentAlarm.soundType == -1) {
+if (provider.currentAlarm.soundFileUri == -1) {
   showErrorDialogue("Please Select a sound", context);
   return;
 }

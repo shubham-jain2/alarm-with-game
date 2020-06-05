@@ -7,14 +7,11 @@ import 'package:flutter/material.dart';
 
 class StatsProvider extends ChangeNotifier {
   int _crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount);
-  List<ScoreCard> results = AppPreferenceUtil().readString(PreferenceKeys.result) != null
-      ? List<ScoreCard>.from(
-     jsonDecode(AppPreferenceUtil().readString(PreferenceKeys.result)).map((it) => ScoreCard.fromJsonMap(it)))
-      : null;
+
 
   double getcrowns() {
-    final date = DateTime.now();
-    return (DateTime(date.year, date.month + 1, 0).day/date.day);
+
+    return 0.5;
   }
 
 List<int> calculateGraphData() {

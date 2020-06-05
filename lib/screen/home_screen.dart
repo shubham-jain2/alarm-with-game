@@ -11,73 +11,89 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {
+  PageController _controller = PageController();
 
   @override
   Widget build(BuildContext context) {
-    if (!AppPreferenceUtil().readBool(PreferenceKeys.isFreshPreviously)){
+    if (!AppPreferenceUtil().readBool(PreferenceKeys.isFreshPreviously)) {
       AppPreferenceUtil().writeString(PreferenceKeys.alarms,
-          '[{"id":null,"title":"New Alarm ","time":"07:00 AM","isReminder":false,"days":"[0,1,2,3,4,5]","isActive":false,"gameType":3}]');
-        AppPreferenceUtil().writeBool(PreferenceKeys.isFreshPreviously, true);
+          '[{"id": ${1},"title":"Levantarse","time":"08:00 AM","isReminder":false,"days":"[0,1,2,3,4]","isActive":true,"gameType":3},{"id":${2},"title":"Siesta Rapida","time":"03:00 PM","isReminder":false,"days":"[0,1,2,3,4]","isActive":false,"gameType":2},{"id":${3},"title":"Entrenar","time":"04:00 PM","isReminder":true,"days":"[0,2,4]","isActive":true,"gameType":5}]');
+      AppPreferenceUtil().writeBool(PreferenceKeys.isFreshPreviously, true);
     }
 
-
-   return Consumer<SettingProvider>(
-     builder: (context, s, child){
-       return ChangeNotifierProvider(
-         create: (context) => HomeProvider(),
-         child: Consumer<HomeProvider>(
-           builder: (context, model, child) {
-             return Scaffold(
-               body: Container(
-
-                 child: Column(
-                   children: <Widget>[
-                     Center(child: Padding(
-                       padding: const EdgeInsets.only(top: 50.0, bottom: 20.0),
-                       child: Image.asset(AppImages.logo),
-                     )),
-                     model.child,
-                   ],
-                 ),
-                 decoration: BoxDecoration(
-                   gradient: getLinerGradient(s)
-                   ),
-               ), // new
-               bottomNavigationBar: BottomNavigationBar(
-                 backgroundColor: AppColor.appBackgroundColor,
-                 elevation: 0.0,
-                 onTap: model.setCurrentIndex,
-                 currentIndex: model.currentIndex, // new
-                 items: [
-                   BottomNavigationBarItem(
-                       icon: Image.asset(AppIcons.alarmInactive),
-                       activeIcon: Image.asset(AppIcons.alarmActive),
-                       title: Text("")
-                   ),
-                   BottomNavigationBarItem(
-                       icon: Image.asset(AppIcons.statsInActive),
-                       activeIcon: Image.asset(AppIcons.statsActive),
-                       title: Text("")
-                   ),
-                   BottomNavigationBarItem(
-                       icon: Image.asset(AppIcons.settingInActive),
-                       activeIcon: Image.asset(AppIcons.settingActive),
-                       title: Text("")
-                   )
-                 ],
-               ),
-
-             );
-           },
-
-         ),
-       );
-     },
-   );
+    return Consumer<SettingProvider>(
+      builder: (context, s, child) {
+        return ChangeNotifierProvider(
+          create: (context) => HomeProvider(),
+          child: Consumer<HomeProvider>(
+            builder: (context, model, child) {
+              return Scaffold(
+                backgroundColor: AppColor.appBackgroundColor,
+//               appBar: PreferredSize(
+//                 preferredSize: Size.fromHeight(50),
+//                 child:  Center(
+//                     child: Padding(
+//                       padding: const EdgeInsets.only(top: 50.0, bottom: 20.0),
+//                       child: Image.asset(AppImages.logo),
+//                     )),
+//               ),
+                body: Container(
+                  decoration: model.currentIndex == 2
+                      ? BoxDecoration()
+                      : BoxDecoration(gradient: getLinerGradient(s)),
+                  child: Stack(
+                    alignment: Alignment.topCenter,
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.only(top: 50.0, bottom: 20.0),
+                        child: Image.asset(AppImages.logo),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(top: 100.0),
+                        child: PageView(
+                          physics: NeverScrollableScrollPhysics(),
+                          onPageChanged: (index) {
+                            model.setCurrentIndex(index);
+                          },
+                          controller: _controller,
+                          children: model.getChilds(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // new
+                bottomNavigationBar: BottomNavigationBar(
+                  backgroundColor: AppColor.appBackgroundColor,
+                  elevation: 0.0,
+                  onTap: (index) {
+                    _controller.animateToPage(index,
+                        duration: Duration(milliseconds: 200),
+                        curve: Curves.ease);
+                  },
+                  currentIndex: model.currentIndex,
+                  items: [
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.alarmInactive),
+                        activeIcon: Image.asset(AppIcons.alarmActive),
+                        title: Text("")),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.statsInActive),
+                        activeIcon: Image.asset(AppIcons.statsActive),
+                        title: Text("")),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.settingInActive),
+                        activeIcon: Image.asset(AppIcons.settingActive),
+                        title: Text(""))
+                  ],
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
   }
-
-
-
 }
 
 LinearGradient getLinerGradient(SettingProvider model) {
@@ -85,45 +101,61 @@ LinearGradient getLinerGradient(SettingProvider model) {
       begin: Alignment.topCenter,
       end: Alignment.center,
       colors: [
-        model.activateColorfulTheme ? AppColor.primaryColor : AppColor.appBackgroundColor,
-        AppColor.appBackgroundColor]
-  );
+        model.activateColorfulTheme
+            ? AppColor.primaryColor
+            : AppColor.appBackgroundColor,
+        AppColor.appBackgroundColor
+      ]);
 }
 
-Widget getAppBar(BuildContext context, {String title = "", bool showRightAction = false, Function onTapRightAction}) {
-  return SafeArea(
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      //mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: <Widget>[
-        IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: Icon(Icons.arrow_back, color: AppColor.appGreyColor,),
-        ),
-        Text(title, style: AppFont.getCircular18Style(),),
-        if (showRightAction)
-        GestureDetector(
-          onTap: onTapRightAction,
-          child: Padding(
-            padding:  EdgeInsets.only(right: 20.0),
-            child: Container(
-
-              alignment: Alignment.center,
-              height: 30,
-                width: 60,
-              child: Text("Save", style: AppFont.getRoboto12Style(color: Colors.white),),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                color: AppColor.primaryColor,
-              ),
+Widget getAppBar(BuildContext context,
+    {String title = "",
+    bool showRightAction = false,
+    Function onTapRightAction}) {
+  return PreferredSize(
+    preferredSize: Size.fromHeight(50),
+    child: SafeArea(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        //mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: Icon(
+              Icons.arrow_back,
+              color: AppColor.appGreyColor,
             ),
           ),
-        ),
-        if (!showRightAction)
-          SizedBox(width: 30,)
-      ],
+          Text(
+            title,
+            style: AppFont.getCircular18Style(),
+          ),
+          if (showRightAction)
+            GestureDetector(
+              onTap: onTapRightAction,
+              child: Padding(
+                padding: EdgeInsets.only(right: 20.0),
+                child: Container(
+                  alignment: Alignment.center,
+                  height: 30,
+                  width: 60,
+                  child: Text(
+                    "Save",
+                    style: AppFont.getRoboto12Style(color: Colors.white),
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    color: AppColor.primaryColor,
+                  ),
+                ),
+              ),
+            ),
+          if (!showRightAction)
+            SizedBox(
+              width: 30,
+            )
+        ],
+      ),
     ),
   );
-
-
 }
