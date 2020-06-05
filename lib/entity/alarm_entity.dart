@@ -1,6 +1,7 @@
 
 
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:behend/entity/game_entity.dart';
 import 'package:behend/utils/app_color.dart';
@@ -19,7 +20,7 @@ class AlarmEntity {
   int gameType = 5; //  0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me , 5 is reminder
   String gameName;
 
-  int soundType = -1;
+  String soundFileUri;
   String soundName;
 
   // UI Prespective
@@ -40,7 +41,7 @@ AlarmEntity();
       data['gameType'] = this.gameType;
       data['gameName'] = this.gameName;
       data['soundName'] = this.soundName;
-      data['soundType'] = this.soundType;
+      data['soundType'] = this.soundFileUri;
     return data;
   }
 
@@ -56,9 +57,15 @@ AlarmEntity();
     this.gameType = parsedJson['gameType'];
     this.gameName = parsedJson['gameName'];
     this.soundName = parsedJson['soundName'];
-    this.soundType = parsedJson['soundType'];
-    game = GameEntity(gameImages[gameType], gameColor[gameType], gameColor[gameType].withOpacity(0.15));
-
+    this.soundFileUri = parsedJson['soundType'].toString();
+    if (gameType == 5) {
+      final type = Random().nextInt(4);
+      game = GameEntity(gameImages[gameType], gameColor[type]  ,
+          gameColor[type].withOpacity(0.15));
+    }else{
+      game = GameEntity(gameImages[gameType], gameColor[gameType],
+          gameColor[gameType].withOpacity(0.15));
+    }
 
 
 

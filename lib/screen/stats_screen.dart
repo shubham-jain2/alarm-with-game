@@ -15,6 +15,9 @@ class StatsScreen extends StatelessWidget {
       builder: (BuildContext context, StatsProvider value, Widget child) {
         return Column(
           children: <Widget>[
+            SizedBox(
+              height: 10.0,
+            ),
             _getCrown(context, value),
             SizedBox(
               height: 10.0,

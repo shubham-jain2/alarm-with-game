@@ -56,8 +56,11 @@ class AlarmManager extends ChangeNotifier {
   }
 
   Future<void> getRingtones() async {
-    final tones = await getRingtoneList();
-    print(tones);
+    if (_ringtones == null) {
+      final items = await getRingtoneList();
+      _ringtones = Map<String, dynamic>.from(items);
+      notifyListeners();
+    }
 
   }
 

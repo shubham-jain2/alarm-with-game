@@ -108,7 +108,7 @@ class AlarmScreen extends StatelessWidget {
                                 ),
                                 SizedBox(width: 16.0,),
                                 Container(
-                                  width: MediaQuery.of(context).size.width * 0.45,
+                                  width: MediaQuery.of(context).size.width * 0.42,
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     crossAxisAlignment: CrossAxisAlignment.start,

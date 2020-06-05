@@ -18,7 +18,7 @@ class SoundSelectorScreen extends StatelessWidget {
         body: Consumer<SettingProvider>(builder: (context, model, child) {
           return Consumer<AlarmManager>(
             builder: (BuildContext context, AlarmManager value, Widget child) {
-             // value.getRingtones();
+             value.getRingtones();
               return Consumer<AlarmProvider>(
                 builder: (BuildContext context, AlarmProvider provider, Widget child) {
                   return Container(
@@ -51,15 +51,15 @@ class SoundSelectorScreen extends StatelessWidget {
                                   }
                                   return ListTile(
                                     title: Text(
-                                      "Sound $index",
+                                      value.ringtones.keys.toList()[index],
                                       style: AppFont.getCircular18Style(),
                                     ),
                                     leading: Image.asset(AppIcons.music),
-                                    onTap: () => provider.setSoundName(index,  "Sound $index"),
-                                    trailing: provider.currentAlarm.soundType == index ? Icon(Icons.check) : Container(width: 1,),
+                                    onTap: () => provider.setSoundName(value.ringtones.values.toList()[index],  value.ringtones.keys.toList()[index]),
+                                    trailing: provider.currentAlarm.soundName == value.ringtones.keys.toList()[index] ? Icon(Icons.check) : Container(width: 1,),
                                   );
                                 },
-                                itemCount: 20, //value.ringtones == null ? 0 : value.ringtones.length
+                                itemCount: value.ringtones == null ? 0 : value.ringtones.keys.toList().length
                    ),
                           ),
                         ),

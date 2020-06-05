@@ -114,8 +114,8 @@ bool forEdit = false;
     notifyListeners();
   }
 
-  void setSoundName(int value, String name) {
-    _currentAlarm.soundType = value;
+  void setSoundName(String value, String name) {
+    _currentAlarm.soundFileUri = value;
     _currentAlarm.soundName = name;
     notifyListeners();
   }
