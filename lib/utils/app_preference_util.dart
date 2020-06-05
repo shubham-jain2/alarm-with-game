@@ -97,8 +97,8 @@ class PreferenceUtil {
     return await _prefs.setBool(key, value);
   }
 
-  Future<bool> writeInt(int key, int value) async {
-    return await _prefs.setInt("$key", value);
+  Future<bool> writeInt(String key, int value) async {
+    return await _prefs.setInt(key, value);
   }
 
   Future<bool> writeString(String key, String value) async {

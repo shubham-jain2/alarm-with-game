@@ -27,6 +27,7 @@ class StatsScreen extends StatelessWidget {
   }
 
   Widget _getCrown(BuildContext context, StatsProvider provider) {
+
     return Container(
       height: MediaQuery.of(context).size.height * 0.2,
       padding: EdgeInsets.only(left: 20.0, right: 20.0),
@@ -43,7 +44,7 @@ class StatsScreen extends StatelessWidget {
                 radius: 100,
                 backgroundColor: AppColor.primaryColor.withOpacity(0.4),
                 progressColor: AppColor.primaryColor,
-                percent: provider.getcrowns() / 100,
+                percent: (7 - DateTime.now().weekday) / 10,//provider.getcrowns() / 100,
                 lineWidth: 8.0,
                 center: Image.asset(AppImages.crown),
               ),
@@ -55,7 +56,7 @@ class StatsScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Text(
-                        "${provider.getcrowns().toInt()} Crowns",
+                        "Crowns",
                         style: AppFont.getCircular18Style(),
                       ),
                       Text(
@@ -202,7 +203,7 @@ class BarChartSample1 extends StatelessWidget {
 
   BarChartData mainBarData() {
     return BarChartData(
-      maxY: 5,
+      maxY: 50,
 //      barTouchData: BarTouchData(
 //        touchTooltipData: BarTouchTooltipData(
 //            tooltipBgColor: Colors.blueGrey,
@@ -248,7 +249,16 @@ class BarChartSample1 extends StatelessWidget {
 //      ),
       titlesData: FlTitlesData(
         show: true,
-        bottomTitles: SideTitles(
+
+        leftTitles: SideTitles(
+          showTitles: true,
+          textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
+          margin: 16,
+          getTitles: (double value) {
+            return value.toInt().toString();
+          },
+        ),
+        topTitles: SideTitles(
           showTitles: true,
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
@@ -271,14 +281,6 @@ class BarChartSample1 extends StatelessWidget {
               default:
                 return '';
             }
-          },
-        ),
-        leftTitles: SideTitles(
-          showTitles: true,
-          textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
-          margin: 16,
-          getTitles: (double value) {
-            return value.toInt().toString();
           },
         ),
       ),

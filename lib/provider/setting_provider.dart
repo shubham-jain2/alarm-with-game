@@ -40,7 +40,7 @@ void  setweekendStreakActivated(bool value) {
 bool get activateColorfulTheme => _activateColorfulTheme;
 
  void activeColorfulTheme(bool value) {
-   AppPreferenceUtil().writeBool(PreferenceKeys.colorFulTheme, value);
+   AppPreferenceUtil().writeBool(PreferenceKeys.colorFulTheme, !value);
   _activateColorfulTheme = value;
   notifyListeners();
 }

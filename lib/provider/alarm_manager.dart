@@ -10,6 +10,10 @@ class AlarmManager extends ChangeNotifier {
   static const platform = const MethodChannel(CHANNEL);
   var currentArgs = {};
   BuildContext navContext;
+  Map<String, dynamic> _ringtones;
+
+
+  Map<String, dynamic> get ringtones => _ringtones;
 
   get showAlarm => currentAlarmId > 0;
 
@@ -50,4 +54,12 @@ class AlarmManager extends ChangeNotifier {
     if (showAlarm)
       onAlarmAppear(currentAlarmId);
   }
+
+  Future<void> getRingtones() async {
+    final tones = await getRingtoneList();
+    print(tones);
+
+  }
+
+
 }

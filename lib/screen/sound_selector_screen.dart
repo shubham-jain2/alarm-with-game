@@ -1,3 +1,4 @@
+import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/home_screen.dart';
@@ -15,53 +16,61 @@ class SoundSelectorScreen extends StatelessWidget {
     return Container(
       child: Scaffold(
         body: Consumer<SettingProvider>(builder: (context, model, child) {
-          return Consumer<AlarmProvider>(
-            builder: (BuildContext context, AlarmProvider provider, Widget child) {
-              return Container(
-                decoration: BoxDecoration(gradient: getLinerGradient(model)),
-                child: Column(children: [
-                  AppBar(
-                    title: Text("Sound", style: AppFont.getCircular20Style()),
-                    centerTitle: true,
-                    backgroundColor: Colors.transparent,
-                    elevation: 0.0,
-                    iconTheme: IconThemeData(color: AppColor.appGreyColor),
-                  ),
-                  Expanded(
-                    child: Container(
-                      width: MediaQuery.of(context).size.width * 0.9,
-
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14.0),
-                          color: AppColor.appBackgroundColor),
-                      child: Padding(
-                        padding: EdgeInsets.only(left: 20.0),
-                        child: ListView.builder(
-                            itemBuilder: (context, index) {
-                              if (index == 0) {
-                                return Text(
-                                  "Device Sound",
-                                  style: AppFont.getRoboto14Style(
-                                      color: AppColor.primaryColor, isBold: true),
-                                );
-                              }
-                              return ListTile(
-                                title: Text(
-                                  "Sound $index",
-                                  style: AppFont.getCircular18Style(),
-                                ),
-                                leading: Image.asset(AppIcons.music),
-                                onTap: () => provider.setSoundName(index,  "Sound $index"),
-                                trailing: provider.currentAlarm.soundType == index ? Icon(Icons.check) : Container(width: 1,),
-                              );
-                            },
-                            itemCount: 20),
+          return Consumer<AlarmManager>(
+            builder: (BuildContext context, AlarmManager value, Widget child) {
+             // value.getRingtones();
+              return Consumer<AlarmProvider>(
+                builder: (BuildContext context, AlarmProvider provider, Widget child) {
+                  return Container(
+                    decoration: BoxDecoration(gradient: getLinerGradient(model)),
+                    child: Column(children: [
+                      AppBar(
+                        title: Text("Sound", style: AppFont.getCircular20Style()),
+                        centerTitle: true,
+                        backgroundColor: Colors.transparent,
+                        elevation: 0.0,
+                        iconTheme: IconThemeData(color: AppColor.appGreyColor),
                       ),
-                    ),
-                  ),
-                ]),
+                      Expanded(
+                        child: Container(
+                          width: MediaQuery.of(context).size.width * 0.9,
+
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14.0),
+                              color: AppColor.appBackgroundColor),
+                          child: Padding(
+                            padding: EdgeInsets.only(left: 20.0),
+                            child: ListView.builder(
+                                itemBuilder: (context, index) {
+                                  if (index == 0) {
+                                    return Text(
+                                      "Device Sounds",
+                                      style: AppFont.getRoboto14Style(
+                                          color: AppColor.primaryColor, isBold: true),
+                                    );
+                                  }
+                                  return ListTile(
+                                    title: Text(
+                                      "Sound $index",
+                                      style: AppFont.getCircular18Style(),
+                                    ),
+                                    leading: Image.asset(AppIcons.music),
+                                    onTap: () => provider.setSoundName(index,  "Sound $index"),
+                                    trailing: provider.currentAlarm.soundType == index ? Icon(Icons.check) : Container(width: 1,),
+                                  );
+                                },
+                                itemCount: 20, //value.ringtones == null ? 0 : value.ringtones.length
+                   ),
+                          ),
+                        ),
+                      ),
+                    ]),
+                  );
+                },
               );
+
             },
+
           );
         }),
       ),

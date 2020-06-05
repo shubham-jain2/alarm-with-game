@@ -5,10 +5,12 @@ import 'dart:convert';
 import 'package:behend/entity/game_entity.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/app_preference_util.dart';
+import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 
 class AlarmEntity {
-  int id = DateTime.now().millisecondsSinceEpoch;
+  int id;
   String title;
   String time = "07:00 AM";
   bool isReminder = false;
@@ -29,7 +31,7 @@ AlarmEntity();
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
+    data['id'] = this.id == null ? getUniqueId() : this.id;
     data['title'] = this.title;
     data['time'] = this.time;
     data['isReminder'] = this.isReminder;
@@ -62,6 +64,15 @@ AlarmEntity();
 
 
   }
+
+  int getUniqueId() {
+    final id = (AppPreferenceUtil().readInt(PreferenceKeys.unigueId) ?? 4) + 1;
+    AppPreferenceUtil().writeInt(PreferenceKeys.unigueId, id);
+    return id;
+
+  }
+
+
 
 }
 

@@ -176,6 +176,7 @@ bool forEdit = false;
               _savedAlarms.removeAt(position);
               _saveAlarmModification();
               Scaffold.of(context).showSnackBar(SnackBar(
+                duration: Duration(milliseconds: 200),
                 content: Text("Item deleted"),
               ));
               Navigator.of(context).pop();
