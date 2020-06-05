@@ -9,23 +9,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'entity/alarm_entity.dart';
 
-//These functions should be called from the background events only, not from UI
+//This function should be called from the background events only, not from UI
 void onAlarmTriggered(int alarmId) {
   final DateTime now = DateTime.now();
   final int isolateId = Isolate.current.hashCode;
   print(
       "[$now] Hello, world! isolate=$isolateId function='$onAlarmTriggered' alarm id = $alarmId");
+
+  //TODO maybe due to below statement alarm stopped working after this line
+  scheduleNextAlarm(alarmId);
+
   SharedPreferences.getInstance().then((value) {
     AppPreferenceUtil(pref: value);
     var tmp = AppPreferenceUtil().readBool(PreferenceKeys.overlay);
     print("show overlay $tmp");
-    AlarmEntity entity = AlarmProvider().getAlarmById(alarmId);
+    AlarmEntity entity = AlarmProvider.manual().getAlarmById(alarmId);
     entity.id = alarmId;
     var bgChannel = MethodChannel("myBackgroundChannel");
     bgChannel.setMethodCallHandler((call) {
       if (call.method == "alarmCancelled") {
         var cancelAlarmId = call.arguments;
-        onAlarmCancelled(cancelAlarmId);
+        onAlarmActionCancel(cancelAlarmId);
       }
       return Future.value("ok");
     });
@@ -41,20 +45,25 @@ void onAlarmTriggered(int alarmId) {
   });
 }
 
-void onAlarmAppear(int alarmId){
-  scheduleNextAlarm(alarmId);
-}
-
-void onAlarmCancelled(int alarmId) {
-  print("user cancelled an alarm with id $alarmId");
+void onAlarmActionCancel(int alarmId) {
+  print("user cancel action for an alarm with id $alarmId");
   //TODO update crown count here and other stuff
   scheduleNextAlarm(alarmId);
 }
 
-scheduleNextAlarm(int alarmId){
-  //TODO this alarm has triggered, schedule again for one shot
-  Duration duration = const Duration(seconds: 10);
-  print("${DateTime.now()} schedule one shot alarm in $duration for alarm id $alarmId");
-  AndroidAlarmManager.oneShot(duration, alarmId, onAlarmTriggered,
-      wakeup: true);
+scheduleNextAlarm(int alarmId) {
+  //TODO alarm provider can be user in a better way
+  scheduleAlarm(AlarmProvider.manual().getAlarmById(alarmId));
+}
+
+scheduleAlarm(AlarmEntity alarm) {
+  if (alarm == null) return;
+  final scheduleTimestamp = alarm.nextTriggerTimestamp();
+  print("scheduling at $scheduleTimestamp $alarm");
+  AndroidAlarmManager.oneShotAt(scheduleTimestamp, alarm.id, onAlarmTriggered);
+}
+
+cancelAlarm(int alarmId) {
+  print("cancelling alarm with id $alarmId");
+  return AndroidAlarmManager.cancel(alarmId);
 }

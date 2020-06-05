@@ -32,7 +32,7 @@ Future<void> main() async {
         create: (_) => SettingProvider(),
       ),
       ChangeNotifierProvider(
-        create: (_) => AlarmProvider(),
+        create: (_) => AlarmProvider.manual(),
       ),
       ChangeNotifierProvider(
         create: (_) => StatsProvider(),
