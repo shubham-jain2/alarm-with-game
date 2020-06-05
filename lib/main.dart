@@ -40,7 +40,7 @@ Future<void> main() async {
       ChangeNotifierProvider(
         create: (_) => StatsProvider(),
       )
-    ], child: MyApp2()));
+    ], child: MyApp()));
   });
   //TODO remove this after testing is done.
   scheduleNextAlarm(ALARM_ID);
@@ -88,7 +88,7 @@ class _MyApp2State extends State<MyApp2> {
         home: Consumer<AlarmManager>(
           builder: (context, provider, child) {
             if (provider.showAlarm) {
-              return AlarmAppearScreen();
+              return AlarmAppearScreen(provider.currentAlarmId);
             } else {
               return HomeScreen();
             }
