@@ -9,10 +9,15 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
 class StatsScreen extends StatelessWidget {
+  final years = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug","Sep","Oct","Nov","Dec"];
+
   @override
   Widget build(BuildContext context) {
     return Consumer<StatsProvider>(
       builder: (BuildContext context, StatsProvider value, Widget child) {
+        if (value.currentWeekDate == null){
+          value.changeWeekToPrevious(false);
+        }
         return Column(
           children: <Widget>[
             SizedBox(
@@ -96,25 +101,32 @@ class StatsScreen extends StatelessWidget {
                   children: <Widget>[
                     IconButton(
                       icon: Icon(Icons.arrow_back_ios),
-                      onPressed: () {},
+                      onPressed: ()  => provider.changeWeekToPrevious(true),
                     ),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Text(
-                        "May",
-                        style: AppFont.getCircular18Style(),
-                      ),
+                    DropdownButton<String>(
+                      items: years.map((String value) {
+                        return DropdownMenuItem<String>(
+                          value: value,
+                          child: Text(
+                            value,
+                            style: AppFont.getCircular18Style(),
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (item){
+                        provider.onChangeMonth(years.indexOf(item));
+                      },
                     ),
                     IconButton(
                       icon: Icon(Icons.arrow_forward_ios),
-                      onPressed: () {},
+                      onPressed: () => provider.changeWeekToPrevious(true),
                     )
                   ],
                 ),
                 SizedBox(
                   height: 20.0,
                 ),
-                Expanded(child: BarChartSample1()),
+                Expanded(child: BarChartSample1(provider)),
                 SizedBox(
                   height: 10.0,
                 ),
@@ -146,8 +158,11 @@ class BarChartSample1 extends StatelessWidget {
 
   final Color barBackgroundColor = AppColor.primaryColor.withOpacity(0.2);
   final Duration animDuration = const Duration(milliseconds: 250);
+  final StatsProvider provider;
+  final weekNames = ["M", "T", "W", "T","F","S", "S"];
 
-  int touchedIndex;
+  BarChartSample1(this.provider);
+
 
   @override
   Widget build(BuildContext context) {
@@ -157,48 +172,40 @@ class BarChartSample1 extends StatelessWidget {
     );
   }
 
-  BarChartGroupData makeGroupData(
-    int x,
-    double y, {
-    bool isTouched = false,
-    Color barColor = AppColor.primaryColor,
-    double width = 20,
-    List<int> showTooltips = const [],
-  }) {
+  BarChartGroupData makeGroupData(int x, double y) {
     return BarChartGroupData(
       x: x,
       barRods: [
         BarChartRodData(
-          y: isTouched ? y + 1 : y,
-          color: barColor,
-          width: width,
+          y: y,
+            color: AppColor.primaryColor,
+          width: 16,
           backDrawRodData: BackgroundBarChartRodData(
+            y: 20,
             show: true,
-            y: 5,
             color: barBackgroundColor,
           ),
         ),
       ],
-      showingTooltipIndicators: showTooltips,
     );
   }
 
   List<BarChartGroupData> showingGroups() => List.generate(7, (i) {
         switch (i) {
           case 0:
-            return makeGroupData(0, 2, isTouched: i == touchedIndex);
+            return makeGroupData(0, 2);
           case 1:
-            return makeGroupData(1, 4, isTouched: i == touchedIndex);
+            return makeGroupData(1, 10,);
           case 2:
-            return makeGroupData(2, 3, isTouched: i == touchedIndex);
+            return makeGroupData(2, 14, );
           case 3:
-            return makeGroupData(3, 5, isTouched: i == touchedIndex);
+            return makeGroupData(3, 9);
           case 4:
-            return makeGroupData(4, 4, isTouched: i == touchedIndex);
+            return makeGroupData(4, 4);
           case 5:
-            return makeGroupData(5, 5, isTouched: i == touchedIndex);
+            return makeGroupData(5, 13);
           case 6:
-            return makeGroupData(6, 3, isTouched: i == touchedIndex);
+            return makeGroupData(6, 20,);
           default:
             return null;
         }
@@ -206,50 +213,6 @@ class BarChartSample1 extends StatelessWidget {
 
   BarChartData mainBarData() {
     return BarChartData(
-      maxY: 50,
-//      barTouchData: BarTouchData(
-//        touchTooltipData: BarTouchTooltipData(
-//            tooltipBgColor: Colors.blueGrey,
-//            getTooltipItem: (group, groupIndex, rod, rodIndex) {
-//              String weekDay;
-//              switch (group.x.toInt()) {
-//                case 0:
-//                  weekDay = 'Monday';
-//                  break;
-//                case 1:
-//                  weekDay = 'Tuesday';
-//                  break;
-//                case 2:
-//                  weekDay = 'Wednesday';
-//                  break;
-//                case 3:
-//                  weekDay = 'Thursday';
-//                  break;
-//                case 4:
-//                  weekDay = 'Friday';
-//                  break;
-//                case 5:
-//                  weekDay = 'Saturday';
-//                  break;
-//                case 6:
-//                  weekDay = 'Sunday';
-//                  break;
-//              }
-//              return BarTooltipItem(
-//                  weekDay + '\n' + (rod.y - 1).toString(), TextStyle(color: Colors.yellow));
-//            }),
-//        touchCallback: (barTouchResponse) {
-////          setState(() {
-////            if (barTouchResponse.spot != null &&
-////                barTouchResponse.touchInput is! FlPanEnd &&
-////                barTouchResponse.touchInput is! FlLongPressEnd) {
-////              touchedIndex = barTouchResponse.spot.touchedBarGroupIndex;
-////            } else {
-////              touchedIndex = -1;
-////            }
-////          });
-//        },
-//      ),
       titlesData: FlTitlesData(
         show: true,
 
@@ -257,8 +220,18 @@ class BarChartSample1 extends StatelessWidget {
           showTitles: true,
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
+          interval: 5,
           getTitles: (double value) {
             return value.toInt().toString();
+          },
+        ),
+        bottomTitles: SideTitles(
+          showTitles: true,
+          textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
+          margin: 16,
+          getTitles: (double value) {
+          final index = value.toInt();
+          return '${provider.currentWeekDate[index].day} \n ${weekNames[index]}';
           },
         ),
         topTitles: SideTitles(
@@ -266,24 +239,8 @@ class BarChartSample1 extends StatelessWidget {
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
           getTitles: (double value) {
-            switch (value.toInt()) {
-              case 0:
-                return 'M';
-              case 1:
-                return 'T';
-              case 2:
-                return 'W';
-              case 3:
-                return 'T';
-              case 4:
-                return 'F';
-              case 5:
-                return 'S';
-              case 6:
-                return 'S';
-              default:
-                return '';
-            }
+            final index = value.toInt();
+           return "${provider.currentWeekDate[index].day} \n ${weekNames[index]}";
           },
         ),
       ),
