@@ -5,6 +5,10 @@ import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 class AlarmAppearScreen extends StatefulWidget {
+  final int currentAlarmId;
+
+  AlarmAppearScreen(this.currentAlarmId);
+
   @override
   _AlarmAppearScreenState createState() => _AlarmAppearScreenState();
 }

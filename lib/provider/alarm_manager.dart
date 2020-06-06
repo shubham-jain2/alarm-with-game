@@ -51,8 +51,8 @@ class AlarmManager extends ChangeNotifier {
   }
 
   _handleIntent() {
-    if (showAlarm)
-      onAlarmAppear(currentAlarmId);
+//    if (showAlarm)
+//      onAlarmAppear(currentAlarmId);
   }
 
   Future<void> getRingtones() async {

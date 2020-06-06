@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:behend/background_alarm_helper.dart';
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
@@ -9,16 +10,18 @@ import 'package:intl/intl.dart';
 class AlarmProvider extends ChangeNotifier {
   final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   List<AlarmEntity> _savedAlarms = List<AlarmEntity>();
-bool forEdit = false;
+  bool forEdit = false;
+
+  AlarmProvider.manual() {
+    getsavedAlarms();
+  }
 
   List<AlarmEntity> getsavedAlarms() {
     if (_savedAlarms != null) {
       _savedAlarms.clear();
     }
 
-    if (AppPreferenceUtil()
-        .readString(PreferenceKeys.alarms)
-        .length > 20) {
+    if (AppPreferenceUtil().readString(PreferenceKeys.alarms).length > 20) {
       final jsonString = AppPreferenceUtil().readString(PreferenceKeys.alarms);
 
       List<dynamic> items = jsonDecode(jsonString);
@@ -29,9 +32,7 @@ bool forEdit = false;
     return _savedAlarms;
   }
 
-
   AlarmEntity _currentAlarm = AlarmEntity();
-
 
   set currentAlarm(AlarmEntity value) {
     _currentAlarm = value;
@@ -64,7 +65,6 @@ bool forEdit = false;
     notifyListeners();
   }
 
-
   void setRepeatfor(int day) {
     if (_currentAlarm.repeatDays.contains(day)) {
       _currentAlarm.repeatDays.remove(day);
@@ -80,14 +80,15 @@ bool forEdit = false;
 
   void setalarmType(bool toReminder) {
     _currentAlarm.isReminder = toReminder;
-    if(toReminder) {
+    if (toReminder) {
       _currentAlarm.gameType = 5;
     }
     notifyListeners();
   }
 
   void saveAlarm(BuildContext context) {
-    showDialog(context: context,
+    showDialog(
+        context: context,
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text("Save"),
@@ -102,10 +103,8 @@ bool forEdit = false;
                 child: Text("Ok"),
               )
             ],
-
           );
-        }
-    );
+        });
   }
 
   void setGameType(int value, String name) {
@@ -120,8 +119,6 @@ bool forEdit = false;
     notifyListeners();
   }
 
-
-
   int getGameType() {
     return _currentAlarm.gameType;
   }
@@ -130,78 +127,78 @@ bool forEdit = false;
     if (_savedAlarms == null) {
       _savedAlarms = [_currentAlarm];
     } else {
-      this._savedAlarms.removeWhere((element) => element.id == _currentAlarm.id);
+      this
+          ._savedAlarms
+          .removeWhere((element) => element.id == _currentAlarm.id);
 
       this._savedAlarms.add(_currentAlarm);
     }
 
     _currentAlarm = AlarmEntity();
     print(jsonEncode(_savedAlarms));
-   _saveAlarmModification();
-   notifyListeners();
+    _saveAlarmModification();
+    notifyListeners();
     Navigator.of(context).pop();
     Navigator.of(context).pop();
   }
 
   void _saveAlarmModification() {
-    AppPreferenceUtil().writeString(
-        PreferenceKeys.alarms, jsonEncode(_savedAlarms));
+    //TODO modifications should be checked.. if repeat days or time changed.. old alarm should be cancelled and scheduled again.
+    AppPreferenceUtil()
+        .writeString(PreferenceKeys.alarms, jsonEncode(_savedAlarms));
   }
 
   void setAlarmActivation(int index, bool active) {
     this._savedAlarms[index].active = active;
+    //TODO should wait for cancel and schedule alarm future callback to make sure its fail safe
+    if (!active)
+      cancelAlarm(this._savedAlarms[index].id);
+    else
+      scheduleAlarm(this._savedAlarms[index]);
+
     _saveAlarmModification();
     notifyListeners();
-
-
   }
 
   void onDeleteAt(int position, BuildContext context) {
-    showDialog(context: context,
-    builder: (c){
-      return AlertDialog(
-        title: Text("Delete Alarm"),
-        content: Text("Do you really want to delete alarm"),
-        actions: <Widget>[
-          FlatButton(
-            onPressed: () {
-
-              Navigator.of(context).pop();
-              notifyListeners();
-      },
-            child: Text("Cancel"),
-          ),
-          FlatButton(
-            onPressed: () {
-              _savedAlarms.removeAt(position);
-              _saveAlarmModification();
-              Scaffold.of(context).showSnackBar(SnackBar(
-                duration: Duration(milliseconds: 200),
-                content: Text("Item deleted"),
-              ));
-              Navigator.of(context).pop();
-              notifyListeners();
-
-            },
-            child: Text("Ok"),
-          )
-        ],
-
-      );
-    }
-    );
-
-
+    showDialog(
+        context: context,
+        builder: (c) {
+          return AlertDialog(
+            title: Text("Delete Alarm"),
+            content: Text("Do you really want to delete alarm"),
+            actions: <Widget>[
+              FlatButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  notifyListeners();
+                },
+                child: Text("Cancel"),
+              ),
+              FlatButton(
+                onPressed: () {
+                  final alarmToDelete = _savedAlarms.removeAt(position);
+                  if (alarmToDelete != null) {
+                    //TODO fail safe check missing : should wait for cancel future to resolve before actually deleting
+                    cancelAlarm(alarmToDelete.id);
+                  }
+                  _saveAlarmModification();
+                  Scaffold.of(context).showSnackBar(SnackBar(
+                    duration: Duration(milliseconds: 200),
+                    content: Text("Item deleted"),
+                  ));
+                  Navigator.of(context).pop();
+                  notifyListeners();
+                },
+                child: Text("Ok"),
+              )
+            ],
+          );
+        });
   }
 
   AlarmEntity getAlarmById(int alarmId) {
-    //TODO make it correct for now returning first alarm
-    return getsavedAlarms()[0];
-    return _savedAlarms.firstWhere((element) => element.id==alarmId);
+    return _savedAlarms.firstWhere((element) => element.id == alarmId,
+        orElse: () => null);
   }
-
-
-
-
-
 }
