@@ -39,8 +39,6 @@ Future<void> main() async {
       )
     ], child: MyApp()));
   });
-  //TODO remove this after testing is done.
-  scheduleNextAlarm(ALARM_ID);
 }
 
 class MyApp2 extends StatefulWidget {

@@ -143,13 +143,14 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void _saveAlarmModification() {
+    //TODO modifications should be checked.. if repeat days or time changed.. old alarm should be cancelled and scheduled again.
     AppPreferenceUtil()
         .writeString(PreferenceKeys.alarms, jsonEncode(_savedAlarms));
   }
 
   void setAlarmActivation(int index, bool active) {
     this._savedAlarms[index].active = active;
-    //TODO should wait for cancel alarm future callback to make sure its fail safe
+    //TODO should wait for cancel and schedule alarm future callback to make sure its fail safe
     if (!active)
       cancelAlarm(this._savedAlarms[index].id);
     else
@@ -176,7 +177,11 @@ class AlarmProvider extends ChangeNotifier {
               ),
               FlatButton(
                 onPressed: () {
-                  _savedAlarms.removeAt(position);
+                  final alarmToDelete = _savedAlarms.removeAt(position);
+                  if (alarmToDelete != null) {
+                    //TODO fail safe check missing : should wait for cancel future to resolve before actually deleting
+                    cancelAlarm(alarmToDelete.id);
+                  }
                   _saveAlarmModification();
                   Scaffold.of(context).showSnackBar(SnackBar(
                     duration: Duration(milliseconds: 200),

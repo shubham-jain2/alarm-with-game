@@ -13,14 +13,12 @@ import 'entity/alarm_entity.dart';
 void onAlarmTriggered(int alarmId) {
   final DateTime now = DateTime.now();
   final int isolateId = Isolate.current.hashCode;
-  print(
-      "[$now] Hello, world! isolate=$isolateId function='$onAlarmTriggered' alarm id = $alarmId");
-
-  //TODO maybe due to below statement alarm stopped working after this line
-  scheduleNextAlarm(alarmId);
+  print("[$now] onAlarmTriggered isolate=$isolateId alarm id = $alarmId");
 
   SharedPreferences.getInstance().then((value) {
     AppPreferenceUtil(pref: value);
+    scheduleNextAlarm(alarmId);
+
     var tmp = AppPreferenceUtil().readBool(PreferenceKeys.overlay);
     print("show overlay $tmp");
     AlarmEntity entity = AlarmProvider.manual().getAlarmById(alarmId);
@@ -53,14 +51,16 @@ void onAlarmActionCancel(int alarmId) {
 
 scheduleNextAlarm(int alarmId) {
   //TODO alarm provider can be user in a better way
-  scheduleAlarm(AlarmProvider.manual().getAlarmById(alarmId));
+  return scheduleAlarm(AlarmProvider.manual().getAlarmById(alarmId));
 }
 
 scheduleAlarm(AlarmEntity alarm) {
-  if (alarm == null) return;
+  if (alarm == null) return Future.error("alarm should not be null");
   final scheduleTimestamp = alarm.nextTriggerTimestamp();
   print("scheduling at $scheduleTimestamp $alarm");
-  AndroidAlarmManager.oneShotAt(scheduleTimestamp, alarm.id, onAlarmTriggered);
+  return AndroidAlarmManager.oneShotAt(
+      scheduleTimestamp, alarm.id, onAlarmTriggered,
+      wakeup: true, exact: true);
 }
 
 cancelAlarm(int alarmId) {

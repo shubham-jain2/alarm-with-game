@@ -108,7 +108,7 @@ class AlarmEntity {
     final today = nowStamp.weekday;
     final nextWeekday = repeatDays.firstWhere((element) {
       return includeToday ? (element + 1) >= today : (element + 1) > today;
-    }, orElse: () => repeatDays[0]);
+    }, orElse: () => repeatDays[0] + 1);
 
     var resultStamp = new DateTime(nowStamp.year, nowStamp.month, nowStamp.day,
         triggerTime.minute, triggerTime.hour);
@@ -128,5 +128,4 @@ class AlarmEntity {
   String toString() {
     return 'AlarmEntity{id: $id, title: $title, time: $time, repeatDays: $repeatDays, active: $active, gameName: $gameName, soundName: $soundName}';
   }
-
 }
