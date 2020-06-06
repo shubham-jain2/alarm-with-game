@@ -9,7 +9,8 @@ import 'package:intl/intl.dart';
 
 class AlarmProvider extends ChangeNotifier {
   final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  List<AlarmEntity> _savedAlarms = List<AlarmEntity>();
+  List<AlarmEntity> _savedAlarms;
+
   bool forEdit = false;
 
   AlarmProvider.manual() {
@@ -19,6 +20,8 @@ class AlarmProvider extends ChangeNotifier {
   List<AlarmEntity> getsavedAlarms() {
     if (_savedAlarms != null) {
       _savedAlarms.clear();
+    } else {
+      _savedAlarms = [];
     }
 
     if (AppPreferenceUtil().readString(PreferenceKeys.alarms).length > 20) {
@@ -198,6 +201,9 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   AlarmEntity getAlarmById(int alarmId) {
+    if (_savedAlarms == null) {
+      getsavedAlarms();
+    }
     return _savedAlarms.firstWhere((element) => element.id == alarmId,
         orElse: () => null);
   }
