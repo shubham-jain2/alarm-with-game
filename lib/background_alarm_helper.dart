@@ -55,13 +55,12 @@ Future<bool> scheduleAlarm(AlarmEntity alarm) async {
   if (alarm == null) return Future.error("alarm should not be null");
   final scheduleTimestamp = alarm.nextTriggerTimestamp();
   print("scheduling at $scheduleTimestamp $alarm");
-  final result =
-//  await AndroidAlarmManager.oneShotAt(
-//      scheduleTimestamp, alarm.id, onAlarmTriggered,
-//      wakeup: true, exact: true);
+  final result = await AndroidAlarmManager.oneShotAt(
+      scheduleTimestamp, alarm.id, onAlarmTriggered,
+      wakeup: true, exact: true);
 
-      await AndroidAlarmManager.oneShot(
-          Duration(seconds: 10), alarm.id, onAlarmTriggered);
+//      await AndroidAlarmManager.oneShot(
+//          Duration(seconds: 10), alarm.id, onAlarmTriggered);
   print(
       "scheduling of alarm with id ${alarm.id} ${result ? "succeeded" : "failed"}");
 
