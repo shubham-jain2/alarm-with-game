@@ -20,6 +20,7 @@ return items;
 
  updateScoreCard() {
   for (int i = 0; i < 8; i++) {
+    //6 is for June change value as per your requirement
     final now = DateTime.utc(2020,6,i);
     final crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount);
     final hasAdd = Random().nextBool();

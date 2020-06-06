@@ -39,6 +39,7 @@ dependencies:
   flutter_tindercard: 0.1.8
   url_launcher: 5.4.10
   flutter_html: ^0.8.2
+  webview_flutter: 0.3.22+1
 
 
 
@@ -66,7 +67,7 @@ flutter:
     - assets/icons/
     - assets/icons/2x/
     - assets/icons/3x/
-    - assets/files/PoliticadeprivacidadPrivacyPolicyALSoftware.txt
+    - assets/files/PoliticadeprivacidadPrivacyPolicyALSoftware.html
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

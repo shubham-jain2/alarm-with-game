@@ -13,5 +13,6 @@ static const String crownCount = "crownCount";
 static const String result = "result";
 
 static const String unigueId = "uniqueId";
+static const String alarmBackground = "alarmBackground";
 
 }

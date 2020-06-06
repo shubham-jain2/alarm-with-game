@@ -1,7 +1,12 @@
+import 'dart:math';
+
+import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/screen/games/easy_sort.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/app_preference_util.dart';
+import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
@@ -19,14 +24,30 @@ class AlarmAppearScreen extends StatefulWidget {
 class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   final months = ["Jan", "Feb", "Mar", "April","May", "June", "Jul", "Aug", "Sep", "Oct", "Nov","Dec"];
+  final backbrounds = [
+    "",
+    AppImages.background1,
+    AppImages.background2,
+    AppImages.background3,
+    AppImages.background4,
+    AppImages.background5,
+    AppImages.background6,
+    AppImages.background7,
+    AppImages.background8,
+    AppImages.background9,
+    AppImages.background10,
+    AppImages.background11,
+    AppImages.background12,
+  ];
 
   @override
   Widget build(BuildContext context) {
+    AppPreferenceUtil().writeString(PreferenceKeys.alarmBackground,  backbrounds[Random().nextInt(12)]);
     return Material(
       child: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/images/background_7.jpg"),
+            image: AssetImage(AppPreferenceUtil().readString(PreferenceKeys.alarmBackground)),
             fit: BoxFit.fill,
           ),
         ),
@@ -123,6 +144,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _continue() {
+    updateScoreCard();
     Navigator.of(context)
         .push(MaterialPageRoute(builder: (BuildContext context) {
       return EasySortScreen();

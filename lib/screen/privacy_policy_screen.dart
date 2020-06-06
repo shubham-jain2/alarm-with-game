@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
@@ -8,6 +10,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:provider/provider.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 
 class PrivacyPolicyScreen extends StatefulWidget{
@@ -17,10 +20,10 @@ class PrivacyPolicyScreen extends StatefulWidget{
 
 class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
-  String text = "";
+  WebViewController _controller;
   @override
   Widget build(BuildContext context) {
-    getFileData();
+
     return Consumer<SettingProvider>(
       builder: (BuildContext context, SettingProvider model, Widget child) {
         return Container(
@@ -47,14 +50,13 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                     color: AppColor.appBackgroundColor,
                   borderRadius: BorderRadius.all(Radius.circular(14))
                 ),
-                  child: Center(
-                    child: SingleChildScrollView(
-                      child: Html(
-                        data: text,
-                        padding: EdgeInsets.all(8.0),
+                  child: WebView(
 
-                      ),
-                    ),
+                      initialUrl: 'about:blank',
+                      onWebViewCreated: (WebViewController webViewController) {
+                        _controller = webViewController;
+                        getFileData();
+                      }
                   )
               ),
             ),
@@ -65,10 +67,12 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   }
 
   Future<String> getFileData() async {
-    final text =  await rootBundle.loadString("assets/files/PoliticadeprivacidadPrivacyPolicyALSoftware.txt");
-    setState(() {
-      this.text = text;
-    });
+    final text =  await rootBundle.loadString("assets/files/PoliticadeprivacidadPrivacyPolicyALSoftware.html");
+    _controller.loadUrl( Uri.dataFromString(
+        text,
+        mimeType: 'text/html',
+        encoding: Encoding.getByName('utf-8')
+    ).toString());
   }
 
 
