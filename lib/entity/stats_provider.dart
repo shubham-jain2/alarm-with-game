@@ -7,7 +7,7 @@ import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 
 class StatsProvider extends ChangeNotifier {
-  int _crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount);
+  int crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount) ?? 0;
   DateTime _now = DateTime.now();
 
   DateTime get now => _now;

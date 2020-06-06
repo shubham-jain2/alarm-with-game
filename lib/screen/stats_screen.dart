@@ -79,7 +79,7 @@ class StatsScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         Text(
-                          "Crowns",
+                          "${provider.crowns} Crowns",
                           style: AppFont.getCircular18Style(),
                         ),
                         Text(
@@ -225,7 +225,7 @@ class BarChartSample1 extends StatelessWidget {
           margin: 16,
           getTitles: (double value) {
             final index = value.toInt();
-            return "${provider.currentWeekDate[index].day} \n ${weekNames[index]}";
+            return "${provider.crowns}";
           },
         ),
       ),

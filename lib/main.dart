@@ -6,9 +6,11 @@ import 'package:behend/entity/stats_provider.dart';
 import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
+import 'package:behend/provider/game/known_color_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/known_color.dart';
 
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_preference_util.dart';
@@ -17,7 +19,6 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'background_alarm_helper.dart';
 import 'screen/home_screen.dart';
 
 Future<void> main() async {
@@ -121,6 +122,8 @@ class MyApp extends StatelessWidget {
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
     ]);
+    // uncomment this and open this function
+    //updateScoreCard();
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,

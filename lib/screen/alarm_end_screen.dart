@@ -1,6 +1,8 @@
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/app_preference_util.dart';
+import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -28,7 +30,8 @@ class AlarmEndScreen extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage("assets/images/background_7.jpg"),
+                  image: AssetImage(AppPreferenceUtil()
+                      .readString(PreferenceKeys.alarmBackground)),
                   fit: BoxFit.cover,
                 ),
               ),
