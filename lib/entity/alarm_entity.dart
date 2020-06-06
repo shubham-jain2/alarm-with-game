@@ -91,6 +91,8 @@ class AlarmEntity {
     final triggerTime = df.parse(time);
     final nowStamp = new DateTime.now();
     var includeToday = false;
+
+    //Checking if trigger time is more than current time
     if (triggerTime.hour > nowStamp.hour ||
         (triggerTime.hour == nowStamp.hour &&
             triggerTime.minute > nowStamp.minute + 1)) {
@@ -101,8 +103,8 @@ class AlarmEntity {
     }
     final today = nowStamp.weekday;
     final nextWeekday = repeatDays.firstWhere((element) {
-      return includeToday ? (element + 1) >= today : (element + 1) > today;
-    }, orElse: () => repeatDays[0] + 1);
+          return includeToday ? (element + 1) >= today : (element + 1) > today;
+        }, orElse: () => repeatDays[0]) + 1;
 
     var resultStamp = new DateTime(nowStamp.year, nowStamp.month, nowStamp.day,
         triggerTime.minute, triggerTime.hour);
