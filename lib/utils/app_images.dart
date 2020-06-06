@@ -12,6 +12,7 @@ class AppImages {
   static const String green_right = imagesPath + 'green_right.png';
   static const String logo_blue = imagesPath + 'logo_blue.jpg';
   static const String logo_green = imagesPath + 'logo_green.jpg';
+  static const String ad = imagesPath + 'ad.png';
 
 
 }
@@ -35,4 +36,6 @@ class AppIcons {
   static const String surpriseMe = iconPath + "surprise_me.png";
   static const String music = iconPath + "music.png";
   static const String reminder = iconPath + "reminder.png";
+  static const String allarmIconBig = iconPath + "allarm_icon_big.png";
+
 }

@@ -7,6 +7,7 @@ import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
+import 'package:behend/screen/alarm_end_screen.dart';
 
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_preference_util.dart';

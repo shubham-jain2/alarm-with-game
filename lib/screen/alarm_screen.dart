@@ -1,6 +1,6 @@
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/provider/alarm_provider.dart';
-import 'package:behend/screen/alarm_view_screen.dart';
+import 'package:behend/screen/alarm_modify_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 
@@ -59,7 +59,7 @@ class AlarmScreen extends StatelessWidget {
   void pushAlarmViewScreen(context) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => AlarmViewScreen()),
+      MaterialPageRoute(builder: (context) => AlarmModifyScreen()),
     );
   }
 

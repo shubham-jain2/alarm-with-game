@@ -24,6 +24,7 @@ class GameResult {
 class ScoreCard {
 	DateTime playingDate;
 	List<GameResult> games;
+	
 
 	ScoreCard(this.playingDate, this.games);
 

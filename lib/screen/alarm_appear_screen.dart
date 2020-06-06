@@ -1,11 +1,14 @@
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/screen/games/easy_sort.dart';
+import 'package:behend/utils/app_font.dart';
+import 'package:behend/utils/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 class AlarmAppearScreen extends StatefulWidget {
   final int currentAlarmId;
+
 
   AlarmAppearScreen(this.currentAlarmId);
 
@@ -14,10 +17,12 @@ class AlarmAppearScreen extends StatefulWidget {
 }
 
 class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
+  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  final months = ["Jan", "Feb", "Mar", "April","May", "June", "Jul", "Aug", "Sep", "Oct", "Nov","Dec"];
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    return Material(
       child: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
@@ -29,39 +34,82 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
           builder: (BuildContext context, AlarmManager value, Widget child) {
             value.playRingtone("0");
             return Column(
-              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                SafeArea(
+                    child: Padding(
+                  padding: const EdgeInsets.only(top: 20.0),
+                  child: Image.asset(AppImages.logo),
+                )),
+                Column(
                   children: <Widget>[
-                    OutlineButton(
-                      color: Colors.white,
-                      child: Text("Cancel"),
-                      splashColor: Colors.white,
-                      shape: new RoundedRectangleBorder(
-                          borderRadius: new BorderRadius.circular(30.0)),
-                      onPressed: () {
-                        _cancelAlarm(value);
-                      },
+                    Image.asset(AppIcons.allarmIconBig),
+                    SizedBox(height: 6,),
+                    Text(
+                      "07:00 AM",
+                      style: AppFont.getCircular48Style(color: Colors.white),
                     ),
-                    FlatButton(
-                      color: Colors.white,
-                      child: Text(
-                        "Continue",
-                      ),
-                      onPressed: _continue,
-                    ),
-                    FlatButton(
-                      color: Colors.white,
-                      child: Text(
-                        "Cancel",
-                      ),
-                      onPressed: () {
-                        _cancelAlarm(value);
-                      },
-                    ),
+                    SizedBox(height: 6,),
+                    Text(
+                      "${weekDays[DateTime.now().weekday - 1]} · ${months[DateTime.now().month]}",
+                      style: AppFont.getCircular18Style(color: Colors.white),
+                    )
                   ],
                 ),
+                Column(
+                  children: <Widget>[
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        SizedBox(
+                          height: 50,
+                          width: 150,
+                          child: OutlineButton(
+                            borderSide: BorderSide(color: Colors.white),
+                            color: Colors.white,
+                            child: Text(
+                              "Cancel",
+                              style: AppFont.getCircular16Style(
+                                  color: Colors.white),
+                            ),
+                            splashColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: new BorderRadius.circular(14.0)),
+                            onPressed: () {
+                              _cancelAlarm(value);
+                            },
+                          ),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        SizedBox(
+                          height: 50,
+                          width: 150,
+                          child: FlatButton(
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14.0)),
+                            color: Colors.white,
+                            child: Text(
+                              "Continue",
+                              style: AppFont.getCircular16Style(),
+                            ),
+                            onPressed: _continue,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      height: 60,
+                      width: double.maxFinite,
+                      color: Colors.white.withOpacity(0.75),
+                      child: Center(child: Text("AD SPACE")),
+                    ),
+                  ],
+                )
               ],
             );
           },
@@ -72,7 +120,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 
   void _cancelAlarm(AlarmManager value) {
     value.stopRingtone();
-
   }
 
   void _continue() {
