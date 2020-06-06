@@ -58,9 +58,13 @@ scheduleAlarm(AlarmEntity alarm) {
   if (alarm == null) return Future.error("alarm should not be null");
   final scheduleTimestamp = alarm.nextTriggerTimestamp();
   print("scheduling at $scheduleTimestamp $alarm");
+
   return AndroidAlarmManager.oneShotAt(
       scheduleTimestamp, alarm.id, onAlarmTriggered,
       wakeup: true, exact: true);
+
+//  return AndroidAlarmManager.oneShot(
+//      Duration(seconds: 10), alarm.id, onAlarmTriggered);
 }
 
 cancelAlarm(int alarmId) {

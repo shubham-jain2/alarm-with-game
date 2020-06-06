@@ -40,6 +40,24 @@ Future<void> main() async {
     ], child: MyApp()));
   });
 }
+//TODO experiment to run alarm in a different screen
+Future<void> alarm() async {
+  print("launching alarm entry point____----___");
+  WidgetsFlutterBinding.ensureInitialized();
+  await AndroidAlarmManager.initialize();
+
+  SharedPreferences.getInstance().then((value) {
+    AppPreferenceUtil(pref: value);
+    runApp(MultiProvider(providers: [
+      ChangeNotifierProvider(
+        create: (_) => AlarmManager(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => AlarmProvider.manual(),
+      )
+    ], child: MyApp2()));
+  });
+}
 
 class MyApp2 extends StatefulWidget {
   @override
