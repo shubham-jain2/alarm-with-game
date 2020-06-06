@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:behend/entity/stats_provider.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
@@ -121,7 +123,7 @@ class StatsScreen extends StatelessWidget {
                     ),
                     IconButton(
                       icon: Icon(Icons.arrow_forward_ios),
-                      onPressed: () => provider.changeWeekToPrevious(true),
+                      onPressed: () => provider.changeWeekToPrevious(false),
                     )
                   ],
                 ),
@@ -172,18 +174,19 @@ class BarChartSample1 extends StatelessWidget {
     );
   }
 
-  BarChartGroupData makeGroupData(int x, double y) {
+  BarChartGroupData makeGroupData(DateTime x, double y) {
+
     return BarChartGroupData(
-      x: x,
+      x: x.day,
       barRods: [
         BarChartRodData(
-          y: y,
+          y: provider.now.month == x.month ? y : 0.0,
           color: AppColor.primaryColor,
           width: 16,
           backDrawRodData: BackgroundBarChartRodData(
-            y: 20,
+            y: max(provider.dateWiseCrown.reduce((curr, next) => curr > next? curr: next).toDouble(), 25.0),
             show: true,
-            color: barBackgroundColor,
+            color: provider.now.month == x.month ?  barBackgroundColor : AppColor.appGreyColor,
           ),
         ),
       ],
@@ -191,33 +194,7 @@ class BarChartSample1 extends StatelessWidget {
   }
 
   List<BarChartGroupData> showingGroups() => List.generate(7, (i) {
-        switch (i) {
-          case 0:
-            return makeGroupData(0, 2);
-          case 1:
-            return makeGroupData(
-              1,
-              10,
-            );
-          case 2:
-            return makeGroupData(
-              2,
-              14,
-            );
-          case 3:
-            return makeGroupData(3, 9);
-          case 4:
-            return makeGroupData(4, 4);
-          case 5:
-            return makeGroupData(5, 13);
-          case 6:
-            return makeGroupData(
-              6,
-              20,
-            );
-          default:
-            return null;
-        }
+       return makeGroupData(provider.currentWeekDate[i], provider.dateWiseCrown[i].toDouble());
       });
 
   BarChartData mainBarData() {

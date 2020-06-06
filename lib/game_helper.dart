@@ -19,23 +19,27 @@ return items;
 }
 
  updateScoreCard() {
-final now = DateTime.now();
-final crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount);
-final hasAdd = Random().nextBool();
-final newCrowns = hasAdd ? (crowns + 1) : (crowns -1);
-  List<ScoreCard> card = getScoreCard();
-  final scoreCard = ScoreCard(DateTime.utc(now.year, now.month, now.day), newCrowns);
-  if (card.isNotEmpty) {
-    card.removeWhere((element) => element.playingDate == scoreCard.playingDate);
-    card.add(scoreCard);
-  }else{
-    card = [scoreCard];
-  }
+  for (int i = 0; i < 8; i++) {
+    final now = DateTime.utc(2020,6,i);
+    final crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount);
+    final hasAdd = Random().nextBool();
+    final newCrowns = Random().nextInt(40);//hasAdd ? (crowns + 1) : (crowns - 1);
+    List<ScoreCard> card = getScoreCard();
+    final scoreCard = ScoreCard(
+        DateTime.utc(now.year, now.month, now.day), newCrowns);
+    if (card.isNotEmpty) {
+      card.removeWhere((element) =>
+      element.playingDate == scoreCard.playingDate);
+      card.add(scoreCard);
+    } else {
+      card = [scoreCard];
+    }
 
-  final temp = card.isNotEmpty
-      ? card.map((v) => v.toJson()).toList()
-      : null;
-  AppPreferenceUtil().writeString(PreferenceKeys.result, jsonEncode(temp));
-  print(jsonEncode(temp));
+    final temp = card.isNotEmpty
+        ? card.map((v) => v.toJson()).toList()
+        : null;
+    AppPreferenceUtil().writeString(PreferenceKeys.result, jsonEncode(temp));
+    print(jsonEncode(temp));
+  }
 }
 

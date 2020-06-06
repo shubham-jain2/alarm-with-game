@@ -1,44 +1,57 @@
 import 'dart:convert';
 
 import 'package:behend/entity/game_result.dart';
+import 'package:behend/game_helper.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 
 class StatsProvider extends ChangeNotifier {
   int _crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount);
-  var _now = DateTime.now();
+  DateTime _now = DateTime.now();
+
+  DateTime get now => _now;
   List<DateTime> _currentWeekDate;
+  List<int> dateWiseCrown;
+  final _scoreCard = getScoreCard();
 
   List<DateTime> get currentWeekDate => _currentWeekDate;
 
   double getcrowns() {
-
     return 0.5;
   }
-  void _calculateGraphData() {
-  var year = _now.year;
-  var month = _now.month;
-  var weekday =  _now.weekday - 1 ; // 0 == Monday .. 6 == Sunday  for 0 = Sunday use _now.weekday - 1 .
-  var day = _now.day - weekday;
-   _currentWeekDate = [for (var i = 0; i < 7; i++) DateTime.utc(year, month, day + i)];
-   notifyListeners();
-}
 
-void changeWeekToPrevious(bool next) {
-    if (_currentWeekDate != null){
+  void _calculateGraphData() {
+    var year = _now.year;
+    var month = _now.month;
+    var weekday = _now.weekday -
+        1; // 0 == Monday .. 6 == Sunday  for 0 = Sunday use _now.weekday - 1 .
+    var day = _now.day - weekday;
+    _currentWeekDate = [
+      for (var i = 0; i < 7; i++) DateTime.utc(year, month, day + i)
+    ];
+    dateWiseCrown = _currentWeekDate
+        .map((e) => _scoreCard
+            .firstWhere((element) => element.playingDate == e,
+                orElse: () => ScoreCard(e,0))
+            .crowns)
+        .toList();
+    notifyListeners();
+  }
+
+  void changeWeekToPrevious(bool next) {
+    if (_currentWeekDate != null) {
       print(_currentWeekDate.last.subtract(Duration(days: 1)));
-      
-      
-      _now = next ? _currentWeekDate.first.subtract(Duration(days: 1)) : _currentWeekDate.last.add(Duration(days: 1));
+
+      _now = next
+          ? _currentWeekDate.first.subtract(Duration(days: 1))
+          : _currentWeekDate.last.add(Duration(days: 1));
     }
     _calculateGraphData();
-}
+  }
 
-void onChangeMonth(int index){
-    _now = DateTime.utc(_now.year, index +1, _now.day);
+  void onChangeMonth(int index) {
+    _now = DateTime.utc(_now.year, index + 1, _now.day);
     _calculateGraphData();
+  }
 }
-
-}
-
