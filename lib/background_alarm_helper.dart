@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
+import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/services.dart';
@@ -15,12 +16,10 @@ void onAlarmTriggered(int alarmId) {
   final int isolateId = Isolate.current.hashCode;
   print("[$now] onAlarmTriggered isolate=$isolateId alarm id = $alarmId");
 
-  SharedPreferences.getInstance().then((value) {
+  SharedPreferences.getInstance().then((value) async {
+    await value.reload();
     AppPreferenceUtil(pref: value);
     scheduleNextAlarm(alarmId);
-
-    var tmp = AppPreferenceUtil().readBool(PreferenceKeys.overlay);
-    print("show overlay $tmp");
     AlarmEntity entity = AlarmProvider.manual().getAlarmById(alarmId);
     entity.id = alarmId;
     var bgChannel = MethodChannel("myBackgroundChannel");
@@ -33,11 +32,10 @@ void onAlarmTriggered(int alarmId) {
     });
     bgChannel
         .invokeMethod(
-            tmp ? "playAlarmFullScreen" : "playAlarmMin", entity.toJson())
-        .then((value) {
-//      Map val = value.cast<dynamic, dynamic>();
-//      print(value);
-    }).catchError((e) {
+            SettingProvider.isOverlay ? "playAlarmFullScreen" : "playAlarmMin",
+            entity.toJson())
+        .then((value) {})
+        .catchError((e) {
       print(e.toString());
     });
   });
@@ -46,7 +44,6 @@ void onAlarmTriggered(int alarmId) {
 void onAlarmActionCancel(int alarmId) {
   print("user cancel action for an alarm with id $alarmId");
   //TODO update crown count here and other stuff
-  scheduleNextAlarm(alarmId);
 }
 
 scheduleNextAlarm(int alarmId) {
@@ -54,20 +51,27 @@ scheduleNextAlarm(int alarmId) {
   return scheduleAlarm(AlarmProvider.manual().getAlarmById(alarmId));
 }
 
-scheduleAlarm(AlarmEntity alarm) {
+Future<bool> scheduleAlarm(AlarmEntity alarm) async {
   if (alarm == null) return Future.error("alarm should not be null");
   final scheduleTimestamp = alarm.nextTriggerTimestamp();
   print("scheduling at $scheduleTimestamp $alarm");
+  final result =
+//  await AndroidAlarmManager.oneShotAt(
+//      scheduleTimestamp, alarm.id, onAlarmTriggered,
+//      wakeup: true, exact: true);
 
-  return AndroidAlarmManager.oneShotAt(
-      scheduleTimestamp, alarm.id, onAlarmTriggered,
-      wakeup: true, exact: true);
+      await AndroidAlarmManager.oneShot(
+          Duration(seconds: 10), alarm.id, onAlarmTriggered);
+  print(
+      "scheduling of alarm with id ${alarm.id} ${result ? "succeeded" : "failed"}");
 
-//  return AndroidAlarmManager.oneShot(
-//      Duration(seconds: 10), alarm.id, onAlarmTriggered);
+  return result;
 }
 
-cancelAlarm(int alarmId) {
-  print("cancelling alarm with id $alarmId");
-  return AndroidAlarmManager.cancel(alarmId);
+Future<bool> cancelAlarm(int alarmId) async {
+  final result = await AndroidAlarmManager.cancel(alarmId);
+  print(
+      "cancelling of alarm with id $alarmId ${result ? "succeeded" : "failed"}");
+
+  return result;
 }

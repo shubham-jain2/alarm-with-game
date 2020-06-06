@@ -44,7 +44,7 @@ class SettingScreen extends StatelessWidget {
              subtitle: Text("Show upon other apps", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor)),
              trailing: Checkbox(
                activeColor: AppColor.primaryColor,
-               value: model.isOverlay,
+               value: SettingProvider.isOverlay,
                onChanged: model.setOverlay,
              ),
 

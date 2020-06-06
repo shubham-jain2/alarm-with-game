@@ -202,6 +202,7 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   AlarmEntity getAlarmById(int alarmId) {
+    if (alarmId <= 0) return null;
     if (_savedAlarms == null) {
       getsavedAlarms();
     }

@@ -42,7 +42,9 @@ Future<void> main() async {
     ], child: MyApp()));
   });
 }
+
 //TODO experiment to run alarm in a different screen
+@pragma('vm:entry-point')
 Future<void> alarm() async {
   print("launching alarm entry point____----___");
   WidgetsFlutterBinding.ensureInitialized();
@@ -85,7 +87,6 @@ class _MyApp2State extends State<MyApp2> {
       child: MaterialApp(
         title: 'Flutter Demo',
         theme: ThemeData(
-
           // This is the theme of your application.
           //
           // Try running your application with "flutter run". You'll see the
@@ -103,11 +104,8 @@ class _MyApp2State extends State<MyApp2> {
         ),
         home: Consumer<AlarmManager>(
           builder: (context, provider, child) {
-            if (provider.showAlarm) {
-              return AlarmAppearScreen(provider.currentAlarmId);
-            } else {
-              return HomeScreen();
-            }
+            //TODO add appropriate widget here for loading
+            return AlarmAppearScreen(provider.currentAlarmId);
           },
         ),
       ),

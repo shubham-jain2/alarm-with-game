@@ -1,7 +1,5 @@
-import 'package:behend/entity/alarm_entity.dart';
-import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
-import 'package:behend/screen/games/easy_sort.dart';
+import 'package:behend/screen/alarm_end_screen.dart';
 import 'package:behend/screen/games/known_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -47,7 +45,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
         ),
         child: Consumer<AlarmProvider>(
           builder: (BuildContext context, AlarmProvider value, Widget child) {
-            AlarmManager.playRingtone("0");
             return Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
@@ -63,7 +60,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                       height: 6,
                     ),
                     Text(
-                      value.getAlarmById(widget._currentAlarmId).time,
+                      value.getAlarmById(widget._currentAlarmId)?.time ?? "",
                       style: AppFont.getCircular48Style(color: Colors.white),
                     ),
                     SizedBox(
@@ -138,7 +135,11 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _cancelAlarm() {
-    AlarmManager.stopRingtone();
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (BuildContext context) {
+      return AlarmEndScreen();
+    }));
+    Navigator.pop(context);
   }
 
   void _continue() {
@@ -146,5 +147,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
         .push(MaterialPageRoute(builder: (BuildContext context) {
       return KnownColorScreen();
     }));
+    Navigator.pop(context);
   }
 }
