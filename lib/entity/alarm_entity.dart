@@ -16,8 +16,7 @@ class AlarmEntity {
   bool isReminder = false;
   List<int> repeatDays = []; //0 monday .... 6 sunday
   bool active = true;
-  int gameType =
-      5; //  0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me , 5 is reminder
+  int gameType;//  0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me
   String gameName;
 
   String soundFileUri;
@@ -74,14 +73,9 @@ class AlarmEntity {
     this.gameName = parsedJson['gameName'];
     this.soundName = parsedJson['soundName'];
     this.soundFileUri = parsedJson['soundType'].toString();
-    if (gameType == 5) {
-      final type = Random().nextInt(4);
-      game = GameEntity(gameImages[gameType], gameColor[type],
-          gameColor[type].withOpacity(0.15));
-    } else {
-      game = GameEntity(gameImages[gameType], gameColor[gameType],
+      game = GameEntity(isReminder ? AppIcons.reminder: gameImages[gameType], gameColor[gameType],
           gameColor[gameType].withOpacity(0.15));
-    }
+
   }
 
   int getUniqueId() {

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:behend/background_alarm_helper.dart';
 import 'package:behend/entity/alarm_entity.dart';
@@ -81,7 +82,7 @@ class AlarmProvider extends ChangeNotifier {
   void setalarmType(bool toReminder) {
     _currentAlarm.isReminder = toReminder;
     if (toReminder) {
-      _currentAlarm.gameType = 5;
+      _currentAlarm.gameType = Random().nextInt(4);
     }
     notifyListeners();
   }

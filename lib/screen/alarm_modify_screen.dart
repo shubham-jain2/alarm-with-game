@@ -357,7 +357,7 @@ if (provider.currentAlarm.soundFileUri == -1) {
   return;
 }
 
-if (!provider.currentAlarm.isReminder && provider.currentAlarm.gameType == 5 )  {
+if (!provider.currentAlarm.isReminder && provider.currentAlarm.gameName == null )  {
   showErrorDialogue("Please Select a game", context);
   return;
 }

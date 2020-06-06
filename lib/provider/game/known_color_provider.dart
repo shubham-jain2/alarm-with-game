@@ -38,11 +38,11 @@ bool _isLastchance = false;
       _currentScore -= 1;
       this._isLastchance = false;
       if(_currentScore == 0){
-        _saveScore();
+
       }
     }else{
       if (this._isLastchance) {
-        _saveScore();
+        updateScoreCard();
       }else{
         this._isLastchance = true;
         _currentScore += 1;
@@ -52,10 +52,7 @@ bool _isLastchance = false;
     notifyListeners();
   }
 
-  void _saveScore() {
 
-    updateScoreCard(GameResult(DateTime.now(), true, 4));
-  }
 
 }
 

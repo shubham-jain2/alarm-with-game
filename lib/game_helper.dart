@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
+import 'package:flutter/cupertino.dart';
 
 import 'entity/game_result.dart';
 
@@ -16,18 +18,18 @@ List<ScoreCard> getScoreCard() {
 return items;
 }
 
- updateScoreCard(GameResult result) {
-
+ updateScoreCard() {
+final now = DateTime.now();
+final crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount);
+final hasAdd = Random().nextBool();
+final newCrowns = hasAdd ? (crowns + 1) : (crowns -1);
   List<ScoreCard> card = getScoreCard();
-  if (card.isEmpty) {
-    card = [ScoreCard(result.playingDate, [result])];
+  final scoreCard = ScoreCard(DateTime.utc(now.year, now.month, now.day), newCrowns);
+  if (card.isNotEmpty) {
+    card.removeWhere((element) => element.playingDate == scoreCard.playingDate);
+    card.add(scoreCard);
   }else{
-    ScoreCard item = card.firstWhere((element) => element.playingDate == result.playingDate, orElse: () => null);
-    if (item != null){
-      item.games.add(result);
-    }else{
-      card.add(ScoreCard(result.playingDate, [result]));
-    }
+    card = [scoreCard];
   }
 
   final temp = card.isNotEmpty
@@ -36,3 +38,4 @@ return items;
   AppPreferenceUtil().writeString(PreferenceKeys.result, jsonEncode(temp));
   print(jsonEncode(temp));
 }
+
