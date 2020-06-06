@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:behend/entity/stats_provider.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
@@ -9,13 +11,26 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
 class StatsScreen extends StatelessWidget {
-  final years = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug","Sep","Oct","Nov","Dec"];
+  final years = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Consumer<StatsProvider>(
       builder: (BuildContext context, StatsProvider value, Widget child) {
-        if (value.currentWeekDate == null){
+        if (value.currentWeekDate == null) {
           value.changeWeekToPrevious(false);
         }
         return Column(
@@ -35,52 +50,51 @@ class StatsScreen extends StatelessWidget {
   }
 
   Widget _getCrown(BuildContext context, StatsProvider provider) {
-
     return Container(
-      height: MediaQuery.of(context).size.height * 0.2,
-      padding: EdgeInsets.only(left: 20.0, right: 20.0),
-      child: Card(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(15.0))),
-        child: Padding(
-          padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              CircularPercentIndicator(
-                radius: 100,
-                backgroundColor: AppColor.primaryColor.withOpacity(0.4),
-                progressColor: AppColor.primaryColor,
-                percent: (7 - DateTime.now().weekday) / 10,//provider.getcrowns() / 100,
-                lineWidth: 8.0,
-                center: Image.asset(AppImages.crown),
-              ),
-              Expanded(
-                child: Container(
-                  padding: EdgeInsets.only(left: 10.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Text(
-                        "Crowns",
-                        style: AppFont.getCircular18Style(),
-                      ),
-                      Text(
-                        "Wake up on time everyday of the week to earn crowns!!",
-                        style: AppFont.getRoboto14Style(
-                            color: AppColor.appGreyColor),
-                      )
-                    ],
-                  ),
+        height: MediaQuery.of(context).size.height * 0.2,
+        padding: EdgeInsets.only(left: 20.0, right: 20.0),
+        child: Card(
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(15.0))),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 20.0, right: 20.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                CircularPercentIndicator(
+                  radius: 100,
+                  backgroundColor: AppColor.primaryColor.withOpacity(0.4),
+                  progressColor: AppColor.primaryColor,
+                  percent: (7 - DateTime.now().weekday) / 10,
+                  //provider.getcrowns() / 100,
+                  lineWidth: 8.0,
+                  center: Image.asset(AppImages.crown),
                 ),
-              )
-            ],
+                Expanded(
+                  child: Container(
+                    padding: EdgeInsets.only(left: 10.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Text(
+                          "Crowns",
+                          style: AppFont.getCircular18Style(),
+                        ),
+                        Text(
+                          "Wake up on time everyday of the week to earn crowns!!",
+                          style: AppFont.getRoboto14Style(
+                              color: AppColor.appGreyColor),
+                        )
+                      ],
+                    ),
+                  ),
+                )
+              ],
+            ),
           ),
-        ),
-      )
-      );
+        ));
   }
 
   Widget _getGraph(BuildContext context, StatsProvider provider) {
@@ -101,25 +115,15 @@ class StatsScreen extends StatelessWidget {
                   children: <Widget>[
                     IconButton(
                       icon: Icon(Icons.arrow_back_ios),
-                      onPressed: ()  => provider.changeWeekToPrevious(true),
+                      onPressed: () => provider.changeWeekToPrevious(true),
                     ),
-                    DropdownButton<String>(
-                      items: years.map((String value) {
-                        return DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(
-                            value,
-                            style: AppFont.getCircular18Style(),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (item){
-                        provider.onChangeMonth(years.indexOf(item));
-                      },
+                    Text(
+                      years[provider.currentWeekDate.first.month - 1],
+                      style: AppFont.getCircular18Style(),
                     ),
                     IconButton(
                       icon: Icon(Icons.arrow_forward_ios),
-                      onPressed: () => provider.changeWeekToPrevious(true),
+                      onPressed: () => provider.changeWeekToPrevious(false),
                     )
                   ],
                 ),
@@ -155,14 +159,12 @@ class StatsScreen extends StatelessWidget {
 }
 
 class BarChartSample1 extends StatelessWidget {
-
   final Color barBackgroundColor = AppColor.primaryColor.withOpacity(0.2);
   final Duration animDuration = const Duration(milliseconds: 250);
   final StatsProvider provider;
-  final weekNames = ["M", "T", "W", "T","F","S", "S"];
+  final weekNames = ["M", "T", "W", "T", "F", "S", "S"];
 
   BarChartSample1(this.provider);
-
 
   @override
   Widget build(BuildContext context) {
@@ -172,18 +174,19 @@ class BarChartSample1 extends StatelessWidget {
     );
   }
 
-  BarChartGroupData makeGroupData(int x, double y) {
+  BarChartGroupData makeGroupData(DateTime x, double y) {
+
     return BarChartGroupData(
-      x: x,
+      x: x.day,
       barRods: [
         BarChartRodData(
-          y: y,
-            color: AppColor.primaryColor,
+          y: provider.now.month == x.month ? y : 0.0,
+          color: AppColor.primaryColor,
           width: 16,
           backDrawRodData: BackgroundBarChartRodData(
-            y: 20,
+            y: max(provider.dateWiseCrown.reduce((curr, next) => curr > next? curr: next).toDouble(), 25.0),
             show: true,
-            color: barBackgroundColor,
+            color: provider.now.month == x.month ?  barBackgroundColor : AppColor.appGreyColor,
           ),
         ),
       ],
@@ -191,31 +194,13 @@ class BarChartSample1 extends StatelessWidget {
   }
 
   List<BarChartGroupData> showingGroups() => List.generate(7, (i) {
-        switch (i) {
-          case 0:
-            return makeGroupData(0, 2);
-          case 1:
-            return makeGroupData(1, 10,);
-          case 2:
-            return makeGroupData(2, 14, );
-          case 3:
-            return makeGroupData(3, 9);
-          case 4:
-            return makeGroupData(4, 4);
-          case 5:
-            return makeGroupData(5, 13);
-          case 6:
-            return makeGroupData(6, 20,);
-          default:
-            return null;
-        }
+       return makeGroupData(provider.currentWeekDate[i], provider.dateWiseCrown[i].toDouble());
       });
 
   BarChartData mainBarData() {
     return BarChartData(
       titlesData: FlTitlesData(
         show: true,
-
         leftTitles: SideTitles(
           showTitles: true,
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
@@ -230,8 +215,8 @@ class BarChartSample1 extends StatelessWidget {
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
           getTitles: (double value) {
-          final index = value.toInt();
-          return '${provider.currentWeekDate[index].day} \n ${weekNames[index]}';
+            final index = value.toInt();
+            return '${provider.currentWeekDate[index].day} \n ${weekNames[index]}';
           },
         ),
         topTitles: SideTitles(
@@ -240,7 +225,7 @@ class BarChartSample1 extends StatelessWidget {
           margin: 16,
           getTitles: (double value) {
             final index = value.toInt();
-           return "${provider.currentWeekDate[index].day} \n ${weekNames[index]}";
+            return "${provider.currentWeekDate[index].day} \n ${weekNames[index]}";
           },
         ),
       ),

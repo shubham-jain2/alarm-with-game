@@ -23,26 +23,28 @@ class GameResult {
 
 class ScoreCard {
 	DateTime playingDate;
-	List<GameResult> games;
-	
+	//List<GameResult> games;
+	int crowns;
 
-	ScoreCard(this.playingDate, this.games);
+	ScoreCard(this.playingDate, this.crowns);
 
 	ScoreCard.fromJsonMap(Map<String, dynamic> map) {
 		playingDate = DateTime.parse(map["playingDate"]);
-		games = map["games"] != null
-				? List<GameResult>.from(
-				map["games"].map((it) => GameResult.fromJsonMap(it)))
-				: null;
+		crowns = map["crowns"];
+//		games = map["games"] != null
+//				? List<GameResult>.from(
+//				map["games"].map((it) => GameResult.fromJsonMap(it)))
+//				: null;
 	}
 
 
 	Map<String, dynamic> toJson() {
 		final Map<String, dynamic> data = new Map<String, dynamic>();
 		data['playingDate'] = playingDate.toIso8601String();
-		data['games'] = games != null
-				? this.games.map((v) => v.toJson()).toList()
-				: null;
+//		data['games'] = games != null
+//				? this.games.map((v) => v.toJson()).toList()
+//				: null;
+		data["crowns"] = crowns;
 		return data;
 	}
 

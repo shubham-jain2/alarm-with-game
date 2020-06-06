@@ -3,6 +3,7 @@ import 'dart:isolate';
 
 import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:behend/entity/stats_provider.dart';
+import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';

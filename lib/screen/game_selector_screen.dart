@@ -72,7 +72,9 @@ final List<Color> _colors = [
                             subtitle: Text(_subtitles[position], style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),) ,
                             leading: Image.asset(_images[position], color: _colors[position],),
                             onTap: () => provider.setGameType(position, _titles[position]),
-                            trailing: provider.getGameType() == position ? Icon(Icons.check) : Container(width: 1,),
+                            trailing: provider.getGameType() == position && provider.currentAlarm.gameName != null
+
+                                ? Icon(Icons.check) : Container(width: 1,),
 
                           );
 
