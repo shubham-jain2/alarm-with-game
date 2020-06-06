@@ -10,10 +10,9 @@ import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 class AlarmAppearScreen extends StatefulWidget {
-  final int currentAlarmId;
+  final int _currentAlarmId;
 
-
-  AlarmAppearScreen(this.currentAlarmId);
+  AlarmAppearScreen(this._currentAlarmId);
 
   @override
   _AlarmAppearScreenState createState() => _AlarmAppearScreenState();
@@ -35,13 +34,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     "Nov",
     "Dec"
   ];
-  AlarmEntity _currentAlarm;
-
-  @override
-  void initState() {
-    _currentAlarm =
-        Provider.of<AlarmProvider>(context).getAlarmById(widget.currentAlarmId);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,32 +45,32 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
             fit: BoxFit.fill,
           ),
         ),
-        child: Consumer<AlarmManager>(
-          builder: (BuildContext context, AlarmManager value, Widget child) {
-            value.playRingtone("0");
+        child: Consumer<AlarmProvider>(
+          builder: (BuildContext context, AlarmProvider value, Widget child) {
+            AlarmManager.playRingtone("0");
             return Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 SafeArea(
                     child: Padding(
-                      padding: const EdgeInsets.only(top: 20.0),
-                      child: Image.asset(AppImages.logo),
-                    )),
+                  padding: const EdgeInsets.only(top: 20.0),
+                  child: Image.asset(AppImages.logo),
+                )),
                 Column(
                   children: <Widget>[
                     Image.asset(AppIcons.allarmIconBig),
-                    SizedBox(height: 6,),
+                    SizedBox(
+                      height: 6,
+                    ),
                     Text(
-                      _currentAlarm.time,
+                      value.getAlarmById(widget._currentAlarmId).time,
                       style: AppFont.getCircular48Style(color: Colors.white),
                     ),
-                    SizedBox(height: 6,),
+                    SizedBox(
+                      height: 6,
+                    ),
                     Text(
-                      "${weekDays[DateTime
-                          .now()
-                          .weekday - 1]} · ${months[DateTime
-                          .now()
-                          .month]}",
+                      "${weekDays[DateTime.now().weekday - 1]} · ${months[DateTime.now().month]}",
                       style: AppFont.getCircular18Style(color: Colors.white),
                     )
                   ],
@@ -103,7 +95,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                             shape: RoundedRectangleBorder(
                                 borderRadius: new BorderRadius.circular(14.0)),
                             onPressed: () {
-                              _cancelAlarm(value);
+                              _cancelAlarm();
                             },
                           ),
                         ),
@@ -145,8 +137,8 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     );
   }
 
-  void _cancelAlarm(AlarmManager value) {
-    value.stopRingtone();
+  void _cancelAlarm() {
+    AlarmManager.stopRingtone();
   }
 
   void _continue() {

@@ -25,10 +25,10 @@ class AlarmManager extends ChangeNotifier {
   Future<Map> getRingtoneList() async =>
       await platform.invokeMethod('getRingtoneList');
 
-  playRingtone(String ringtoneUri) async =>
+  static playRingtone(String ringtoneUri) async =>
       await platform.invokeMethod('playRingtone', ringtoneUri);
 
-  stopRingtone() async => await platform.invokeMethod('stopRingtone');
+  static stopRingtone() async => await platform.invokeMethod('stopRingtone');
 
   void init(BuildContext context) {
     navContext = context;

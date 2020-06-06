@@ -18,7 +18,7 @@ class AlarmEndScreen extends StatelessWidget {
         ),
         child: Consumer<AlarmManager>(
           builder: (BuildContext context, AlarmManager value, Widget child) {
-            value.playRingtone("0");
+            AlarmManager.playRingtone("0");
             return Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
