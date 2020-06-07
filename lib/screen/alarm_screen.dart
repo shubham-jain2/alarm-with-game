@@ -46,6 +46,8 @@ class AlarmScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
+
+                  //TODO Remove first to child and row for alarm
                   Padding(
                     padding: EdgeInsets.only(bottom: 30.0),
                     child: FloatingActionButton(
