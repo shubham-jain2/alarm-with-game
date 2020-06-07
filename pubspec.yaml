@@ -41,6 +41,8 @@ dependencies:
   flutter_html: ^0.8.2
   webview_flutter: 0.3.22+1
   flutter_inappbrowser:
+  flutter_webview_plugin:
+
 
 dev_dependencies:
   flutter_test:

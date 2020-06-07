@@ -7,6 +7,7 @@ class KnownColorProvider extends ChangeNotifier {
   int _currentScore = 4;
   bool _isLastchance = false;
   int _addedCard = 4;
+  bool isShuffled = false;
 
   int get currentScore => _currentScore;
   final List<KnowColor> _items = [
@@ -26,6 +27,7 @@ class KnownColorProvider extends ChangeNotifier {
 
   void initGame() {
     _items.shuffle();
+    isShuffled = true;
   }
 
   int getTotalNumber() {
