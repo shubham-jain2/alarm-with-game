@@ -36,16 +36,30 @@ class StatsProvider extends ChangeNotifier {
                 orElse: () => ScoreCard(e,0))
             .crowns)
         .toList();
+//    for (int i = 1; i<dateWiseCrown.length; i++) {
+//      if (dateWiseCrown[i]== 0 && currentWeekDate[i].day < DateTime.now().day) {
+//        dateWiseCrown[i] = dateWiseCrown[i-1];
+//      }
+//    }
+
+
     notifyListeners();
   }
 
   void changeWeekToPrevious(bool next) {
     if (_currentWeekDate != null) {
-      print(_currentWeekDate.last.subtract(Duration(days: 1)));
+      final currentMonth = _now.month;
+      if (_currentWeekDate.last.month != currentMonth && !next) {
+        _now = _currentWeekDate.last;
+      }else if(_currentWeekDate.first.month != currentMonth && next) {
+        _now = _currentWeekDate.first;
+      }else{
+        _now = next
+            ? _currentWeekDate.first.subtract(Duration(days: 1))
+            : _currentWeekDate.last.add(Duration(days: 1));
+      }
 
-      _now = next
-          ? _currentWeekDate.first.subtract(Duration(days: 1))
-          : _currentWeekDate.last.add(Duration(days: 1));
+
     }
     _calculateGraphData();
   }

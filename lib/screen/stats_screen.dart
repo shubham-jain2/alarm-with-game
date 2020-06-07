@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:behend/entity/stats_provider.dart';
+import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -66,7 +66,7 @@ class StatsScreen extends StatelessWidget {
                   radius: 100,
                   backgroundColor: AppColor.primaryColor.withOpacity(0.4),
                   progressColor: AppColor.primaryColor,
-                  percent: (7 - DateTime.now().weekday) / 10,
+                  percent: (DateTime.now().weekday) / 7,
                   //provider.getcrowns() / 100,
                   lineWidth: 8.0,
                   center: Image.asset(AppImages.crown),
@@ -118,7 +118,7 @@ class StatsScreen extends StatelessWidget {
                       onPressed: () => provider.changeWeekToPrevious(true),
                     ),
                     Text(
-                      years[provider.currentWeekDate.first.month - 1],
+                      years[provider.now.month - 1],
                       style: AppFont.getCircular18Style(),
                     ),
                     IconButton(
@@ -138,11 +138,11 @@ class StatsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
                     Text(
-                      "${provider.getcrowns().toInt()} Crowns",
+                      "Streak",
                       style: AppFont.getCircular18Style(),
                     ),
                     Text(
-                      "Wake up on time everyday of the week to earn crowns!!",
+                      "Wake up early every day to not loose your streak!!",
                       style: AppFont.getRoboto14Style(
                           color: AppColor.appGreyColor),
                       textAlign: TextAlign.center,

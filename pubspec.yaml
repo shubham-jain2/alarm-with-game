@@ -40,8 +40,7 @@ dependencies:
   url_launcher: 5.4.10
   flutter_html: ^0.8.2
   webview_flutter: 0.3.22+1
-
-
+  flutter_inappbrowser:
 
 dev_dependencies:
   flutter_test:

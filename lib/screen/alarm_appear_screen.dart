@@ -21,7 +21,7 @@ class AlarmAppearScreen extends StatefulWidget {
 }
 
 class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
-  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
   final months = ["Jan", "Feb", "Mar", "April","May", "June", "Jul", "Aug", "Sep", "Oct", "Nov","Dec"];
@@ -44,6 +44,9 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   @override
   Widget build(BuildContext context) {
     AppPreferenceUtil().writeString(PreferenceKeys.alarmBackground,  backbrounds[Random().nextInt(12)]);
+    print(backbrounds[Random().nextInt(12)]);
+
+
     return Material(
       child: Stack(
         children: <Widget>[
@@ -166,6 +169,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _cancelAlarm() {
+    updateScoreCard(hasAdd: false);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
       return AlarmEndScreen();
@@ -174,7 +178,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _continue() {
-    updateScoreCard();
+    updateScoreCard(hasAdd: true);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
       return KnownColorScreen();

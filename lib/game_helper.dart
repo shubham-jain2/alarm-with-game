@@ -18,13 +18,13 @@ List<ScoreCard> getScoreCard() {
 return items;
 }
 
- updateScoreCard() {
-  for (int i = 0; i < 8; i++) {
+ updateScoreCard({bool hasAdd}) {
+  //for (int i = 0; i < 8; i++) {
     //6 is for June change value as per your requirement
-    final now = DateTime.utc(2020,6,i);
+    final now = DateTime.now();
     final crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount);
-    final hasAdd = Random().nextBool();
-    final newCrowns = Random().nextInt(40);//hasAdd ? (crowns + 1) : (crowns - 1);
+    //final hasAdd = Random().nextBool();
+    final newCrowns = hasAdd ? (crowns + 1) : (crowns - 1);
     List<ScoreCard> card = getScoreCard();
     final scoreCard = ScoreCard(
         DateTime.utc(now.year, now.month, now.day), newCrowns);
@@ -40,7 +40,8 @@ return items;
         ? card.map((v) => v.toJson()).toList()
         : null;
     AppPreferenceUtil().writeString(PreferenceKeys.result, jsonEncode(temp));
+    AppPreferenceUtil().writeInt(PreferenceKeys.crownCount, newCrowns);
     print(jsonEncode(temp));
-  }
+  //}
 }
 

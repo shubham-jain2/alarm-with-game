@@ -20,7 +20,7 @@ class AppImages {
   static const String background4 = imagesPath + 'Background_4.png';
   static const String background5 = imagesPath + 'Background_5.png';
   static const String background6 = imagesPath + 'Background_6.png';
-  static const String background7 = imagesPath + 'background_7.png';
+  static const String background7 = imagesPath + 'Background_7.png';
   static const String background8 = imagesPath + 'Background_8.png';
   static const String background9 = imagesPath + 'Background_9.png';
   static const String background10 = imagesPath + 'Background_10.png';

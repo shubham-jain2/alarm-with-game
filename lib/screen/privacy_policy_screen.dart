@@ -7,6 +7,7 @@ import 'package:behend/utils/app_font.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_inappbrowser/flutter_inappbrowser.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:provider/provider.dart';
@@ -44,19 +45,15 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
             ),
             body: Center(
               child: Container(
-
+                clipBehavior: Clip.hardEdge,
                   width: MediaQuery.of(context).size.width * 0.9,
                 decoration: BoxDecoration(
                     color: AppColor.appBackgroundColor,
                   borderRadius: BorderRadius.all(Radius.circular(14))
                 ),
-                  child: WebView(
+                  child: InAppWebView (
 
-                      initialUrl: 'about:blank',
-                      onWebViewCreated: (WebViewController webViewController) {
-                        _controller = webViewController;
-                        getFileData();
-                      }
+                      initialFile: "assets/files/PoliticadeprivacidadPrivacyPolicyALSoftware.html"
                   )
               ),
             ),
