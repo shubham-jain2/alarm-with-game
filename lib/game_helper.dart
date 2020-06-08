@@ -27,7 +27,7 @@ return items;
     final newCrowns = hasAdd ? (crowns + 1) : (crowns - 1);
     List<ScoreCard> card = getScoreCard();
     final scoreCard = ScoreCard(
-        DateTime.utc(now.year, now.month, now.day), newCrowns);
+        DateTime.utc(now.year, now.month, now.day), max(newCrowns, 0));
     if (card.isNotEmpty) {
       card.removeWhere((element) =>
       element.playingDate == scoreCard.playingDate);
@@ -40,7 +40,7 @@ return items;
         ? card.map((v) => v.toJson()).toList()
         : null;
     AppPreferenceUtil().writeString(PreferenceKeys.result, jsonEncode(temp));
-    AppPreferenceUtil().writeInt(PreferenceKeys.crownCount, newCrowns);
+    AppPreferenceUtil().writeInt(PreferenceKeys.crownCount, max(newCrowns, 0));
     print(jsonEncode(temp));
   //}
 }

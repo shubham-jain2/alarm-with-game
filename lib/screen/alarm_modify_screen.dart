@@ -108,14 +108,25 @@ class AlarmModifyScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         showTimePicker(
+
           context: context,
           initialTime: TimeOfDay.now(),
-
           builder: (BuildContext context, Widget child) {
-            return MediaQuery(
-              data: MediaQuery.of(context).copyWith(
-                  alwaysUse24HourFormat: false),
-              child: child,
+            return Theme(
+              data: ThemeData(
+                buttonTheme:
+                ButtonThemeData(textTheme: ButtonTextTheme.accent),
+                primaryColor: Colors.white,
+                accentColor: AppColor.primaryColor,
+                splashColor: AppColor.primaryColor,
+                buttonColor: AppColor.primaryColor,
+
+              ),
+              child: MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                    alwaysUse24HourFormat: false),
+                child: child,
+              ),
             );
           },
         ).then((value) {

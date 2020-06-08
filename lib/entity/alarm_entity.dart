@@ -45,7 +45,7 @@ class AlarmEntity {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id == null ? getUniqueId() : this.id;
+    data['id'] = this.id;
     data['title'] = this.title;
     data['time'] = this.time;
     data['isReminder'] = this.isReminder;
@@ -125,5 +125,9 @@ class AlarmEntity {
   @override
   String toString() {
     return 'AlarmEntity{id: $id, title: $title, time: $time, repeatDays: $repeatDays, active: $active, gameName: $gameName, soundName: $soundName}';
+  }
+
+  void setId(){
+        id = getUniqueId();
   }
 }
