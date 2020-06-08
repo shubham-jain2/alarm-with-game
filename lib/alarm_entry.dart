@@ -1,7 +1,6 @@
 import 'package:behend/main.dart';
 
-
-//TODO experiment to run alarm in a different screen
+//Use this entry point to simulate alarm trigger
 @pragma('vm:entry-point')
 Future<void> main() {
   return alarm();

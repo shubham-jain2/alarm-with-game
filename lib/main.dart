@@ -44,7 +44,7 @@ Future<void> main() async {
   });
 }
 
-//TODO experiment to run alarm in a different screen
+//Entry point for alarm to be opened in a new activity when triggered
 @pragma('vm:entry-point')
 Future<void> alarm() async {
   print("launching alarm entry point____----___");
