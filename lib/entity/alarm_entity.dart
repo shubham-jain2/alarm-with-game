@@ -16,7 +16,7 @@ class AlarmEntity {
   bool isReminder = false;
   List<int> repeatDays = []; //0 monday .... 6 sunday
   bool active = true;
-  int gameType;//  0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me
+  int gameType; //  0 memory path, 1 easy sort, 2 smiles fo miles, 3 known color, 4 Surprise me
   String gameName;
 
   String soundFileUri;
@@ -73,9 +73,8 @@ class AlarmEntity {
     this.gameName = parsedJson['gameName'];
     this.soundName = parsedJson['soundName'];
     this.soundFileUri = parsedJson['soundType'].toString();
-      game = GameEntity(isReminder ? AppIcons.reminder: gameImages[gameType], gameColor[gameType],
-          gameColor[gameType].withOpacity(0.15));
-
+    game = GameEntity(isReminder ? AppIcons.reminder : gameImages[gameType],
+        gameColor[gameType], gameColor[gameType].withOpacity(0.15));
   }
 
   int getUniqueId() {
@@ -104,14 +103,17 @@ class AlarmEntity {
     final today = nowStamp.weekday;
     final nextWeekday = repeatDays.firstWhere((element) {
           return includeToday ? (element + 1) >= today : (element + 1) > today;
-        }, orElse: () => repeatDays[0]) + 1;
+        }, orElse: () => repeatDays[0]) +
+        1;
 
     var resultStamp = new DateTime(nowStamp.year, nowStamp.month, nowStamp.day,
-        triggerTime.minute, triggerTime.hour);
+        triggerTime.hour, triggerTime.minute);
 
-    resultStamp = resultStamp.add(Duration(
-      days: (nextWeekday - today + 7) % 7,
-    ));
+    final daysToAdd = (nextWeekday - today + 7) % 7;
+    if (daysToAdd > 0)
+      resultStamp = resultStamp.add(Duration(
+        days: daysToAdd,
+      ));
     //when next trigger day is same as today and time has past now, schedule for next week
     if (nowStamp.isAfter(resultStamp))
       resultStamp = resultStamp.add(Duration(
