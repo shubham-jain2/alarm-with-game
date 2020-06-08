@@ -6,25 +6,42 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
-class StatsScreen extends StatelessWidget {
-  final years = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec"
-  ];
+final allMonths = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec"
+];
 
+class StatsScreen extends StatefulWidget {
+  @override
+  _StatsScreenState createState() => _StatsScreenState();
+}
+
+class _StatsScreenState extends State<StatsScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    //https://stackoverflow.com/questions/49869873/flutter-update-widgets-on-resume
+    SystemChannels.lifecycle.setMessageHandler((msg) {
+      debugPrint('SystemChannels> $msg');
+      if (msg == AppLifecycleState.resumed.toString()) setState(() {});
+      return Future.value("ok");
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Consumer<StatsProvider>(
@@ -119,7 +136,7 @@ class StatsScreen extends StatelessWidget {
                       onPressed: () => provider.changeWeekToPrevious(true),
                     ),
                     Text(
-                      years[provider.now.month - 1],
+                      allMonths[provider.now.month - 1],
                       style: AppFont.getCircular18Style(),
                     ),
                     IconButton(
@@ -157,6 +174,7 @@ class StatsScreen extends StatelessWidget {
       ),
     );
   }
+
 }
 
 class BarChartSample1 extends StatelessWidget {
@@ -231,7 +249,7 @@ class BarChartSample1 extends StatelessWidget {
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
           getTitles: (double value) {
-            final index = value.toInt();
+//            final index = value.toInt();
             return "${provider.crowns}";
           },
         ),
