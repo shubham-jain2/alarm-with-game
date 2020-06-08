@@ -440,13 +440,18 @@ public class AlarmService extends JobIntentService {
         bgChannel.setMethodCallHandler((call, result) -> {
             if (call.method.equals("playAlarmFullScreen")) {
                 Log.d(TAG, "playAlarmFullScreen called from dart with args " + call.arguments);
-                try {
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) {
+                    Log.d(TAG, "overriding for android p+");
+                    //TODO overriding full screen alarm to minmal alarm for 29 and above android. need to find a way around this
+                    showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"));
+                } else {
+                    try {
 //                    JSONObject alarmData = new JSONObject(call.arguments.toString());
-                    startActivity(getActivityIntent(context, call.<Integer>argument("id"), call.argument("soundType")));
-                } catch (Exception e) {
-                    e.printStackTrace();
+                        startActivity(getActivityIntent(context, call.<Integer>argument("id"), call.argument("soundType")));
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
                 }
-
             } else if (call.method.equals("playAlarmMin")) {
                 Log.d(TAG, "playAlarmMin called from dart with args " + call.arguments);
                 showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"));
