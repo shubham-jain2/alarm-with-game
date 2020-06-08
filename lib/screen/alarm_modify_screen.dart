@@ -150,7 +150,7 @@ class AlarmModifyScreen extends StatelessWidget {
 
 
   Widget _getTitle(BuildContext context, AlarmProvider provider) {
-    _alramTitleController.text = provider.currentAlarm.title;
+    _alramTitleController.text = provider.currentAlarm != null ? provider.currentAlarm.title : "";
     return Container(
       padding: EdgeInsets.only(left: 10.0, right: 10.0),
       decoration: BoxDecoration(
@@ -300,11 +300,11 @@ class AlarmModifyScreen extends StatelessWidget {
                         builder: (context) => SoundSelectorScreen()));
               },
               title: Text(
-                provider.currentAlarm.soundName == null
+             provider.currentAlarm == null || provider.currentAlarm.soundName == null
                 ? "Select"
                 : provider.currentAlarm.soundName,
                 style: AppFont.getRoboto14Style(
-                    color: provider.currentAlarm.soundName == null
+                    color: provider.currentAlarm == null || provider.currentAlarm.soundName == null
                     ? AppColor.appGreyColor
                 : AppColor.appBlackColor),
               ),
@@ -334,10 +334,10 @@ class AlarmModifyScreen extends StatelessWidget {
           Container(
             child: ListTile(
               title: Text(
-                provider.currentAlarm.gameName == null
+               provider.currentAlarm == null || provider.currentAlarm.gameName == null
                     ? "Select"
                     : provider.currentAlarm.gameName,
-                style: provider.currentAlarm.gameName == null
+                style: provider.currentAlarm == null ||provider.currentAlarm.gameName == null
                     ? AppFont.getRoboto14Style(color: AppColor.appGreyColor)
                 : AppFont.getRoboto14Style(color: AppColor.appBlackColor),
               ),
@@ -363,11 +363,11 @@ class AlarmModifyScreen extends StatelessWidget {
       return;
     }
 if (provider.getRepeatDays().isEmpty) {
-  showErrorDialogue("Select atleast day", context);
+  showErrorDialogue("Select atleast  one day", context);
   return;
 }
 
-if (provider.currentAlarm.soundFileUri == -1) {
+if (provider.currentAlarm.soundFileUri == null) {
   showErrorDialogue("Please Select a sound", context);
   return;
 }

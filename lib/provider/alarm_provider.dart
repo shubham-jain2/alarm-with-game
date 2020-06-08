@@ -45,11 +45,11 @@ class AlarmProvider extends ChangeNotifier {
   AlarmEntity get currentAlarm => _currentAlarm;
 
   List<int> getRepeatDays() {
-    return _currentAlarm.repeatDays;
+    return _currentAlarm != null ?  _currentAlarm.repeatDays : [];
   }
 
   String getTime() {
-    return _currentAlarm.time ?? "";
+    return _currentAlarm != null ? _currentAlarm.time : "";
   }
 
   void setTime(TimeOfDay tod) {
@@ -63,7 +63,7 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   String getAlarmTitle() {
-    return _currentAlarm.title;
+    return _currentAlarm != null ? _currentAlarm.title : "";
   }
 
   String setAlarmTitle(String title) {
@@ -81,12 +81,12 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   bool isReminder() {
-    return _currentAlarm.isReminder;
+    return _currentAlarm == null ? false : _currentAlarm.isReminder;
   }
 
   void setalarmType(bool toReminder) {
     _currentAlarm.isReminder = toReminder;
-    if (toReminder) {
+    if (toReminder && _currentAlarm.gameType == null) {
       _currentAlarm.gameType = Random().nextInt(4);
     }
     notifyListeners();
