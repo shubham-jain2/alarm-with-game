@@ -4,6 +4,7 @@ import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
 import 'package:behend/screen/games/known_color.dart';
+import 'package:behend/screen/stats_screen.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
@@ -25,20 +26,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   final weekDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
-  final months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "April",
-    "May",
-    "June",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec"
-  ];
+
   final backbrounds = [
     AppImages.background1,
     AppImages.background2,
@@ -115,7 +103,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                             height: 6,
                           ),
                           Text(
-                            "${weekDays[DateTime.now().weekday - 1]} · ${DateTime.now().day} ${months[DateTime.now().month - 1]}",
+                            "${weekDays[DateTime.now().weekday - 1]} · ${DateTime.now().day} ${allMonths[DateTime.now().month - 1]}",
                             style:
                                 AppFont.getCircular18Style(color: Colors.white),
                           )
