@@ -449,7 +449,7 @@ public class AlarmService extends JobIntentService {
 
             } else if (call.method.equals("playAlarmMin")) {
                 Log.d(TAG, "playAlarmMin called from dart with args " + call.arguments);
-                showAlarmNotification(call.<Integer>argument("id"), call.<String>argument("title"));
+                showAlarmNotification(call.<Integer>argument("id"), call.argument("title"));
             }
             result.success("ok");
         });
@@ -471,7 +471,7 @@ public class AlarmService extends JobIntentService {
         NotificationCompat.Builder mBuilder =
                 new NotificationCompat.Builder(this, channelId)
                         .setSmallIcon(R.drawable.ic_launcher)
-                        .setContentTitle("xyz")
+                        .setContentTitle(title)
                         .setContentText("alarm triggered on " + new Date().toString());
         mBuilder.setContentIntent(continueIntent);
         mBuilder.setDefaults(Notification.DEFAULT_SOUND);

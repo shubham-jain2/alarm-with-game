@@ -146,17 +146,17 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void _onSave(BuildContext context) {
-    if (_currentAlarm.id == null){
+    if (_currentAlarm.id == null) {
       _currentAlarm.setId();
     }
     if (_savedAlarms == null) {
-
       _savedAlarms = [_currentAlarm];
     } else {
       this
           ._savedAlarms
           .removeWhere((element) => element.id == _currentAlarm.id);
 
+      _refreshAlarmSchedule(_currentAlarm);
       scheduleAlarm(_currentAlarm);
       this._savedAlarms.add(_currentAlarm);
     }
@@ -169,9 +169,6 @@ class AlarmProvider extends ChangeNotifier {
     Navigator.of(context).pop();
   }
 
-
-
-
   void _saveAlarmModification() {
     AppPreferenceUtil()
         .writeString(PreferenceKeys.alarms, jsonEncode(_savedAlarms))
@@ -180,12 +177,7 @@ class AlarmProvider extends ChangeNotifier {
 
   void setAlarmActivation(int index, bool active) {
     this._savedAlarms[index].active = active;
-    //TODO should wait for cancel and schedule alarm future callback to make sure its fail safe
-    if (!active)
-      cancelAlarm(this._savedAlarms[index].id);
-    else
-      scheduleAlarm(this._savedAlarms[index]);
-
+    _refreshAlarmSchedule(this._savedAlarms[index]);
     _saveAlarmModification();
     notifyListeners();
   }
@@ -234,5 +226,13 @@ class AlarmProvider extends ChangeNotifier {
     }
     return _savedAlarms.firstWhere((element) => element.id == alarmId,
         orElse: () => null);
+  }
+
+  _refreshAlarmSchedule(AlarmEntity alarm) {
+    //TODO should wait for cancel and schedule alarm future callback to make sure its fail safe
+    if (!alarm.active)
+      return cancelAlarm(alarm.id);
+    else
+      return scheduleAlarm(alarm);
   }
 }
