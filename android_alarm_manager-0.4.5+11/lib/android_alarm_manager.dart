@@ -66,8 +66,10 @@ class AndroidAlarmManager {
   static const String _channelName = 'plugins.flutter.io/android_alarm_manager';
   static MethodChannel _channel =
       const MethodChannel(_channelName, JSONMethodCodec());
+
   // Function used to get the current time. It's [DateTime.now] by default.
   static _Now _now = () => DateTime.now();
+
   // Callback used to get the handle for a callback. It's
   // [PluginUtilities.getCallbackHandle] by default.
   static _GetCallbackHandle _getCallbackHandle =
@@ -302,5 +304,34 @@ class AndroidAlarmManager {
     final bool r =
         await _channel.invokeMethod<bool>('Alarm.cancel', <dynamic>[id]);
     return (r == null) ? false : r;
+  }
+
+  /// Checks if timer exists for id.
+  ///
+  /// If a timer has been scheduled with `id`, then this function will return true otherwise false
+  ///
+  /// Returns a [Future] that resolves to `true` on success and `false` on
+  /// failure.
+  static Future<bool> isAlarmScheduled(int id) async {
+    final bool r =
+        await _channel.invokeMethod<bool>('Alarm.is.scheduled', <dynamic>[id]);
+    return (r == null) ? false : r;
+  }
+
+  /// Checks if timer exists for a list of ids.
+  ///
+  /// If a timer has been scheduled with `id`, then this function will return true otherwise false
+  ///
+  /// Returns a [Future] that resolves to `true` on success and `false` on
+  /// failure.
+  static Future<List<bool>> areAlarmsScheduled(List<int> ids) async {
+    final List<bool> r =
+        await _channel.invokeListMethod<bool>('Alarms.are.scheduled', ids);
+    return r;
+  }
+  static Future<Map<int, bool>> areAlarmsScheduled2(List<int> ids) async {
+    final Map<int, bool> r =
+    await _channel.invokeMapMethod<int, bool>('Alarms.are.scheduled2', ids);
+    return r;
   }
 }

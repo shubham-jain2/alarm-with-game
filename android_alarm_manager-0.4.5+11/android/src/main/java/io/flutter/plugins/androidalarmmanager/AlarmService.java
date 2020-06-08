@@ -28,6 +28,7 @@ import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -199,6 +200,26 @@ public class AlarmService extends JobIntentService {
                 }
             }
         }
+    }
+
+    public static boolean isAlarmScheduled(Context context, int requestCode) {
+        // Check the alarm with the system alarm service.
+        Intent alarm = new Intent(context, AlarmBroadcastReceiver.class);
+        PendingIntent existingIntent =
+                PendingIntent.getBroadcast(context, requestCode, alarm, PendingIntent.FLAG_NO_CREATE);
+        if (existingIntent == null) {
+            Log.i(TAG, "Alarm not found");
+            return false;
+        }
+        return true;
+    }
+
+    public static ArrayList<Boolean> areAlarmsScheduled(Context context, ArrayList<Integer> requestCodes) {
+        ArrayList<Boolean> result = new ArrayList<>();
+        for (int i = 0; i < requestCodes.size(); i++) {
+            result.add(isAlarmScheduled(context, requestCodes.get(i)));
+        }
+        return result;
     }
 
     private Intent getActivityIntent(Context context, int requestCode) {
@@ -451,7 +472,7 @@ public class AlarmService extends JobIntentService {
                 new NotificationCompat.Builder(this, channelId)
                         .setSmallIcon(R.drawable.ic_launcher)
                         .setContentTitle("xyz")
-                        .setContentText("alarm triggered on "+new Date().toString());
+                        .setContentText("alarm triggered on " + new Date().toString());
         mBuilder.setContentIntent(continueIntent);
         mBuilder.setDefaults(Notification.DEFAULT_SOUND);
 

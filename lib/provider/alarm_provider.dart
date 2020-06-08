@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:behend/background_alarm_helper.dart';
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/utils/app_preference_util.dart';
@@ -15,16 +16,25 @@ class AlarmProvider extends ChangeNotifier {
   bool forEdit = false;
 
   AlarmProvider.manual() {
-    getsavedAlarms();
+    initAlarmsFromStorage();
+    checkSavedAlarmStatus();
   }
 
-  List<AlarmEntity> getsavedAlarms() {
-    if (_savedAlarms != null) {
-      _savedAlarms.clear();
-    } else {
-      _savedAlarms = [];
-    }
+  void checkSavedAlarmStatus() {
+    var alarmIds = _savedAlarms.map((e) => e.id).toList(growable: false);
+    var i = 0;
+    AndroidAlarmManager.areAlarmsScheduled(alarmIds).then((value) {
+      print("checking alarm status for $alarmIds = $value");
+      value?.forEach((element) {
+        _savedAlarms[i++].active = element;
+      });
+      notifyListeners();
+    });
+  }
 
+  initAlarmsFromStorage() {
+    _savedAlarms?.clear();
+    _savedAlarms = [];
     if (AppPreferenceUtil().readString(PreferenceKeys.alarms).length > 20) {
       final jsonString = AppPreferenceUtil().readString(PreferenceKeys.alarms);
 
@@ -32,6 +42,12 @@ class AlarmProvider extends ChangeNotifier {
       for (dynamic item in items) {
         this._savedAlarms.add(AlarmEntity.fromJson(item));
       }
+    }
+  }
+
+  List<AlarmEntity> getsavedAlarms() {
+    if (_savedAlarms == null) {
+      initAlarmsFromStorage();
     }
     return _savedAlarms;
   }
@@ -135,6 +151,7 @@ class AlarmProvider extends ChangeNotifier {
           ._savedAlarms
           .removeWhere((element) => element.id == _currentAlarm.id);
 
+      scheduleAlarm(_currentAlarm);
       this._savedAlarms.add(_currentAlarm);
     }
 
@@ -147,9 +164,9 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void _saveAlarmModification() {
-    //TODO modifications should be checked.. if repeat days or time changed.. old alarm should be cancelled and scheduled again.
     AppPreferenceUtil()
-        .writeString(PreferenceKeys.alarms, jsonEncode(_savedAlarms));
+        .writeString(PreferenceKeys.alarms, jsonEncode(_savedAlarms))
+        .then((value) {});
   }
 
   void setAlarmActivation(int index, bool active) {
