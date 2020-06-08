@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
@@ -24,7 +25,20 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
-  final months = ["Jan", "Feb", "Mar", "April","May", "June", "Jul", "Aug", "Sep", "Oct", "Nov","Dec"];
+  final months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "April",
+    "May",
+    "June",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ];
   final backbrounds = [
     AppImages.background1,
     AppImages.background2,
@@ -42,132 +56,139 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 
   @override
   Widget build(BuildContext context) {
-    AppPreferenceUtil().writeString(PreferenceKeys.alarmBackground,  backbrounds[Random().nextInt(12)]);
+    AppPreferenceUtil().writeString(
+        PreferenceKeys.alarmBackground, backbrounds[Random().nextInt(12)]);
     print(backbrounds[Random().nextInt(12)]);
 
-
-    return Material(
-      child: Stack(
-        children: <Widget>[
-          ShaderMask(
-            shaderCallback: (rect) {
-              return LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [gradientStart, gradientEnd],
-              ).createShader(
-                  Rect.fromLTRB(0, -140, rect.width, rect.height - 20));
-            },
-            blendMode: BlendMode.darken,
-            child: Container(
-              decoration: BoxDecoration(
-                image: DecorationImage(
-              image: AssetImage(AppPreferenceUtil().readString(PreferenceKeys.alarmBackground)),
-                  fit: BoxFit.cover,
+    return WillPopScope(
+      onWillPop: () {
+        return Future.value(false);
+      },
+      child: Material(
+        child: Stack(
+          children: <Widget>[
+            ShaderMask(
+              shaderCallback: (rect) {
+                return LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [gradientStart, gradientEnd],
+                ).createShader(
+                    Rect.fromLTRB(0, -140, rect.width, rect.height - 20));
+              },
+              blendMode: BlendMode.darken,
+              child: Container(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(AppPreferenceUtil()
+                        .readString(PreferenceKeys.alarmBackground)),
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),
-          ),
-          Container(
-            child: Consumer<AlarmProvider>(
-              builder:
-                  (BuildContext context, AlarmProvider value, Widget child) {
-                return Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    SafeArea(
-                        child: Padding(
-                      padding: const EdgeInsets.only(top: 20.0),
-                      child: Image.asset(AppImages.logo),
-                    )),
-                    Column(
-                      children: <Widget>[
-                        Image.asset(AppIcons.allarmIconBig),
-                        SizedBox(
-                          height: 6,
-                        ),
-                        Text(
-                          value.getAlarmById(widget._currentAlarmId)?.time ??
-                              "",
-                          style:
-                              AppFont.getCircular48Style(color: Colors.white),
-                        ),
-                        SizedBox(
-                          height: 6,
-                        ),
-                        Text(
-                          "${weekDays[DateTime.now().weekday - 1]} · ${DateTime.now().day} ${months[DateTime.now().month]}",
-                          style:
-                              AppFont.getCircular18Style(color: Colors.white),
-                        )
-                      ],
-                    ),
-                    Column(
-                      children: <Widget>[
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            SizedBox(
-                              height: 50,
-                              width: 150,
-                              child: OutlineButton(
-                                borderSide: BorderSide(color: Colors.white),
-                                color: Colors.white,
-                                child: Text(
-                                  "Cancel",
-                                  style: AppFont.getCircular16Style(
-                                      color: Colors.white),
+            Container(
+              child: Consumer<AlarmProvider>(
+                builder:
+                    (BuildContext context, AlarmProvider value, Widget child) {
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      SafeArea(
+                          child: Padding(
+                        padding: const EdgeInsets.only(top: 20.0),
+                        child: Image.asset(AppImages.logo),
+                      )),
+                      Column(
+                        children: <Widget>[
+                          Image.asset(AppIcons.allarmIconBig),
+                          SizedBox(
+                            height: 6,
+                          ),
+                          Text(
+                            value.getAlarmById(widget._currentAlarmId)?.time ??
+                                "",
+                            style:
+                                AppFont.getCircular48Style(color: Colors.white),
+                          ),
+                          SizedBox(
+                            height: 6,
+                          ),
+                          Text(
+                            "${weekDays[DateTime.now().weekday - 1]} · ${DateTime.now().day} ${months[DateTime.now().month]}",
+                            style:
+                                AppFont.getCircular18Style(color: Colors.white),
+                          )
+                        ],
+                      ),
+                      Column(
+                        children: <Widget>[
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              SizedBox(
+                                height: 50,
+                                width: 150,
+                                child: OutlineButton(
+                                  borderSide: BorderSide(color: Colors.white),
+                                  color: Colors.white,
+                                  child: Text(
+                                    "Cancel",
+                                    style: AppFont.getCircular16Style(
+                                        color: Colors.white),
+                                  ),
+                                  splashColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          new BorderRadius.circular(14.0)),
+                                  onPressed: () {
+                                    _cancelAction();
+                                  },
                                 ),
-                                splashColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                    borderRadius:
-                                        new BorderRadius.circular(14.0)),
-                                onPressed: () {
-                                  _cancelAlarm();
-                                },
                               ),
-                            ),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            SizedBox(
-                              height: 50,
-                              width: 150,
-                              child: FlatButton(
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(14.0)),
-                                color: Colors.white,
-                                child: Text(
-                                  "Continue",
-                                  style: AppFont.getCircular16Style(),
+                              SizedBox(
+                                width: 10,
+                              ),
+                              SizedBox(
+                                height: 50,
+                                width: 150,
+                                child: FlatButton(
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(14.0)),
+                                  color: Colors.white,
+                                  child: Text(
+                                    "Continue",
+                                    style: AppFont.getCircular16Style(),
+                                  ),
+                                  onPressed: _continue,
                                 ),
-                                onPressed: _continue,
                               ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Container(
-                          height: 60,
-                          width: double.maxFinite,
-                          color: Colors.white.withOpacity(0.75),
-                          child: Center(child: Text("AD SPACE")),
-                        ),
-                      ],
-                    )
-                  ],
-                );
-              },
+                            ],
+                          ),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Container(
+                            height: 60,
+                            width: double.maxFinite,
+                            color: Colors.white.withOpacity(0.75),
+                            child: Center(child: Text("AD SPACE")),
+                          ),
+                        ],
+                      )
+                    ],
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
-  void _cancelAlarm() {
+  void _cancelAction() {
     updateScoreCard(hasAdd: false);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {

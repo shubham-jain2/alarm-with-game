@@ -108,8 +108,8 @@ class AlarmEndScreen extends StatelessWidget {
 
   void _continue({BuildContext context}) {
     //TODO for alarm change  comment line
-    Navigator.pop(context);
+//    Navigator.pop(context);
 
-   // SystemNavigator.pop(animated: true);
+    SystemNavigator.pop(animated: true);
   }
 }

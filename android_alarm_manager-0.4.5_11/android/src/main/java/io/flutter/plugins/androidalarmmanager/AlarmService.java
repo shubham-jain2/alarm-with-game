@@ -11,6 +11,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.BitmapFactory;
 import android.media.RingtoneManager;
 import android.os.Build;
 import android.os.Handler;
@@ -469,7 +470,9 @@ public class AlarmService extends JobIntentService {
 
         NotificationCompat.Builder mBuilder =
                 new NotificationCompat.Builder(this, channelId)
-                        .setSmallIcon(R.drawable.ic_launcher)
+                        .setSmallIcon(R.drawable.ic_stat_icon)
+                        .setLargeIcon(BitmapFactory.decodeResource(getResources(),
+                                R.drawable.ic_launcher))
                         .setContentTitle(title)
                         .setContentText("alarm triggered on " + new Date().toString());
         mBuilder.setContentIntent(continueIntent);
