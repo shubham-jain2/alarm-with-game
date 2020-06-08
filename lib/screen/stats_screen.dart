@@ -33,9 +33,9 @@ class StatsScreen extends StatelessWidget {
     return Consumer<StatsProvider>(
       builder: (BuildContext context, StatsProvider value, Widget child) {
         if (value.currentWeekDate == null) {
-          value.changeWeekToPrevious(false);
+          value.changeWeekToPrevious(false, needNotify: false);
         }
-        //TODO remove for production build
+        value.notifyFormNow = true;
 
         return ListView(
           children: <Widget>[

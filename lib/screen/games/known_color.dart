@@ -66,47 +66,50 @@ class KnownColorScreen extends StatelessWidget {
                   Container(
                     height: 150,
                     width: 300,
-                    child: TinderSwapCard(
-                      animDuration: 200,
-                      orientation: AmassOrientation.RIGHT,
-                      totalNum: value.getTotalNumber(),
-                      stackNum: 2,
-                      swipeEdge: 4.0,
-                      maxWidth: 300,
-                      maxHeight: 150,
-                      //MediaQuery.of(context).size.width * 0.9,
-                      minWidth: 299,
-                      //MediaQuery.of(context).size.width * 0.8,
-                      minHeight: 75,
-                      //MediaQuery.of(context).size.width * 0.8,
-                      cardBuilder: (context, index) {
-                        print(index);
-                        return Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14.0),
-                                border: Border.all(
-                                    color: Colors.black.withOpacity(0.3),
-                                    width: 5.0),
-                                color: Colors.white),
-                            child: Center(
-                                child: Text(
-                              value.getItem(index).name,
-                              style: AppFont.getCircular40Style(
-                                  color: value.getItem(index).color,
-                              isBold: true
-                              ),
+                    child: IgnorePointer(
+                      ignoring: true,
+                      child: TinderSwapCard(
+                        animDuration: 200,
+                        orientation: AmassOrientation.RIGHT,
+                        totalNum: value.getTotalNumber(),
+                        stackNum: 2,
+                        swipeEdge: 4.0,
+                        maxWidth: 300,
+                        maxHeight: 150,
+                        //MediaQuery.of(context).size.width * 0.9,
+                        minWidth: 299,
+                        //MediaQuery.of(context).size.width * 0.8,
+                        minHeight: 75,
+                        //MediaQuery.of(context).size.width * 0.8,
+                        cardBuilder: (context, index) {
+                          print(index);
+                          return Container(
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14.0),
+                                  border: Border.all(
+                                      color: Colors.black.withOpacity(0.3),
+                                      width: 5.0),
+                                  color: Colors.white),
+                              child: Center(
+                                  child: Text(
+                                value.getItem(index).name,
+                                style: AppFont.getCircular40Style(
+                                    color: value.getItem(index).color,
+                                isBold: true
+                                ),
 
-                            )));
-                      },
-                      cardController: _controller,
-                      swipeUpdateCallback:
-                          (DragUpdateDetails details, Alignment align) {},
-                      swipeCompleteCallback:
-                          (CardSwipeOrientation orientation, int index) {
-                        value.userSelected(
-                            orientation == CardSwipeOrientation.LEFT, index, context);
-                        /// Get orientation & index of swiped card!
-                      },
+                              )));
+                        },
+                        cardController: _controller,
+                        swipeUpdateCallback:
+                            (DragUpdateDetails details, Alignment align) {},
+                        swipeCompleteCallback:
+                            (CardSwipeOrientation orientation, int index) {
+                          value.userSelected(
+                              orientation == CardSwipeOrientation.LEFT, index, context);
+                          /// Get orientation & index of swiped card!
+                        },
+                      ),
                     ),
                   ),
                   SizedBox(

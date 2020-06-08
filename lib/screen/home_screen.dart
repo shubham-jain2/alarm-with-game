@@ -66,8 +66,9 @@ class HomeScreen extends StatelessWidget {
                 ),
                 // new
                 bottomNavigationBar: Consumer<StatsProvider>(
+
                   builder: (BuildContext context, StatsProvider value, Widget child) {
-                    return  BottomNavigationBar(
+                    return BottomNavigationBar(
                       backgroundColor: AppColor.appBackgroundColor,
                       elevation: 0.0,
                       onTap: (index) {
@@ -94,9 +95,9 @@ class HomeScreen extends StatelessWidget {
                             title: Text(""))
                       ],
                     );
-                  },
 
-                ),
+                  },
+                )
               );
             },
           ),

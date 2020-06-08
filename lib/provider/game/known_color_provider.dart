@@ -16,20 +16,29 @@ class KnownColorProvider extends ChangeNotifier {
     KnowColor("Red", Colors.red, true),
     KnowColor("Black", Colors.black, true),
     KnowColor("Purple", Colors.indigo, false),
-    KnowColor("Orange", Colors.red, true),
+    KnowColor("Orange", Colors.blue, true),
     KnowColor("Yellow", Colors.yellow, true),
     KnowColor("Blue", Colors.blue, true),
     KnowColor("Red", Colors.green, false),
     KnowColor("Black", Colors.red, false),
     KnowColor("Yellow", Colors.teal, false),
     KnowColor("Blue", Colors.grey, false),
-    KnowColor("Grey", Colors.grey, true),
     KnowColor("Green", Colors.green, true),
     KnowColor("Orange", Colors.deepOrangeAccent, true),
     KnowColor("Yellow", Colors.teal, false),
     KnowColor("Indigo", Colors.purple, false),
-    KnowColor("purple", Colors.purple, true),
+    KnowColor("Purple", Colors.purple, true),
     KnowColor("Indigo", Colors.indigo, true),
+    KnowColor("Grey", Colors.grey, true),
+    KnowColor("Yellow", Colors.yellow, true),
+    KnowColor("Blue", Colors.blue, true),
+    KnowColor("Red", Colors.green, false),
+    KnowColor("Black", Colors.red, false),
+    KnowColor("Yellow", Colors.teal, false),
+    KnowColor("Blue", Colors.grey, false),
+    KnowColor("Green", Colors.green, true),
+    KnowColor("Orange", Colors.deepOrangeAccent, true),
+    KnowColor("Yellow", Colors.teal, false),
 
   ];
 
@@ -57,17 +66,17 @@ class KnownColorProvider extends ChangeNotifier {
         return;
       }
     } else {
-      if (this._isLastchance || _addedCard == 12) {
+      if (_addedCard == 12) {
         Navigator.of(context).pushReplacement(MaterialPageRoute(
             builder: (BuildContext context) => AlarmEndScreen()));
       } else {
-        this._isLastchance = true;
         _currentScore += 1;
         _addedCard += 1;
 
 
       }
     }
+    print("This is added card $_addedCard");
     notifyListeners();
   }
 }
