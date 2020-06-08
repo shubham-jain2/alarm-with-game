@@ -11,6 +11,7 @@ import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class AlarmAppearScreen extends StatefulWidget {
@@ -94,8 +95,9 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                             height: 6,
                           ),
                           Text(
-                            value.getAlarmById(widget._currentAlarmId)?.time ??
-                                "",
+//                            value.getAlarmById(widget._currentAlarmId)?.time ??
+//                                "not got"
+                            new DateFormat.jm().format(new DateTime.now()),
                             style:
                                 AppFont.getCircular48Style(color: Colors.white),
                           ),

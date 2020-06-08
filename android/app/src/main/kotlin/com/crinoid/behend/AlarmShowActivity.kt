@@ -25,6 +25,7 @@ class AlarmShowActivity : FlutterActivity() {
     override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
         super.onCreate(savedInstanceState, persistentState)
         val currentAlarmSound = intent.getStringExtra("sound")
+        Log.d("asdf", "AlarmShowActivity with alarmId = " + intent.getStringExtra("alarmId"))
         //TODO replace uri with the sound saved in alarm
         val alarmSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
         val manager = RingtoneManager(this)

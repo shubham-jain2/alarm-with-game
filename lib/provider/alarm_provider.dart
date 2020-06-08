@@ -211,8 +211,9 @@ class AlarmProvider extends ChangeNotifier {
     if (_savedAlarms == null) {
       getsavedAlarms();
     }
-    return _savedAlarms.firstWhere((element) => element.id == alarmId,
+    final tmp = _savedAlarms.firstWhere((element) => element.id == alarmId,
         orElse: () => null);
+    return tmp;
   }
 
   _refreshAlarmSchedule(AlarmEntity alarm) {

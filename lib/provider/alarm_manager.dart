@@ -33,7 +33,7 @@ class AlarmManager extends ChangeNotifier {
 
   void init(BuildContext context) {
     navContext = context;
-    getRingtoneList().then((value) => print(value));
+//    getRingtoneList().then((value) => print(value));
     _getIntentArgs().then((value) {
       print("got launched with $value");
       currentArgs = value;
