@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:behend/entity/game_entity.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
@@ -22,9 +21,16 @@ class AlarmEntity {
   String soundFileUri;
   String soundName;
 
+  Color get gameColor => allGameColors[gameType];
+
+  Color get shadeColor => allGameColors[gameType].withOpacity(0.15);
+
+  String get gameIcon =>
+      isReminder ? AppIcons.reminder : allGameImages[gameType];
+
   // UI Prespective
-  GameEntity game;
-  List<String> gameImages = [
+//  GameEntity game;
+  List<String> allGameImages = [
     AppIcons.memory_path,
     AppIcons.easySort,
     AppIcons.smilesForMiles,
@@ -32,7 +38,7 @@ class AlarmEntity {
     AppIcons.surpriseMe,
     AppIcons.reminder
   ];
-  List<Color> gameColor = [
+  List<Color> allGameColors = [
     AppColor.appPinkColor,
     AppColor.appRedColor,
     AppColor.appBlueColor,
@@ -73,14 +79,36 @@ class AlarmEntity {
     this.gameName = parsedJson['gameName'];
     this.soundName = parsedJson['soundName'];
     this.soundFileUri = parsedJson['soundType'].toString();
-    game = GameEntity(isReminder ? AppIcons.reminder : gameImages[gameType],
-        gameColor[gameType], gameColor[gameType].withOpacity(0.15));
   }
 
   int getUniqueId() {
     final id = (AppPreferenceUtil().readInt(PreferenceKeys.unigueId) ?? 4) + 1;
     AppPreferenceUtil().writeInt(PreferenceKeys.unigueId, id);
     return id;
+  }
+
+  void setalarmType(bool toReminder) {
+    isReminder = toReminder;
+    if (toReminder) {
+      gameType = Random().nextInt(4);
+    }
+  }
+
+  void setRepeatfor(int day) {
+    if (repeatDays.contains(day)) {
+      repeatDays.remove(day);
+    } else {
+      repeatDays.add(day);
+    }
+  }
+
+  void setTime(TimeOfDay tod) {
+    if (tod != null) {
+      final now = new DateTime.now();
+      final dt = DateTime(now.year, now.month, now.day, tod.hour, tod.minute);
+      final format = DateFormat.jm(); //"6:00 AM"
+      time = format.format(dt);
+    }
   }
 
   DateTime nextTriggerTimestamp() {
@@ -127,7 +155,7 @@ class AlarmEntity {
     return 'AlarmEntity{id: $id, title: $title, time: $time, repeatDays: $repeatDays, active: $active, gameName: $gameName, soundName: $soundName}';
   }
 
-  void setId(){
-        id = getUniqueId();
+  void setId() {
+    id = getUniqueId();
   }
 }

@@ -6,14 +6,25 @@ import 'package:behend/screen/home_screen.dart';
 import 'package:behend/screen/sound_selector_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
-import 'package:behend/utils/theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class AlarmModifyScreen extends StatelessWidget {
+class AlarmModifyScreen extends StatefulWidget {
+  final AlarmEntity currentAlarm;
 
-  final _alramTitleController = TextEditingController();
+  const AlarmModifyScreen({Key key, this.currentAlarm}) : super(key: key);
+
+  @override
+  _AlarmModifyScreenState createState() =>
+      _AlarmModifyScreenState(currentAlarm ?? AlarmEntity());
+}
+
+class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
+  final _alarmTitleController = TextEditingController();
+  final AlarmEntity _currentAlarm;
+
+  _AlarmModifyScreenState(this._currentAlarm);
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +35,15 @@ class AlarmModifyScreen extends StatelessWidget {
             decoration: BoxDecoration(gradient: getLinerGradient(model)),
             child: Consumer<AlarmProvider>(
               builder: (context, provider, child) {
-
                 return Column(
                   children: <Widget>[
                     AppBar(
                       centerTitle: true,
                       backgroundColor: Colors.transparent,
                       elevation: 0.0,
-                      leading:  IconButton(
-                          icon:  Icon(Icons.arrow_back),
-                          onPressed: (){
-                            provider.currentAlarm = AlarmEntity();
+                      leading: IconButton(
+                          icon: Icon(Icons.arrow_back),
+                          onPressed: () {
                             Navigator.of(context).pop();
                           }),
                       iconTheme: IconThemeData(color: AppColor.appGreyColor),
@@ -61,37 +70,37 @@ class AlarmModifyScreen extends StatelessWidget {
                     ),
                     Expanded(
                       child: Padding(
-                          padding: EdgeInsets.only(left: 20, right: 20.0),
-                          child: ListView(
-                            shrinkWrap: true,
-                            children: <Widget>[
-                              _getAlarmWidget(context, provider),
-                              SizedBox(
-                                height: 16.0,
-                              ),
-                              _getTitle(context, provider),
-                              SizedBox(
-                                height: 16.0,
-                              ),
-                              _getAlarmType(context, provider),
-                              SizedBox(
-                                height: 20.0,
-                              ),
-                              _getRepeatType(context, provider),
-                              SizedBox(
-                                height: 20.0,
-                              ),
-                              _soundSelection(context, provider),
-                              SizedBox(
-                                height: 20.0,
-                              ),
-                              if (!provider.isReminder())
-                                _gameSelection(context, provider),
-                              SizedBox(
-                                height: 50,
-                              )
-                            ],
-                          ),
+                        padding: EdgeInsets.only(left: 20, right: 20.0),
+                        child: ListView(
+                          shrinkWrap: true,
+                          children: <Widget>[
+                            _getAlarmWidget(context, provider),
+                            SizedBox(
+                              height: 16.0,
+                            ),
+                            _getTitle(context, provider),
+                            SizedBox(
+                              height: 16.0,
+                            ),
+                            _getAlarmType(context, provider),
+                            SizedBox(
+                              height: 20.0,
+                            ),
+                            _getRepeatType(context, provider),
+                            SizedBox(
+                              height: 20.0,
+                            ),
+                            _soundSelection(context, provider),
+                            SizedBox(
+                              height: 20.0,
+                            ),
+                            if (!_currentAlarm.isReminder)
+                              _gameSelection(context, provider),
+                            SizedBox(
+                              height: 50,
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -108,29 +117,28 @@ class AlarmModifyScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         showTimePicker(
-
           context: context,
           initialTime: TimeOfDay.now(),
           builder: (BuildContext context, Widget child) {
             return Theme(
               data: ThemeData(
-                buttonTheme:
-                ButtonThemeData(textTheme: ButtonTextTheme.accent),
+                buttonTheme: ButtonThemeData(textTheme: ButtonTextTheme.accent),
                 primaryColor: Colors.white,
                 accentColor: AppColor.primaryColor,
                 splashColor: AppColor.primaryColor,
                 buttonColor: AppColor.primaryColor,
-
               ),
               child: MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                    alwaysUse24HourFormat: false),
+                data: MediaQuery.of(context)
+                    .copyWith(alwaysUse24HourFormat: false),
                 child: child,
               ),
             );
           },
         ).then((value) {
-          provider.setTime(value);
+          setState(() {
+            _currentAlarm.setTime(value);
+          });
         });
       },
       child: Container(
@@ -138,7 +146,7 @@ class AlarmModifyScreen extends StatelessWidget {
         alignment: Alignment.center,
         height: 160,
         child: Text(
-          provider.getTime(),
+          _currentAlarm.time,
           style: AppFont.getCircular48Style(),
         ),
         decoration: BoxDecoration(
@@ -148,9 +156,8 @@ class AlarmModifyScreen extends StatelessWidget {
     );
   }
 
-
   Widget _getTitle(BuildContext context, AlarmProvider provider) {
-    _alramTitleController.text = provider.currentAlarm.title;
+    _alarmTitleController.text = _currentAlarm.title;
     return Container(
       padding: EdgeInsets.only(left: 10.0, right: 10.0),
       decoration: BoxDecoration(
@@ -158,10 +165,10 @@ class AlarmModifyScreen extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(10.0))),
       height: 50,
       child: TextField(
-       onEditingComplete: (){
-         FocusScope.of(context).unfocus();
-       },
-          controller: _alramTitleController,
+          onEditingComplete: () {
+            FocusScope.of(context).unfocus();
+          },
+          controller: _alarmTitleController,
           decoration: InputDecoration(
             hintText: " Title",
             hintStyle: AppFont.getRoboto14Style(color: AppColor.appGreyColor),
@@ -173,7 +180,6 @@ class AlarmModifyScreen extends StatelessWidget {
             ),
             labelStyle: TextStyle(color: const Color(0xFF424242)),
           )),
-
     );
   }
 
@@ -185,19 +191,23 @@ class AlarmModifyScreen extends StatelessWidget {
         children: <Widget>[
           Expanded(
             child: GestureDetector(
-              onTap: () => provider.setalarmType(true),
+              onTap: () {
+                setState(() {
+                  _currentAlarm.setalarmType(true);
+                });
+              },
               child: Container(
                 alignment: Alignment.center,
                 height: 50,
                 child: Text(
                   "Reminder",
-                  style: AppFont.getCircular16Style(color:
-                  !provider.isReminder()
-                      ? AppColor.appBlackColor
-                      : Colors.white),
+                  style: AppFont.getCircular16Style(
+                      color: !_currentAlarm.isReminder
+                          ? AppColor.appBlackColor
+                          : Colors.white),
                 ),
                 decoration: BoxDecoration(
-                    color: provider.isReminder()
+                    color: _currentAlarm.isReminder
                         ? AppColor.primaryColor
                         : Colors.white,
                     borderRadius: BorderRadius.all(Radius.circular(14.0))),
@@ -209,19 +219,23 @@ class AlarmModifyScreen extends StatelessWidget {
           ),
           Expanded(
             child: GestureDetector(
-              onTap: () => provider.setalarmType(false),
+              onTap: () {
+                setState(() {
+                  _currentAlarm.setalarmType(false);
+                });
+              },
               child: Container(
                 alignment: Alignment.center,
                 height: 50,
                 child: Text(
                   "Wake Up",
                   style: AppFont.getCircular16Style(
-                      color: provider.isReminder()
+                      color: _currentAlarm.isReminder
                           ? AppColor.appBlackColor
                           : Colors.white),
                 ),
                 decoration: BoxDecoration(
-                    color: provider.isReminder()
+                    color: _currentAlarm.isReminder
                         ? Colors.white
                         : AppColor.primaryColor,
                     borderRadius: BorderRadius.all(Radius.circular(14.0))),
@@ -237,21 +251,25 @@ class AlarmModifyScreen extends StatelessWidget {
     List<Widget> days = [];
     for (int i = 0; i < 7; i++) {
       days.add(GestureDetector(
-        onTap: () => provider.setRepeatfor(i),
+        onTap: () {
+          setState(() {
+            _currentAlarm.setRepeatfor(i);
+          });
+        },
         child: Container(
           alignment: Alignment.center,
           width: 40,
           height: 50,
           child: Text(
-           "${provider.weekDays[i][0]}",
+            "${weekDays[i][0]}",
             style: AppFont.getRoboto14Style(
-                color: !provider.getRepeatDays().contains(i)
+                color: !_currentAlarm.repeatDays.contains(i)
                     ? AppColor.appGreyColor
                     : Colors.white,
                 isBold: true),
           ),
           decoration: BoxDecoration(
-              color: provider.getRepeatDays().contains(i)
+              color: _currentAlarm.repeatDays.contains(i)
                   ? AppColor.primaryColor
                   : Colors.white,
               borderRadius: BorderRadius.all(Radius.circular(14.0))),
@@ -297,16 +315,25 @@ class AlarmModifyScreen extends StatelessWidget {
                 Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => SoundSelectorScreen()));
+                        builder: (context) => SoundSelectorScreen(
+                              selectedSoundName: _currentAlarm.soundName ?? "",
+                            ))).then((value) {
+                  if (value != null) {
+                    setState(() {
+                      _currentAlarm.soundName = value[1];
+                      _currentAlarm.soundFileUri = value[0];
+                    });
+                  }
+                });
               },
               title: Text(
-                provider.currentAlarm.soundName == null
-                ? "Select"
-                : provider.currentAlarm.soundName,
+                _currentAlarm.soundName == null
+                    ? "Select"
+                    : _currentAlarm.soundName,
                 style: AppFont.getRoboto14Style(
-                    color: provider.currentAlarm.soundName == null
-                    ? AppColor.appGreyColor
-                : AppColor.appBlackColor),
+                    color: _currentAlarm.soundName == null
+                        ? AppColor.appGreyColor
+                        : AppColor.appBlackColor),
               ),
               trailing: Icon(Icons.keyboard_arrow_down),
             ),
@@ -334,19 +361,24 @@ class AlarmModifyScreen extends StatelessWidget {
           Container(
             child: ListTile(
               title: Text(
-                provider.currentAlarm.gameName == null
+                _currentAlarm.gameName == null
                     ? "Select"
-                    : provider.currentAlarm.gameName,
-                style: provider.currentAlarm.gameName == null
+                    : _currentAlarm.gameName,
+                style: _currentAlarm.gameName == null
                     ? AppFont.getRoboto14Style(color: AppColor.appGreyColor)
-                : AppFont.getRoboto14Style(color: AppColor.appBlackColor),
+                    : AppFont.getRoboto14Style(color: AppColor.appBlackColor),
               ),
               trailing: Icon(Icons.keyboard_arrow_down),
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => GameSelectorScreen()),
-                );
+                ).then((value) {
+                  setState(() {
+                    _currentAlarm.gameType = int.parse(value[0]);
+                    _currentAlarm.gameName = value[1];
+                  });
+                });
               },
             ),
             decoration: BoxDecoration(
@@ -358,49 +390,52 @@ class AlarmModifyScreen extends StatelessWidget {
   }
 
   void save(AlarmProvider provider, BuildContext context) {
-    if (_alramTitleController.text == ""){
+    if (_alarmTitleController.text == "") {
       showErrorDialogue("Title shouldn't be empty", context);
       return;
     }
-if (provider.getRepeatDays().isEmpty) {
-  showErrorDialogue("Select atleast day", context);
-  return;
-}
+    if (_currentAlarm.repeatDays.isEmpty) {
+      showErrorDialogue("Select atleast day", context);
+      return;
+    }
 
-if (provider.currentAlarm.soundFileUri == -1) {
-  showErrorDialogue("Please Select a sound", context);
-  return;
-}
+    if (_currentAlarm.soundFileUri == -1) {
+      showErrorDialogue("Please Select a sound", context);
+      return;
+    }
 
-if (!provider.currentAlarm.isReminder && provider.currentAlarm.gameName == null )  {
-  showErrorDialogue("Please Select a game", context);
-  return;
-}
+    if (!_currentAlarm.isReminder && _currentAlarm.gameName == null) {
+      showErrorDialogue("Please Select a game", context);
+      return;
+    }
 
-provider.setAlarmTitle(_alramTitleController.text);
-provider.saveAlarm(context);
-
-
+    setState(() {
+      _currentAlarm.title = _alarmTitleController.text;
+    });
+    provider.saveAlarm(context, _currentAlarm);
   }
 
   void showErrorDialogue(String content, BuildContext context) {
-    showDialog(context: context,
+    showDialog(
+        context: context,
         builder: (context) {
           return AlertDialog(
-            title: Text("Error", style: AppFont.getCircular18Style(),),
-            content: Text(content,
-              style: AppFont.getRoboto14Style(color: AppColor.appGreyColor, isBold: false),),
+            title: Text(
+              "Error",
+              style: AppFont.getCircular18Style(),
+            ),
+            content: Text(
+              content,
+              style: AppFont.getRoboto14Style(
+                  color: AppColor.appGreyColor, isBold: false),
+            ),
             actions: <Widget>[
               FlatButton(
                 onPressed: () => Navigator.of(context).pop(),
                 child: Text("Ok"),
               )
             ],
-
           );
-        }
-    );
+        });
   }
-
-
 }

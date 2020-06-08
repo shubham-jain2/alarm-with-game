@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:behend/background_alarm_helper.dart';
@@ -7,13 +6,14 @@ import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+
+const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 class AlarmProvider extends ChangeNotifier {
-  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   List<AlarmEntity> _savedAlarms;
 
   bool forEdit = false;
+
 
   AlarmProvider.manual() {
     initAlarmsFromStorage();
@@ -52,63 +52,7 @@ class AlarmProvider extends ChangeNotifier {
     return _savedAlarms;
   }
 
-  AlarmEntity _currentAlarm;
-
-  set currentAlarm(AlarmEntity value) {
-    _currentAlarm = value;
-  }
-
-  AlarmEntity get currentAlarm => _currentAlarm;
-
-  List<int> getRepeatDays() {
-    return _currentAlarm.repeatDays;
-  }
-
-  String getTime() {
-    return _currentAlarm.time ?? "";
-  }
-
-  void setTime(TimeOfDay tod) {
-    if (tod != null) {
-      final now = new DateTime.now();
-      final dt = DateTime(now.year, now.month, now.day, tod.hour, tod.minute);
-      final format = DateFormat.jm(); //"6:00 AM"
-      _currentAlarm.time = format.format(dt);
-      notifyListeners();
-    }
-  }
-
-  String getAlarmTitle() {
-    return _currentAlarm.title;
-  }
-
-  String setAlarmTitle(String title) {
-    _currentAlarm.title = title;
-    notifyListeners();
-  }
-
-  void setRepeatfor(int day) {
-    if (_currentAlarm.repeatDays.contains(day)) {
-      _currentAlarm.repeatDays.remove(day);
-    } else {
-      _currentAlarm.repeatDays.add(day);
-    }
-    notifyListeners();
-  }
-
-  bool isReminder() {
-    return _currentAlarm.isReminder;
-  }
-
-  void setalarmType(bool toReminder) {
-    _currentAlarm.isReminder = toReminder;
-    if (toReminder) {
-      _currentAlarm.gameType = Random().nextInt(4);
-    }
-    notifyListeners();
-  }
-
-  void saveAlarm(BuildContext context) {
+  void saveAlarm(BuildContext context, AlarmEntity _currentAlarm) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -121,7 +65,7 @@ class AlarmProvider extends ChangeNotifier {
                 child: Text("Cancel"),
               ),
               FlatButton(
-                onPressed: () => _onSave(context),
+                onPressed: () => _onSave(context, _currentAlarm),
                 child: Text("Ok"),
               )
             ],
@@ -129,23 +73,7 @@ class AlarmProvider extends ChangeNotifier {
         });
   }
 
-  void setGameType(int value, String name) {
-    _currentAlarm.gameType = value;
-    _currentAlarm.gameName = name;
-    notifyListeners();
-  }
-
-  void setSoundName(String value, String name) {
-    _currentAlarm.soundFileUri = value;
-    _currentAlarm.soundName = name;
-    notifyListeners();
-  }
-
-  int getGameType() {
-    return _currentAlarm.gameType;
-  }
-
-  void _onSave(BuildContext context) {
+  void _onSave(BuildContext context, AlarmEntity _currentAlarm) {
     if (_currentAlarm.id == null) {
       _currentAlarm.setId();
     }
@@ -163,9 +91,9 @@ class AlarmProvider extends ChangeNotifier {
     _currentAlarm = null;
     print(jsonEncode(_savedAlarms));
     _saveAlarmModification();
+    Navigator.of(context).pop();
+    Navigator.of(context).pop();
     notifyListeners();
-    Navigator.of(context).pop();
-    Navigator.of(context).pop();
   }
 
   void _saveAlarmModification() {
