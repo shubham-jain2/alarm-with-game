@@ -7,18 +7,31 @@ import android.database.Cursor
 import android.media.AudioAttributes
 import android.media.Ringtone
 import android.media.RingtoneManager
+import android.net.Uri
+import android.os.Bundle
+import android.os.PersistableBundle
 import android.util.Log
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-//TODO experiment to show different screen for alarm
 class AlarmShowActivity : FlutterActivity() {
     private val CHANNEL = "com.crinoid.behend.intentargs"
 
     private val sharedData: HashMap<String, Int> = HashMap()
     private var methodChannel: MethodChannel? = null
     private var currentRingtone: Ringtone? = null
+
+    override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
+        super.onCreate(savedInstanceState, persistentState)
+        val currentAlarmSound = intent.getStringExtra("sound")
+        //TODO replace uri with the sound saved in alarm
+        val alarmSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+        val manager = RingtoneManager(this)
+        currentRingtone = RingtoneManager.getRingtone(this, alarmSound)
+        currentRingtone?.play()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         if (methodChannel == null) {
@@ -65,8 +78,15 @@ class AlarmShowActivity : FlutterActivity() {
             } else if (call.method!!.contentEquals("stopRingtone")) {
                 Log.d("Asdf", "stop ringoten")
                 currentRingtone?.stop()
+                currentRingtone = null
             }
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        currentRingtone?.stop()
+        currentRingtone = null
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -85,6 +105,7 @@ class AlarmShowActivity : FlutterActivity() {
         }
         sharedData["alarmId"] = currentAlarm
     }
+
     override fun getDartEntrypointFunctionName(): String {
         return "alarm";
     }

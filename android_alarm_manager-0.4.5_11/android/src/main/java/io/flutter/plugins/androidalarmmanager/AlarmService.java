@@ -5,28 +5,26 @@
 package io.flutter.plugins.androidalarmmanager;
 
 import android.app.AlarmManager;
-import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.RingtoneManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
-import android.text.TextUtils;
 import android.util.Log;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.AlarmManagerCompat;
 import androidx.core.app.JobIntentService;
 import androidx.core.app.NotificationCompat;
-import io.flutter.plugin.common.MethodCall;
-import io.flutter.plugin.common.MethodChannel;
-import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,8 +37,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 
-import org.json.JSONException;
-import org.json.JSONObject;
+import io.flutter.plugin.common.MethodChannel;
+import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback;
 
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
 
@@ -222,7 +220,7 @@ public class AlarmService extends JobIntentService {
         return result;
     }
 
-    private Intent getActivityIntent(Context context, int requestCode) {
+    private Intent getActivityIntent(Context context, int requestCode, String sound) {
         Intent launchIntent = null;
         try {
             launchIntent = new Intent(context,
@@ -234,6 +232,7 @@ public class AlarmService extends JobIntentService {
         assert launchIntent != null;
         launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         launchIntent.putExtra("alarmId", requestCode);
+        launchIntent.putExtra("sound", sound);
 
         return launchIntent;
     }
@@ -442,20 +441,20 @@ public class AlarmService extends JobIntentService {
                 Log.d(TAG, "playAlarmFullScreen called from dart with args " + call.arguments);
                 try {
 //                    JSONObject alarmData = new JSONObject(call.arguments.toString());
-                    startActivity(getActivityIntent(context, call.<Integer>argument("id")));
+                    startActivity(getActivityIntent(context, call.<Integer>argument("id"), call.argument("soundType")));
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
 
             } else if (call.method.equals("playAlarmMin")) {
                 Log.d(TAG, "playAlarmMin called from dart with args " + call.arguments);
-                showAlarmNotification(call.<Integer>argument("id"), call.argument("title"));
+                showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"));
             }
             result.success("ok");
         });
     }
 
-    private void showAlarmNotification(int alarmId, String title) {
+    private void showAlarmNotification(int alarmId, String title, String sound) {
         String channelId = alarmId + "";
         NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -463,7 +462,7 @@ public class AlarmService extends JobIntentService {
                 mNotificationManager.createNotificationChannel(new NotificationChannel(channelId, title, NotificationManager.IMPORTANCE_HIGH));
         }
         PendingIntent continueIntent = PendingIntent.getActivity(this
-                , 0, getActivityIntent(this, alarmId)
+                , 0, getActivityIntent(this, alarmId, sound)
                 , 0);
         PendingIntent cancelIntent = PendingIntent.getService(this
                 , 0, getServiceIntent(this, alarmId), FLAG_UPDATE_CURRENT);
@@ -474,7 +473,9 @@ public class AlarmService extends JobIntentService {
                         .setContentTitle(title)
                         .setContentText("alarm triggered on " + new Date().toString());
         mBuilder.setContentIntent(continueIntent);
-        mBuilder.setDefaults(Notification.DEFAULT_SOUND);
+//        mBuilder.setDefaults(Notification.DEFAULT_SOUND);
+        //TODO replace uri with the sound saved in alarm
+        mBuilder.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
 
         mBuilder.setAutoCancel(true);
 
