@@ -11,6 +11,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.BitmapFactory;
 import android.media.RingtoneManager;
 import android.os.Build;
 import android.os.Handler;
@@ -439,13 +440,18 @@ public class AlarmService extends JobIntentService {
         bgChannel.setMethodCallHandler((call, result) -> {
             if (call.method.equals("playAlarmFullScreen")) {
                 Log.d(TAG, "playAlarmFullScreen called from dart with args " + call.arguments);
-                try {
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) {
+                    Log.d(TAG, "overriding for android p+");
+                    //TODO overriding full screen alarm to minmal alarm for 29 and above android. need to find a way around this
+                    showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"));
+                } else {
+                    try {
 //                    JSONObject alarmData = new JSONObject(call.arguments.toString());
-                    startActivity(getActivityIntent(context, call.<Integer>argument("id"), call.argument("soundType")));
-                } catch (Exception e) {
-                    e.printStackTrace();
+                        startActivity(getActivityIntent(context, call.<Integer>argument("id"), call.argument("soundType")));
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
                 }
-
             } else if (call.method.equals("playAlarmMin")) {
                 Log.d(TAG, "playAlarmMin called from dart with args " + call.arguments);
                 showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"));
@@ -469,7 +475,9 @@ public class AlarmService extends JobIntentService {
 
         NotificationCompat.Builder mBuilder =
                 new NotificationCompat.Builder(this, channelId)
-                        .setSmallIcon(R.drawable.ic_launcher)
+                        .setSmallIcon(R.drawable.ic_stat_icon)
+                        .setLargeIcon(BitmapFactory.decodeResource(getResources(),
+                                R.drawable.ic_launcher))
                         .setContentTitle(title)
                         .setContentText("alarm triggered on " + new Date().toString());
         mBuilder.setContentIntent(continueIntent);
