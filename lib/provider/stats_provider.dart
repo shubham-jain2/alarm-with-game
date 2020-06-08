@@ -14,6 +14,7 @@ class StatsProvider extends ChangeNotifier {
   List<ScoreCard> _scoreCard = getScoreCard();
 
   List<DateTime> get currentWeekDate => _currentWeekDate;
+  bool notifyFormNow = false;
 
   double getcrowns() {
     return 0.5;
@@ -47,11 +48,12 @@ class StatsProvider extends ChangeNotifier {
 //      }
 //    }
 
-
-    notifyListeners();
+if(notifyFormNow) {
+  notifyListeners();
+}
   }
 
-  void changeWeekToPrevious(bool next) {
+  void changeWeekToPrevious(bool next, {bool needNotify = true}) {
     if (_currentWeekDate != null) {
       final currentMonth = _now.month;
       if (_currentWeekDate.last.month != currentMonth && !next) {
@@ -66,7 +68,10 @@ class StatsProvider extends ChangeNotifier {
 
 
     }
-    _calculateGraphData();
+
+      _calculateGraphData();
+
+
   }
 
   void onChangeMonth(int index) {
