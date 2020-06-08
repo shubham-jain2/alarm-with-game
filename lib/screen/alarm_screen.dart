@@ -42,36 +42,16 @@ class AlarmScreen extends StatelessWidget {
                   );
                 },
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  //TODO Remove first to child and row for alarm
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 30.0),
-                    child: FloatingActionButton(
-                      heroTag: null,
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => AlarmAppearScreen(1)),
-                      ),
-                      backgroundColor: AppColor.appRedColor,
-                      child: Icon(Icons.alarm),
-                    ),
-                  ),
-                  SizedBox(width: 40.0),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 30.0),
-                    child: FloatingActionButton(
-                      heroTag: null,
-                      onPressed: () {
-                        pushAlarmViewScreen(context);
-                      },
-                      backgroundColor: AppColor.appYellowColor,
-                      child: Icon(Icons.add),
-                    ),
-                  )
-                ],
+              Padding(
+                padding: EdgeInsets.only(bottom: 30.0),
+                child: FloatingActionButton(
+                  heroTag: null,
+                  onPressed: () {
+                    pushAlarmViewScreen(context);
+                  },
+                  backgroundColor: AppColor.appYellowColor,
+                  child: Icon(Icons.add),
+                ),
               ),
             ],
           ),
