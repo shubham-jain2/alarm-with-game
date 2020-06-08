@@ -26,6 +26,8 @@ class StatsScreen extends StatelessWidget {
     "Dec"
   ];
 
+
+
   @override
   Widget build(BuildContext context) {
     return Consumer<StatsProvider>(
@@ -33,6 +35,8 @@ class StatsScreen extends StatelessWidget {
         if (value.currentWeekDate == null) {
           value.changeWeekToPrevious(false);
         }
+        //TODO remove for production build
+
         return ListView(
           children: <Widget>[
             SizedBox(

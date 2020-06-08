@@ -22,12 +22,10 @@ class StatsProvider extends ChangeNotifier {
   void refreshData() {
     _scoreCard = getScoreCard();
     crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount) ?? 0;
+    notifyListeners();
   }
 
   void _calculateGraphData() {
-    //TODO remove this for production
-    refreshData();
-
 
     var year = _now.year;
     var month = _now.month;

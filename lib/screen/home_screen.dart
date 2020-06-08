@@ -1,5 +1,6 @@
 import 'package:behend/provider/home_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
+import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -19,6 +20,7 @@ class HomeScreen extends StatelessWidget {
       AppPreferenceUtil().writeString(PreferenceKeys.alarms,
           '[{"id": ${1},"title":"Levantarse","time":"08:00 AM","isReminder":false,"days":"[0,1,2,3,4]","isActive":true,"gameType":3},{"id":${2},"title":"Siesta Rapida","time":"03:00 PM","isReminder":false,"days":"[0,1,2,3,4]","isActive":false,"gameType":2},{"id":${3},"title":"Entrenar","time":"04:00 PM","isReminder":true,"days":"[0,2,4]","isActive":true,"gameType":1}]');
       AppPreferenceUtil().writeBool(PreferenceKeys.isFreshPreviously, true);
+      AppPreferenceUtil().writeInt(PreferenceKeys.unigueId, 3);
     }
 
     return Consumer<SettingProvider>(
@@ -63,29 +65,37 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 // new
-                bottomNavigationBar: BottomNavigationBar(
-                  backgroundColor: AppColor.appBackgroundColor,
-                  elevation: 0.0,
-                  onTap: (index) {
-                    _controller.animateToPage(index,
-                        duration: Duration(milliseconds: 200),
-                        curve: Curves.ease);
+                bottomNavigationBar: Consumer<StatsProvider>(
+                  builder: (BuildContext context, StatsProvider value, Widget child) {
+                    return  BottomNavigationBar(
+                      backgroundColor: AppColor.appBackgroundColor,
+                      elevation: 0.0,
+                      onTap: (index) {
+                        if (index == 1){
+                          value.refreshData();
+                        }
+                        _controller.animateToPage(index,
+                            duration: Duration(milliseconds: 200),
+                            curve: Curves.ease);
+                      },
+                      currentIndex: model.currentIndex,
+                      items: [
+                        BottomNavigationBarItem(
+                            icon: Image.asset(AppIcons.alarmInactive),
+                            activeIcon: Image.asset(AppIcons.alarmActive),
+                            title: Text("")),
+                        BottomNavigationBarItem(
+                            icon: Image.asset(AppIcons.statsInActive),
+                            activeIcon: Image.asset(AppIcons.statsActive),
+                            title: Text("")),
+                        BottomNavigationBarItem(
+                            icon: Image.asset(AppIcons.settingInActive),
+                            activeIcon: Image.asset(AppIcons.settingActive),
+                            title: Text(""))
+                      ],
+                    );
                   },
-                  currentIndex: model.currentIndex,
-                  items: [
-                    BottomNavigationBarItem(
-                        icon: Image.asset(AppIcons.alarmInactive),
-                        activeIcon: Image.asset(AppIcons.alarmActive),
-                        title: Text("")),
-                    BottomNavigationBarItem(
-                        icon: Image.asset(AppIcons.statsInActive),
-                        activeIcon: Image.asset(AppIcons.statsActive),
-                        title: Text("")),
-                    BottomNavigationBarItem(
-                        icon: Image.asset(AppIcons.settingInActive),
-                        activeIcon: Image.asset(AppIcons.settingActive),
-                        title: Text(""))
-                  ],
+
                 ),
               );
             },

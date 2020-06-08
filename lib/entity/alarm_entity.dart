@@ -124,4 +124,8 @@ class AlarmEntity {
   String toString() {
     return 'AlarmEntity{id: $id, title: $title, time: $time, repeatDays: $repeatDays, active: $active, gameName: $gameName, soundName: $soundName}';
   }
+
+  void setId(){
+        id = getUniqueId();
+  }
 }

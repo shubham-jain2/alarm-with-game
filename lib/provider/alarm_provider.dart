@@ -49,7 +49,7 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   String getTime() {
-    return _currentAlarm.time;
+    return _currentAlarm.time ?? "";
   }
 
   void setTime(TimeOfDay tod) {
@@ -130,7 +130,11 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void _onSave(BuildContext context) {
+    if (_currentAlarm.id == null){
+      _currentAlarm.setId();
+    }
     if (_savedAlarms == null) {
+
       _savedAlarms = [_currentAlarm];
     } else {
       this
@@ -140,13 +144,16 @@ class AlarmProvider extends ChangeNotifier {
       this._savedAlarms.add(_currentAlarm);
     }
 
-    _currentAlarm = AlarmEntity();
+    _currentAlarm = null;
     print(jsonEncode(_savedAlarms));
     _saveAlarmModification();
     notifyListeners();
     Navigator.of(context).pop();
     Navigator.of(context).pop();
   }
+
+
+
 
   void _saveAlarmModification() {
     //TODO modifications should be checked.. if repeat days or time changed.. old alarm should be cancelled and scheduled again.
