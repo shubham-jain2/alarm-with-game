@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:behend/background_alarm_helper.dart';
@@ -6,6 +7,7 @@ import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -52,7 +54,6 @@ class AlarmProvider extends ChangeNotifier {
     return _savedAlarms;
   }
 
-<<<<<<< HEAD
   AlarmEntity _currentAlarm;
 
   set currentAlarm(AlarmEntity value) {
@@ -109,7 +110,7 @@ class AlarmProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void saveAlarm(BuildContext context) {
+
   void saveAlarm(BuildContext context, AlarmEntity _currentAlarm) {
     showDialog(
         context: context,
