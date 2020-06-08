@@ -207,7 +207,7 @@ public class AlarmService extends JobIntentService {
         PendingIntent existingIntent =
                 PendingIntent.getBroadcast(context, requestCode, alarm, PendingIntent.FLAG_NO_CREATE);
         if (existingIntent == null) {
-            Log.i(TAG, "Alarm not found");
+//            Log.i(TAG, "Alarm not found");
             return false;
         }
         return true;
