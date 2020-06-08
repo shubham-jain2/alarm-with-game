@@ -4,7 +4,6 @@ import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
-
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -25,8 +24,6 @@ class StatsScreen extends StatelessWidget {
     "Nov",
     "Dec"
   ];
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +80,7 @@ class StatsScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         Text(
-                          "${provider.crowns} Crowns",
+                          "${provider.crowns} ${provider.crowns > 1 ? "Crowns" : "Crown"}",
                           style: AppFont.getCircular18Style(),
                         ),
                         Text(
@@ -179,7 +176,6 @@ class BarChartSample1 extends StatelessWidget {
   }
 
   BarChartGroupData makeGroupData(DateTime x, double y) {
-
     return BarChartGroupData(
       x: x.day,
       barRods: [
@@ -188,9 +184,15 @@ class BarChartSample1 extends StatelessWidget {
           color: AppColor.primaryColor,
           width: 16,
           backDrawRodData: BackgroundBarChartRodData(
-            y: max(provider.dateWiseCrown.reduce((curr, next) => curr > next? curr: next).toDouble(), 25.0),
+            y: max(
+                provider.dateWiseCrown
+                    .reduce((curr, next) => curr > next ? curr : next)
+                    .toDouble(),
+                25.0),
             show: true,
-            color: provider.now.month == x.month ?  barBackgroundColor : AppColor.appGreyColor,
+            color: provider.now.month == x.month
+                ? barBackgroundColor
+                : AppColor.appGreyColor,
           ),
         ),
       ],
@@ -198,7 +200,8 @@ class BarChartSample1 extends StatelessWidget {
   }
 
   List<BarChartGroupData> showingGroups() => List.generate(7, (i) {
-       return makeGroupData(provider.currentWeekDate[i], provider.dateWiseCrown[i].toDouble());
+        return makeGroupData(
+            provider.currentWeekDate[i], provider.dateWiseCrown[i].toDouble());
       });
 
   BarChartData mainBarData() {

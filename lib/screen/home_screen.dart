@@ -1,18 +1,40 @@
-import 'package:behend/provider/home_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/provider/stats_provider.dart';
+import 'package:behend/screen/setting_screen.dart';
+import 'package:behend/screen/stats_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
-import 'package:behend/utils/theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-class HomeScreen extends StatelessWidget {
+import 'alarm_screen.dart';
+
+class HomeScreen extends StatefulWidget {
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
   PageController _controller = PageController();
+  int _currentIndex = 0;
+
+//  List<Widget> _child = [AlarmScreen(), StatsScreen(), SettingScreen()];
+
+  @override
+  void initState() {
+    super.initState();
+    //https://stackoverflow.com/questions/49869873/flutter-update-widgets-on-resume
+    SystemChannels.lifecycle.setMessageHandler((msg) {
+      debugPrint('SystemChannels> $msg');
+      if (msg == AppLifecycleState.resumed.toString()) setState(() {});
+      return Future.value("ok");
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,12 +47,8 @@ class HomeScreen extends StatelessWidget {
 
     return Consumer<SettingProvider>(
       builder: (context, s, child) {
-        return ChangeNotifierProvider(
-          create: (context) => HomeProvider(),
-          child: Consumer<HomeProvider>(
-            builder: (context, model, child) {
-              return Scaffold(
-                backgroundColor: AppColor.appBackgroundColor,
+        return Scaffold(
+            backgroundColor: AppColor.appBackgroundColor,
 //               appBar: PreferredSize(
 //                 preferredSize: Size.fromHeight(50),
 //                 child:  Center(
@@ -39,69 +57,66 @@ class HomeScreen extends StatelessWidget {
 //                       child: Image.asset(AppImages.logo),
 //                     )),
 //               ),
-                body: Container(
-                  decoration: model.currentIndex == 2
-                      ? BoxDecoration()
-                      : BoxDecoration(gradient: getLinerGradient(s)),
-                  child: Stack(
-                    alignment: Alignment.topCenter,
-                    children: <Widget>[
-                      Padding(
-                        padding: const EdgeInsets.only(top: 50.0, bottom: 20.0),
-                        child: Image.asset(AppImages.logo),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(top: 100.0),
-                        child: PageView(
-                          physics: NeverScrollableScrollPhysics(),
-                          onPageChanged: (index) {
-                            model.setCurrentIndex(index);
-                          },
-                          controller: _controller,
-                          children: model.getChilds(),
-                        ),
-                      ),
-                    ],
+            body: Container(
+              decoration: _currentIndex == 2
+                  ? BoxDecoration()
+                  : BoxDecoration(gradient: getLinerGradient(s)),
+              child: Stack(
+                alignment: Alignment.topCenter,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 50.0, bottom: 20.0),
+                    child: Image.asset(AppImages.logo),
                   ),
-                ),
-                // new
-                bottomNavigationBar: Consumer<StatsProvider>(
-
-                  builder: (BuildContext context, StatsProvider value, Widget child) {
-                    return BottomNavigationBar(
-                      backgroundColor: AppColor.appBackgroundColor,
-                      elevation: 0.0,
-                      onTap: (index) {
-                        if (index == 1){
-                          value.refreshData();
-                        }
-                        _controller.animateToPage(index,
-                            duration: Duration(milliseconds: 200),
-                            curve: Curves.ease);
+                  Padding(
+                    padding: EdgeInsets.only(top: 100.0),
+                    child: PageView(
+                      physics: NeverScrollableScrollPhysics(),
+                      onPageChanged: (index) {
+                        setState(() {
+                          _currentIndex = index;
+                        });
                       },
-                      currentIndex: model.currentIndex,
-                      items: [
-                        BottomNavigationBarItem(
-                            icon: Image.asset(AppIcons.alarmInactive),
-                            activeIcon: Image.asset(AppIcons.alarmActive),
-                            title: Text("")),
-                        BottomNavigationBarItem(
-                            icon: Image.asset(AppIcons.statsInActive),
-                            activeIcon: Image.asset(AppIcons.statsActive),
-                            title: Text("")),
-                        BottomNavigationBarItem(
-                            icon: Image.asset(AppIcons.settingInActive),
-                            activeIcon: Image.asset(AppIcons.settingActive),
-                            title: Text(""))
-                      ],
-                    );
-
+                      controller: _controller,
+                      children: [AlarmScreen(), StatsScreen(), SettingScreen()],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // new
+            bottomNavigationBar: Consumer<StatsProvider>(
+              builder:
+                  (BuildContext context, StatsProvider value, Widget child) {
+                return BottomNavigationBar(
+                  backgroundColor: AppColor.appBackgroundColor,
+                  elevation: 0.0,
+                  onTap: (index) {
+                    if (index == 1) {
+                      value.refreshData();
+                    }
+                    _controller.animateToPage(index,
+                        duration: Duration(milliseconds: 200),
+                        curve: Curves.ease);
                   },
-                )
-              );
-            },
-          ),
-        );
+                  currentIndex: _currentIndex,
+                  items: [
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.alarmInactive),
+                        activeIcon: Image.asset(AppIcons.alarmActive),
+                        title: Text("")),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.statsInActive),
+                        activeIcon: Image.asset(AppIcons.statsActive),
+                        title: Text("")),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.settingInActive),
+                        activeIcon: Image.asset(AppIcons.settingActive),
+                        title: Text(""))
+                  ],
+                );
+              },
+            ));
       },
     );
   }
