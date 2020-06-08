@@ -1,6 +1,7 @@
 import 'dart:isolate';
 
 import 'package:android_alarm_manager/android_alarm_manager.dart';
+import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/utils/app_preference_util.dart';
@@ -43,6 +44,7 @@ void onAlarmTriggered(int alarmId) {
 
 void onAlarmActionCancel(int alarmId) {
   print("user cancel action for an alarm with id $alarmId");
+  updateScoreCard(hasAdd: false);
   //TODO update crown count here and other stuff
 }
 

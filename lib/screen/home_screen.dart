@@ -65,38 +65,33 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 // new
-                bottomNavigationBar: Consumer<StatsProvider>(
-                  builder: (BuildContext context, StatsProvider value, Widget child) {
-                    return  BottomNavigationBar(
-                      backgroundColor: AppColor.appBackgroundColor,
-                      elevation: 0.0,
-                      onTap: (index) {
-                        if (index == 1){
-                          value.refreshData();
-                        }
-                        _controller.animateToPage(index,
-                            duration: Duration(milliseconds: 200),
-                            curve: Curves.ease);
-                      },
-                      currentIndex: model.currentIndex,
-                      items: [
-                        BottomNavigationBarItem(
-                            icon: Image.asset(AppIcons.alarmInactive),
-                            activeIcon: Image.asset(AppIcons.alarmActive),
-                            title: Text("")),
-                        BottomNavigationBarItem(
-                            icon: Image.asset(AppIcons.statsInActive),
-                            activeIcon: Image.asset(AppIcons.statsActive),
-                            title: Text("")),
-                        BottomNavigationBarItem(
-                            icon: Image.asset(AppIcons.settingInActive),
-                            activeIcon: Image.asset(AppIcons.settingActive),
-                            title: Text(""))
-                      ],
-                    );
+                bottomNavigationBar: BottomNavigationBar(
+                  backgroundColor: AppColor.appBackgroundColor,
+                  elevation: 0.0,
+                  onTap: (index) {
+//                    if (index == 1){
+//                      value.refreshData();
+//                    }
+                    _controller.animateToPage(index,
+                        duration: Duration(milliseconds: 200),
+                        curve: Curves.ease);
                   },
-
-                ),
+                  currentIndex: model.currentIndex,
+                  items: [
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.alarmInactive),
+                        activeIcon: Image.asset(AppIcons.alarmActive),
+                        title: Text("")),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.statsInActive),
+                        activeIcon: Image.asset(AppIcons.statsActive),
+                        title: Text("")),
+                    BottomNavigationBarItem(
+                        icon: Image.asset(AppIcons.settingInActive),
+                        activeIcon: Image.asset(AppIcons.settingActive),
+                        title: Text(""))
+                  ],
+                )
               );
             },
           ),

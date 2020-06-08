@@ -164,9 +164,10 @@ class AlarmProvider extends ChangeNotifier {
     _currentAlarm = null;
     print(jsonEncode(_savedAlarms));
     _saveAlarmModification();
+
+    Navigator.of(context).pop();
+    Navigator.of(context).pop();
     notifyListeners();
-    Navigator.of(context).pop();
-    Navigator.of(context).pop();
   }
 
   void _saveAlarmModification() {
