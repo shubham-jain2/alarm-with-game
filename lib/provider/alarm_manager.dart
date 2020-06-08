@@ -25,6 +25,7 @@ class AlarmManager extends ChangeNotifier {
   Future<Map> getRingtoneList() async =>
       await platform.invokeMethod('getRingtoneList');
 
+  //Don't call this
   static playRingtone(String ringtoneUri) async =>
       await platform.invokeMethod('playRingtone', ringtoneUri);
 

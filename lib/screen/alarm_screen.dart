@@ -4,7 +4,6 @@ import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/alarm_modify_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
@@ -27,10 +26,9 @@ class AlarmScreen extends StatelessWidget {
                 itemBuilder: (context, position) {
                   return GestureDetector(
                     onTap: () {
-                      provider.currentAlarm =
-                          provider.getsavedAlarms()[position];
                       provider.forEdit = true;
-                      pushAlarmViewScreen(context);
+                      pushAlarmViewScreen(context,
+                          alarmEntity: provider.getsavedAlarms()[position]);
                     },
                     child: Dismissible(
                         direction: DismissDirection.endToStart,
@@ -67,7 +65,6 @@ class AlarmScreen extends StatelessWidget {
                     child: FloatingActionButton(
                       heroTag: null,
                       onPressed: () {
-                        provider.currentAlarm = AlarmEntity();
                         pushAlarmViewScreen(context);
                       },
                       backgroundColor: AppColor.appYellowColor,
@@ -83,10 +80,13 @@ class AlarmScreen extends StatelessWidget {
     );
   }
 
-  void pushAlarmViewScreen(context) {
+  void pushAlarmViewScreen(context, {AlarmEntity alarmEntity}) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => AlarmModifyScreen()),
+      MaterialPageRoute(
+          builder: (context) => AlarmModifyScreen(
+                currentAlarm: alarmEntity,
+              )),
     );
   }
 
@@ -127,13 +127,13 @@ class AlarmScreen extends StatelessWidget {
                                 Container(
                                   height: 50,
                                   width: 50,
-                                  child: entity.game != null ? Image.asset(
-                                    entity.game.icon,
+                                  child: Image.asset(
+                                    entity.gameIcon,
                                     color: Colors.white,
-                                  ) : Container(),
+                                  ),
                                   decoration: BoxDecoration(
                                       shape: BoxShape.rectangle,
-                                      color: entity.game != null ? entity.game.color : AppColor.primaryColor,
+                                      color: entity.gameColor,
                                       borderRadius: BorderRadius.all(
                                           Radius.circular(14.0))),
                                 ),
@@ -173,7 +173,7 @@ class AlarmScreen extends StatelessWidget {
                       ],
                     ),
                     CupertinoSwitch(
-                      activeColor: entity.game != null ? entity.game.color: Colors.white,
+                      activeColor: entity.gameColor,
                       trackColor: AppColor.appBackgroundColor,
                       value: entity.active,
                       onChanged: (value) =>
@@ -189,7 +189,7 @@ class AlarmScreen extends StatelessWidget {
                 height: 50,
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),
                 decoration: BoxDecoration(
-                    color: entity.game.shadeColor,
+                    color: entity.shadeColor,
                     borderRadius: BorderRadius.all(Radius.circular(15)),
                     shape: BoxShape.rectangle),
                 child: Row(
@@ -197,9 +197,9 @@ class AlarmScreen extends StatelessWidget {
                       .map((e) => Padding(
                             padding: EdgeInsets.only(left: 10.0),
                             child: Text(
-                              provider.weekDays[e],
+                              weekDays[e],
                               style: AppFont.getRoboto12Style(
-                                  color: entity.game.color),
+                                  color: entity.gameColor),
                             ),
                           ))
                       .toList(),

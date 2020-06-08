@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:behend/background_alarm_helper.dart';
@@ -7,13 +6,14 @@ import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+
+const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 class AlarmProvider extends ChangeNotifier {
-  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   List<AlarmEntity> _savedAlarms;
 
   bool forEdit = false;
+
 
   AlarmProvider.manual() {
     initAlarmsFromStorage();
@@ -52,6 +52,7 @@ class AlarmProvider extends ChangeNotifier {
     return _savedAlarms;
   }
 
+<<<<<<< HEAD
   AlarmEntity _currentAlarm;
 
   set currentAlarm(AlarmEntity value) {
@@ -109,6 +110,7 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void saveAlarm(BuildContext context) {
+  void saveAlarm(BuildContext context, AlarmEntity _currentAlarm) {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -121,7 +123,7 @@ class AlarmProvider extends ChangeNotifier {
                 child: Text("Cancel"),
               ),
               FlatButton(
-                onPressed: () => _onSave(context),
+                onPressed: () => _onSave(context, _currentAlarm),
                 child: Text("Ok"),
               )
             ],
@@ -129,23 +131,7 @@ class AlarmProvider extends ChangeNotifier {
         });
   }
 
-  void setGameType(int value, String name) {
-    _currentAlarm.gameType = value;
-    _currentAlarm.gameName = name;
-    notifyListeners();
-  }
-
-  void setSoundName(String value, String name) {
-    _currentAlarm.soundFileUri = value;
-    _currentAlarm.soundName = name;
-    notifyListeners();
-  }
-
-  int getGameType() {
-    return _currentAlarm.gameType;
-  }
-
-  void _onSave(BuildContext context) {
+  void _onSave(BuildContext context, AlarmEntity _currentAlarm) {
     if (_currentAlarm.id == null) {
       _currentAlarm.setId();
     }
@@ -157,7 +143,6 @@ class AlarmProvider extends ChangeNotifier {
           .removeWhere((element) => element.id == _currentAlarm.id);
 
       _refreshAlarmSchedule(_currentAlarm);
-      scheduleAlarm(_currentAlarm);
       this._savedAlarms.add(_currentAlarm);
     }
 
