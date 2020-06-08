@@ -33,7 +33,7 @@ class StatsScreen extends StatelessWidget {
         if (value.currentWeekDate == null) {
           value.changeWeekToPrevious(false);
         }
-        return Column(
+        return ListView(
           children: <Widget>[
             SizedBox(
               height: 10.0,

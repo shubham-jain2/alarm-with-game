@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:behend/entity/game_result.dart';
 import 'package:behend/game_helper.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
@@ -13,6 +15,8 @@ class KnownColorProvider extends ChangeNotifier {
   final List<KnowColor> _items = [
     KnowColor("Red", Colors.red, true),
     KnowColor("Black", Colors.black, true),
+    KnowColor("Purple", Colors.indigo, false),
+    KnowColor("Orange", Colors.red, true),
     KnowColor("Yellow", Colors.yellow, true),
     KnowColor("Blue", Colors.blue, true),
     KnowColor("Red", Colors.green, false),
@@ -21,12 +25,17 @@ class KnownColorProvider extends ChangeNotifier {
     KnowColor("Blue", Colors.grey, false),
     KnowColor("Grey", Colors.grey, true),
     KnowColor("Green", Colors.green, true),
-    KnowColor("Orange", Colors.deepOrangeAccent, false),
-    KnowColor("Orange", Colors.red, true),
+    KnowColor("Orange", Colors.deepOrangeAccent, true),
+    KnowColor("Yellow", Colors.teal, false),
+    KnowColor("Indigo", Colors.purple, false),
+    KnowColor("purple", Colors.purple, true),
+    KnowColor("Indigo", Colors.indigo, true),
+
   ];
 
   void initGame() {
     _items.shuffle();
+    _items.shuffle(Random());
     isShuffled = true;
   }
 
@@ -45,6 +54,7 @@ class KnownColorProvider extends ChangeNotifier {
       if (_currentScore == 0) {
         Navigator.of(context).pushReplacement(MaterialPageRoute(
             builder: (BuildContext context) => AlarmEndScreen()));
+        return;
       }
     } else {
       if (this._isLastchance || _addedCard == 12) {
@@ -54,6 +64,8 @@ class KnownColorProvider extends ChangeNotifier {
         this._isLastchance = true;
         _currentScore += 1;
         _addedCard += 1;
+
+
       }
     }
     notifyListeners();

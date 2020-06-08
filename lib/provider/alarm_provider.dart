@@ -36,7 +36,7 @@ class AlarmProvider extends ChangeNotifier {
     return _savedAlarms;
   }
 
-  AlarmEntity _currentAlarm = AlarmEntity();
+  AlarmEntity _currentAlarm;
 
   set currentAlarm(AlarmEntity value) {
     _currentAlarm = value;
@@ -53,11 +53,13 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void setTime(TimeOfDay tod) {
-    final now = new DateTime.now();
-    final dt = DateTime(now.year, now.month, now.day, tod.hour, tod.minute);
-    final format = DateFormat.jm(); //"6:00 AM"
-    _currentAlarm.time = format.format(dt);
-    notifyListeners();
+    if (tod != null) {
+      final now = new DateTime.now();
+      final dt = DateTime(now.year, now.month, now.day, tod.hour, tod.minute);
+      final format = DateFormat.jm(); //"6:00 AM"
+      _currentAlarm.time = format.format(dt);
+      notifyListeners();
+    }
   }
 
   String getAlarmTitle() {

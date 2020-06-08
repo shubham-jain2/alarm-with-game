@@ -26,7 +26,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   Color gradientEnd = Colors.transparent;
   final months = ["Jan", "Feb", "Mar", "April","May", "June", "Jul", "Aug", "Sep", "Oct", "Nov","Dec"];
   final backbrounds = [
-    "",
     AppImages.background1,
     AppImages.background2,
     AppImages.background3,

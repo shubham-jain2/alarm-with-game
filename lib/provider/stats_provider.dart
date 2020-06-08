@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:behend/entity/game_result.dart';
 import 'package:behend/game_helper.dart';
 import 'package:behend/utils/app_preference_util.dart';
@@ -13,7 +11,7 @@ class StatsProvider extends ChangeNotifier {
   DateTime get now => _now;
   List<DateTime> _currentWeekDate;
   List<int> dateWiseCrown;
-  final _scoreCard = getScoreCard();
+  List<ScoreCard> _scoreCard = getScoreCard();
 
   List<DateTime> get currentWeekDate => _currentWeekDate;
 
@@ -21,7 +19,16 @@ class StatsProvider extends ChangeNotifier {
     return 0.5;
   }
 
+  void refreshData() {
+    _scoreCard = getScoreCard();
+    crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount) ?? 0;
+  }
+
   void _calculateGraphData() {
+    //TODO remove this for production
+    refreshData();
+
+
     var year = _now.year;
     var month = _now.month;
     var weekday = _now.weekday -

@@ -66,7 +66,10 @@ class AlarmScreen extends StatelessWidget {
                     padding: EdgeInsets.only(bottom: 30.0),
                     child: FloatingActionButton(
                       heroTag: null,
-                      onPressed:() => pushAlarmViewScreen(context),
+                      onPressed:() {
+                        provider.currentAlarm = AlarmEntity();
+                            pushAlarmViewScreen(context);
+        } ,
                       backgroundColor: AppColor.appYellowColor,
                       child: Icon(Icons.add),
                     ),
