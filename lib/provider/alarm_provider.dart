@@ -157,7 +157,6 @@ class AlarmProvider extends ChangeNotifier {
           .removeWhere((element) => element.id == _currentAlarm.id);
 
       _refreshAlarmSchedule(_currentAlarm);
-      scheduleAlarm(_currentAlarm);
       this._savedAlarms.add(_currentAlarm);
     }
 
