@@ -21,12 +21,11 @@ class AlarmAppearScreen extends StatefulWidget {
 }
 
 class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
-  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
   final months = ["Jan", "Feb", "Mar", "April","May", "June", "Jul", "Aug", "Sep", "Oct", "Nov","Dec"];
   final backbrounds = [
-    "",
     AppImages.background1,
     AppImages.background2,
     AppImages.background3,
@@ -44,6 +43,9 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   @override
   Widget build(BuildContext context) {
     AppPreferenceUtil().writeString(PreferenceKeys.alarmBackground,  backbrounds[Random().nextInt(12)]);
+    print(backbrounds[Random().nextInt(12)]);
+
+
     return Material(
       child: Stack(
         children: <Widget>[
@@ -94,7 +96,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                           height: 6,
                         ),
                         Text(
-                          "${weekDays[DateTime.now().weekday - 1]} · ${months[DateTime.now().month]}",
+                          "${weekDays[DateTime.now().weekday - 1]} · ${DateTime.now().day} ${months[DateTime.now().month]}",
                           style:
                               AppFont.getCircular18Style(color: Colors.white),
                         )
@@ -166,6 +168,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _cancelAlarm() {
+    updateScoreCard(hasAdd: false);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
       return AlarmEndScreen();
@@ -174,7 +177,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _continue() {
-    updateScoreCard();
+    updateScoreCard(hasAdd: true);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
       return KnownColorScreen();

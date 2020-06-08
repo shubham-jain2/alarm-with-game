@@ -14,18 +14,18 @@ class AppImages {
   static const String logo_green = imagesPath + 'logo_green.jpg';
   static const String ad = imagesPath + 'ad.png';
   static const String knownColorbg = imagesPath + 'known_color_bg.png';
-  static const String background1 = imagesPath + 'Background_1.png';
-  static const String background2 = imagesPath + 'Background_2.png';
-  static const String background3 = imagesPath + 'Background_3.png';
-  static const String background4 = imagesPath + 'Background_4.png';
-  static const String background5 = imagesPath + 'Background_5.png';
-  static const String background6 = imagesPath + 'Background_6.png';
-  static const String background7 = imagesPath + 'background_7.png';
-  static const String background8 = imagesPath + 'Background_8.png';
-  static const String background9 = imagesPath + 'Background_9.png';
-  static const String background10 = imagesPath + 'Background_10.png';
-  static const String background11 = imagesPath + 'Background_11.png';
-  static const String background12 = imagesPath + 'Background_12.png';
+  static const String background1 = imagesPath + 'Background_1.jpg';
+  static const String background2 = imagesPath + 'Background_2.jpg';
+  static const String background3 = imagesPath + 'Background_3.jpg';
+  static const String background4 = imagesPath + 'Background_4.jpg';
+  static const String background5 = imagesPath + 'Background_5.jpg';
+  static const String background6 = imagesPath + 'Background_6.jpg';
+  static const String background7 = imagesPath + 'Background_7.jpg';
+  static const String background8 = imagesPath + 'Background_8.jpg';
+  static const String background9 = imagesPath + 'Background_9.jpg';
+  static const String background10 = imagesPath + 'Background_10.jpg';
+  static const String background11 = imagesPath + 'Background_11.jpg';
+  static const String background12 = imagesPath + 'Background_12.jpg';
 }
 
 class AppIcons {

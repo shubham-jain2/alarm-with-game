@@ -147,6 +147,9 @@ class AlarmModifyScreen extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(10.0))),
       height: 50,
       child: TextField(
+       onEditingComplete: (){
+         FocusScope.of(context).unfocus();
+       },
           controller: _alramTitleController,
           decoration: InputDecoration(
             hintText: " Title",
@@ -159,6 +162,7 @@ class AlarmModifyScreen extends StatelessWidget {
             ),
             labelStyle: TextStyle(color: const Color(0xFF424242)),
           )),
+
     );
   }
 

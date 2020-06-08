@@ -1,5 +1,6 @@
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/provider/alarm_provider.dart';
+import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/alarm_modify_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
@@ -42,13 +43,38 @@ class AlarmScreen extends StatelessWidget {
                   );
                 },
               ),
-              Padding(
-                padding: EdgeInsets.only(bottom: 30.0),
-                child: FloatingActionButton(
-                  onPressed:() => pushAlarmViewScreen(context),
-                  backgroundColor: AppColor.appYellowColor,
-                  child: Icon(Icons.add),
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+
+                  //TODO Remove first to child and row for alarm
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 30.0),
+                    child: FloatingActionButton(
+                    heroTag: null,
+                      onPressed:() =>  Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => AlarmAppearScreen(1)),
+                      ),
+                      backgroundColor: AppColor.appRedColor,
+                      child: Icon(Icons.alarm),
+                    ),
+                  ),
+                  SizedBox(width: 40.0),
+                  Padding(
+
+                    padding: EdgeInsets.only(bottom: 30.0),
+                    child: FloatingActionButton(
+                      heroTag: null,
+                      onPressed:() {
+                        provider.currentAlarm = AlarmEntity();
+                            pushAlarmViewScreen(context);
+        } ,
+                      backgroundColor: AppColor.appYellowColor,
+                      child: Icon(Icons.add),
+                    ),
+                  )
+                ],
               ),
             ],
           ),
@@ -109,7 +135,7 @@ class AlarmScreen extends StatelessWidget {
                                 ),
                                 SizedBox(width: 16.0,),
                                 Container(
-                                  width: MediaQuery.of(context).size.width * 0.42,
+                                  width: MediaQuery.of(context).size.width * 0.4,
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     crossAxisAlignment: CrossAxisAlignment.start,

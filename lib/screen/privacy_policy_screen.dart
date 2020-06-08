@@ -6,10 +6,10 @@ import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:html/dom.dart' as dom;
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_webview_plugin/flutter_webview_plugin.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 
@@ -44,21 +44,34 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
             ),
             body: Center(
               child: Container(
-
+                clipBehavior: Clip.hardEdge,
+                  padding: EdgeInsets.all(14.0),
                   width: MediaQuery.of(context).size.width * 0.9,
                 decoration: BoxDecoration(
                     color: AppColor.appBackgroundColor,
                   borderRadius: BorderRadius.all(Radius.circular(14))
                 ),
+
                   child: WebView(
 
-                      initialUrl: 'about:blank',
-                      onWebViewCreated: (WebViewController webViewController) {
-                        _controller = webViewController;
-                        getFileData();
-                      }
-                  )
-              ),
+                    navigationDelegate: (NavigationRequest request) {
+                      final url = "mailto: mailto:AYLsoftwareCompany@gmail.com";
+                      canLaunch(url).then((value) {
+                        if (value != null){
+                          launch(url).then((value) => null);
+                        }
+                      });
+                      return null;
+                    },
+onWebViewCreated: (controller){
+  _controller = controller;
+  getFileData();
+},
+
+
+
+
+                  ),)
             ),
           ),
         );
@@ -75,6 +88,15 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
     ).toString());
   }
 
+  void openMail(NavigationDecision request)  {
+    final url = "mailto: mailto:AYLsoftwareCompany@gmail.com";
+    canLaunch(url).then((value) {
+      if (value != null){
+        launch(url).then((value) => null);
+      }
+    });
+
+  }
 
 
 }

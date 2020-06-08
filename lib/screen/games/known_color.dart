@@ -16,6 +16,9 @@ class KnownColorScreen extends StatelessWidget {
       child: Consumer<KnownColorProvider>(
         builder:
             (BuildContext context, KnownColorProvider value, Widget child) {
+          if (!value.isShuffled){
+            value.initGame();
+          }
           return Container(
             decoration: BoxDecoration(
               image: DecorationImage(

@@ -82,7 +82,7 @@ class AlarmEndScreen extends StatelessWidget {
                               "Close",
                               style: AppFont.getCircular16Style(),
                             ),
-                            onPressed: _continue,
+                            onPressed: () => _continue(context: context),
                           ),
                         ),
                         SizedBox(
@@ -106,7 +106,10 @@ class AlarmEndScreen extends StatelessWidget {
     );
   }
 
-  void _continue() {
-    SystemNavigator.pop(animated: true);
+  void _continue({BuildContext context}) {
+    //TODO for alarm change  comment line
+    Navigator.pop(context);
+
+   // SystemNavigator.pop(animated: true);
   }
 }
