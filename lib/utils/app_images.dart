@@ -14,6 +14,9 @@ class AppImages {
   static const String logo_green = imagesPath + 'logo_green.jpg';
   static const String ad = imagesPath + 'ad.png';
   static const String knownColorbg = imagesPath + 'known_color_bg.png';
+  static const String smileMilebg = imagesPath + 'smiles_bg.png';
+
+
   static const String background1 = imagesPath + 'Background_1.jpg';
   static const String background2 = imagesPath + 'Background_2.jpg';
   static const String background3 = imagesPath + 'Background_3.jpg';
@@ -26,6 +29,16 @@ class AppImages {
   static const String background10 = imagesPath + 'Background_10.jpg';
   static const String background11 = imagesPath + 'Background_11.jpg';
   static const String background12 = imagesPath + 'Background_12.jpg';
+
+
+  static const String face1 = imagesPath + "face1.png";
+  static const String face2 = imagesPath + "face2.png";
+  static const String face3 = imagesPath + "face3.png";
+  static const String face4 = imagesPath + "face4.png";
+  static const String face5 = imagesPath + "face5.png";
+  static const String face6 = imagesPath + "face6.png";
+  static const String face7 = imagesPath + "face7.png";
+  static const String face8 = imagesPath + "face8.png";
 }
 
 class AppIcons {
