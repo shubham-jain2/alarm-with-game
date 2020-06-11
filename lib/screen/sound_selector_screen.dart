@@ -68,12 +68,16 @@ class _SoundSelectorScreenState extends State<SoundSelectorScreen> {
                                 ),
                                 leading: Image.asset(AppIcons.music),
                                 onTap: () {
-                                  setState(() {
-                                    _selectedSoundValue =
-                                        value.ringtones.values.toList()[index];
-                                    _selectedSoundName =
-                                        value.ringtones.keys.toList()[index];
-                                  });
+                                  if (index == 1) {
+
+                                  }
+                                  //TODO Uncomment for build
+//                                  setState(() {
+//                                    _selectedSoundValue =
+//                                        value.ringtones.values.toList()[index];
+//                                    _selectedSoundName =
+//                                        value.ringtones.keys.toList()[index];
+//                                  });
                                   Navigator.of(context).pop([
                                     _selectedSoundValue,
                                     _selectedSoundName

@@ -24,7 +24,7 @@ class AlarmAppearScreen extends StatefulWidget {
 }
 
 class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
-  final weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  final weekDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
 

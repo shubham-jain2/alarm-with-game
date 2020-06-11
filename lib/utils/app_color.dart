@@ -12,7 +12,11 @@ class AppColor  {
   static const Color appGreyColor = Color(0xffAEB0B4);
   static const Color appBackgroundColor = Color(0xffF5F7FA);
 
+  static const Color appDisableColor = Color(0xffE6E8EB);
+  static const Color appDarkDisableColor = Color(0xffC5C6CA);
+  static const Color appDisable2Color = Color(0xffE6E8EB);
 
+static const Color switchTrackColor = Color(0xffDCDEE0);
 
 
 

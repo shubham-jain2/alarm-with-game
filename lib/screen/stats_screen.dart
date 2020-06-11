@@ -11,19 +11,21 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
 final allMonths = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
+  "January",
+  "February",
+  "March",
+  "April",
   "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec"
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
 ];
+
+final weekInitals = ["M", "T", "W", "T", "F", "S", "S"];
 
 class StatsScreen extends StatefulWidget {
   @override
@@ -132,7 +134,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     IconButton(
-                      icon: Icon(Icons.arrow_back_ios),
+                      icon: Icon(Icons.arrow_back_ios, color: AppColor.appGreyColor,),
                       onPressed: () => provider.changeWeekToPrevious(true),
                     ),
                     Text(
@@ -140,13 +142,24 @@ class _StatsScreenState extends State<StatsScreen> {
                       style: AppFont.getCircular18Style(),
                     ),
                     IconButton(
-                      icon: Icon(Icons.arrow_forward_ios),
+                      icon: Icon(Icons.arrow_forward_ios, color: AppColor.appGreyColor,),
                       onPressed: () => provider.changeWeekToPrevious(false),
                     )
                   ],
                 ),
                 SizedBox(
-                  height: 20.0,
+                  height: 10.0,
+                ),
+                Padding(
+                  padding: EdgeInsets.only(left: 65.0, right: 30.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: weekInitals.map((e) => Text(e, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)).toList(),
+                  ),
+                ),
+                SizedBox(
+                  height: 10.0,
                 ),
                 Expanded(child: BarChartSample1(provider)),
                 SizedBox(
@@ -160,7 +173,7 @@ class _StatsScreenState extends State<StatsScreen> {
                       style: AppFont.getCircular18Style(),
                     ),
                     Text(
-                      "Wake up early every day to not loose your streak!!",
+                      "Wake up early every day to not loose \n your streak!!",
                       style: AppFont.getRoboto14Style(
                           color: AppColor.appGreyColor),
                       textAlign: TextAlign.center,
@@ -181,7 +194,7 @@ class BarChartSample1 extends StatelessWidget {
   final Color barBackgroundColor = AppColor.primaryColor.withOpacity(0.2);
   final Duration animDuration = const Duration(milliseconds: 250);
   final StatsProvider provider;
-  final weekNames = ["M", "T", "W", "T", "F", "S", "S"];
+
 
   BarChartSample1(this.provider);
 
@@ -210,7 +223,7 @@ class BarChartSample1 extends StatelessWidget {
             show: true,
             color: provider.now.month == x.month
                 ? barBackgroundColor
-                : AppColor.appGreyColor,
+                : AppColor.appDisableColor,
           ),
         ),
       ],
@@ -241,7 +254,7 @@ class BarChartSample1 extends StatelessWidget {
           margin: 16,
           getTitles: (double value) {
             final index = value.toInt();
-            return '${provider.currentWeekDate[index].day} \n ${weekNames[index]}';
+            return '${provider.currentWeekDate[index].day}';
           },
         ),
         topTitles: SideTitles(

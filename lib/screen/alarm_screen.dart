@@ -9,12 +9,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:provider/provider.dart';
 
-class AlarmScreen extends StatelessWidget {
+class AlarmScreen extends StatefulWidget {
+  @override
+  _AlarmScreenState createState() => _AlarmScreenState();
+}
+
+class _AlarmScreenState extends State<AlarmScreen> {
+  ScrollController _controller = ScrollController();
+
   @override
   Widget build(BuildContext context) {
     return Consumer<AlarmProvider>(
       builder: (context, provider, child) {
-        return Container(
+        return  Container(
           height: double.maxFinite,
           child: Stack(
             alignment: AlignmentDirectional.bottomCenter,
@@ -31,7 +38,6 @@ class AlarmScreen extends StatelessWidget {
                           alarmEntity: provider.getsavedAlarms()[position]);
                     },
                     child: Dismissible(
-
                         direction: DismissDirection.endToStart,
                         key: UniqueKey(),
                         onDismissed: (value) {
@@ -81,6 +87,7 @@ class AlarmScreen extends StatelessWidget {
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(14.0))),
         child: Container(
+          color: !entity.active ? AppColor.appBackgroundColor : Colors.white,
           padding: EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 5.0),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -104,11 +111,15 @@ class AlarmScreen extends StatelessWidget {
                                   width: 50,
                                   child: Image.asset(
                                     entity.gameIcon,
-                                    color: Colors.white,
+                                    color: !entity.active
+                                        ? AppColor.appDarkDisableColor
+                                        : Colors.white,
                                   ),
                                   decoration: BoxDecoration(
                                       shape: BoxShape.rectangle,
-                                      color: !entity.active ? Colors.grey : entity.gameColor,
+                                      color: !entity.active
+                                          ? AppColor.appDisableColor
+                                          : entity.gameColor,
                                       borderRadius: BorderRadius.all(
                                           Radius.circular(14.0))),
                                 ),
@@ -125,7 +136,10 @@ class AlarmScreen extends StatelessWidget {
                                     children: <Widget>[
                                       Text(
                                         entity.time,
-                                        style: AppFont.getCircular26Style(),
+                                        style: AppFont.getCircular26Style(
+                                            color: AppColor.appBlackColor
+                                                .withOpacity(
+                                                    !entity.active ? 0.5 : 1)),
                                       ),
                                       Container(
                                           width: MediaQuery.of(context)
@@ -149,7 +163,7 @@ class AlarmScreen extends StatelessWidget {
                     ),
                     CupertinoSwitch(
                       activeColor: entity.gameColor,
-                      trackColor: AppColor.appBackgroundColor,
+                      trackColor: AppColor.switchTrackColor,
                       value: entity.active,
                       onChanged: (value) =>
                           provider.setAlarmActivation(position, value),
@@ -164,7 +178,9 @@ class AlarmScreen extends StatelessWidget {
                 height: 50,
                 padding: EdgeInsets.only(left: 10.0, right: 10.0),
                 decoration: BoxDecoration(
-                    color:  !entity.active ? Colors.grey.withOpacity(0.4) : entity.shadeColor,
+                    color: !entity.active
+                        ? AppColor.appDisableColor
+                        : entity.shadeColor,
                     borderRadius: BorderRadius.all(Radius.circular(15)),
                     shape: BoxShape.rectangle),
                 child: Row(
@@ -174,7 +190,9 @@ class AlarmScreen extends StatelessWidget {
                             child: Text(
                               weekDays[e],
                               style: AppFont.getRoboto12Style(
-                                  color: !entity.active ? Colors.grey : entity.gameColor),
+                                  color: !entity.active
+                                      ? AppColor.appBlackColor.withOpacity(0.5)
+                                      : entity.gameColor),
                             ),
                           ))
                       .toList(),

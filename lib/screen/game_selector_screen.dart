@@ -1,5 +1,8 @@
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
+import 'package:behend/screen/games/easy_sort.dart';
+import 'package:behend/screen/games/known_color.dart';
+import 'package:behend/screen/games/smiles_for_miles.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
@@ -104,12 +107,30 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                                 color: _colors[position],
                               ),
                               onTap: () {
-                                setState(() {
-                                  _selectedGameType = position;
-                                  _selectedGameName = _titles[position];
-                                });
-                                Navigator.of(context).pop(
-                                    [_selectedGameType.toString(), _selectedGameName]);
+                                if (position == 1){
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => EasySortScreen()),
+                                );
+                                }else if( position == 2) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => SmilesForMiles()),
+                                  );
+                                }else if(position == 3) {
+                                  //TODO remove this for build
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => KnownColorScreen()),
+                                  );
+                                }
+                                //TODO Uncomment for build
+//                                setState(() {
+//                                  _selectedGameType = position;
+//                                  _selectedGameName = _titles[position];
+//                                });
+//                                Navigator.of(context).pop(
+//                                    [_selectedGameType.toString(), _selectedGameName]);
                               },
                               trailing: _selectedGameType == position &&
                                   (_selectedGameName ?? "").isNotEmpty
