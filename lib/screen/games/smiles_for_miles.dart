@@ -105,7 +105,11 @@ class _SmilesForMilesState extends State<SmilesForMiles> {
                           onTap: () {
                             setState(() {
                               if (this.happyFace.contains(e)) {
-                                this._guessFaces.add(e);
+                                if (_guessFaces.contains(e)){
+                                  _guessFaces.remove(e);
+                                }else {
+                                  this._guessFaces.add(e);
+                                }
                                 if (_guessFaces.length == 3) {
                                   _currentScore -= 1;
                                   createFaces();

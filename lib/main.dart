@@ -10,6 +10,7 @@ import 'package:behend/provider/game/known_color_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/smiles_for_miles.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/material.dart';
@@ -145,7 +146,7 @@ class MyApp extends StatelessWidget {
           // closer together (more dense) than on mobile platforms.
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        home: HomeScreen(),
+        home: SmilesForMiles(),
       ),
     );
   }
