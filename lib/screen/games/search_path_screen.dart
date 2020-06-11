@@ -13,10 +13,10 @@ class SearchPathScreen extends StatefulWidget {
 class _SearchPathScreenState extends State<SearchPathScreen> {
   int _currentScore = 0;
   var items = [
-    [2, 1, 2, 1],
-    [1, 2, 3, 1],
-    [1, 2, 1, 3],
-    [1, 1, 1, 3]
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1]
   ];
 
   void createFaces() {}
@@ -70,7 +70,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
               child: Container(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
-                  children: this.items.map((e) => emptyBox(e)).toList(),
+                  children: this.items.asMap().map((i, e) => MapEntry(i, emptyBox(i,e))).values.toList(),
                 ),
               ),
             )
@@ -80,27 +80,35 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
     );
   }
 
-  Row emptyBox(List<int> items) {
+  Row emptyBox(int index, List<int> items ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: items.map((e) => getContainer(e)).toList(),
+      children: items.asMap().map((i, e) => MapEntry(i, getContainer(index, i, e))).values.toList(),
     );
   }
 
-  Widget getContainer(int item) {
+  Widget getContainer(int columnPosition,  int rowPosition, int item) {
 
-      return Container(
-          height: MediaQuery.of(context).size.width * 0.2,
-          width: MediaQuery.of(context).size.width * 0.2,
-          margin: EdgeInsets.all(2.0),
-          child: item == 3
-              ? Image.asset(AppImages.memoryFalse)
-              : item == 2 ? Image.asset(AppImages.memoryTrue) : Container(
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(10.0),
-                //  color: Colors.black.withOpacity(.1),
-              )
-          ));
+      return GestureDetector(
+        onTap: () {
+setState(() {
+  int answer = Random().nextBool() ? 2 : 3;
+  this.items[columnPosition][rowPosition] = answer;
+});
+        },
+        child: Container(
+            height: MediaQuery.of(context).size.width * 0.2,
+            width: MediaQuery.of(context).size.width * 0.2,
+            margin: EdgeInsets.all(2.0),
+            child: item == 3
+                ? Image.asset(AppImages.memoryFalse)
+                : item == 2 ? Image.asset(AppImages.memoryTrue) : Container(
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(10.0),
+                  //  color: Colors.black.withOpacity(.1),
+                )
+            )),
+      );
   }
 }
