@@ -3,14 +3,69 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
+import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-class AlarmEndScreen extends StatelessWidget {
+class AlarmEndScreen extends StatefulWidget {
+  static const String testDevice = 'TEST_EMULATOR';
+  static const MobileAdTargetingInfo targetingInfo = MobileAdTargetingInfo(
+    testDevices: testDevice != null ? <String>[testDevice] : null,
+    keywords: <String>['demoapp', 'nice apps'],
+    contentUrl: "http:///www.google.com",
+    childDirected: true,
+    nonPersonalizedAds: true,
+  );
+
+  @override
+  _AlarmEndScreenState createState() => _AlarmEndScreenState();
+}
+
+class _AlarmEndScreenState extends State<AlarmEndScreen> {
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
+
   Color gradientEnd = Colors.transparent;
+
+  BannerAd myBanner;
+  BannerAd bigbanner;
+
+  BannerAd buildBannerAd() {
+    return BannerAd(
+        adUnitId: BannerAd.testAdUnitId,
+        size: AdSize.banner,
+        listener: (MobileAdEvent event) {
+          if (event == MobileAdEvent.loaded) {
+            myBanner..show();
+          }
+        });
+  }
+
+  BannerAd buildLargeBannerAd() {
+    return BannerAd(
+        adUnitId: BannerAd.testAdUnitId,
+        size: AdSize.mediumRectangle,
+        listener: (MobileAdEvent event) {
+          if (event == MobileAdEvent.loaded) {
+            bigbanner
+              ..show(
+
+                  anchorType: AnchorType.top,
+                  anchorOffset: MediaQuery.of(context).size.height * 0.3);
+          }
+        });
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId);
+    myBanner = buildBannerAd()..load();
+    bigbanner = buildLargeBannerAd()..load();
+
+  }
 
   @override
   Widget build(BuildContext context) {

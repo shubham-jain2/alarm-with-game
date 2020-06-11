@@ -36,17 +36,33 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     childDirected: true,
     nonPersonalizedAds: true,
   );
-  BannerAd _bannerAd;
 
-  BannerAd createBannerAd() {
+
+  BannerAd myBanner;
+
+  BannerAd buildBannerAd() {
     return BannerAd(
-      adUnitId: BannerAd.testAdUnitId,
-      size: AdSize.banner,
-      targetingInfo: targetingInfo,
-      listener: (MobileAdEvent event) {
-        print("BannerAd event $event");
-      },
-    );
+        adUnitId: BannerAd.testAdUnitId,
+        size: AdSize.fullBanner,
+        listener: (MobileAdEvent event) {
+          if (event == MobileAdEvent.loaded) {
+            myBanner..show();
+          }
+        });
+  }
+
+  BannerAd buildLargeBannerAd() {
+    return BannerAd(
+        adUnitId: BannerAd.testAdUnitId,
+        size: AdSize.largeBanner,
+        listener: (MobileAdEvent event) {
+          if (event == MobileAdEvent.loaded) {
+            myBanner
+              ..show(
+                  anchorType: AnchorType.top,
+                  anchorOffset: MediaQuery.of(context).size.height * 0.15);
+          }
+        });
   }
 
 
@@ -73,17 +89,21 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId).then((value) {
-      _bannerAd..load()..show();
-    }
+    FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId);
+    myBanner = buildBannerAd()..load();
 
-    );
 
+  }
+
+  @override
+  void dispose() {
+    myBanner.dispose();
+    super.dispose();
   }
   
   @override
   Widget build(BuildContext context) {
-  //  _bannerAd..load()..show();
+
     AppPreferenceUtil().writeString(
         PreferenceKeys.alarmBackground, backbrounds[Random().nextInt(12)]);
     print(backbrounds[Random().nextInt(12)]);
@@ -147,6 +167,14 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                             "${weekDays[DateTime.now().weekday - 1]} · ${DateTime.now().day} ${allMonths[DateTime.now().month - 1]}",
                             style:
                                 AppFont.getCircular18Style(color: Colors.white),
+                          ),
+                          SizedBox(
+                            height: 6,
+                          ),
+                          Text(
+                            "${value.getAlarmById(this.widget._currentAlarmId).title}",
+                            style:
+                            AppFont.getCircular18Style(color: Colors.white),
                           )
                         ],
                       ),
@@ -155,6 +183,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
+                              if(!value.getAlarmById(widget._currentAlarmId).isReminder)
                               SizedBox(
                                 height: 50,
                                 width: 150,
@@ -196,14 +225,10 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                             ],
                           ),
                           SizedBox(
-                            height: 20,
+                            height: 80,
                           ),
-                          Container(
-                            height: 60,
-                            width: double.maxFinite,
-                            color: Colors.white.withOpacity(0.75),
-                            child: Center(child: Text("AD SPACE")),
-                          ),
+
+
                         ],
                       )
                     ],

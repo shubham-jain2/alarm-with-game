@@ -53,17 +53,24 @@ class _StatsScreenState extends State<StatsScreen> {
         }
         value.notifyFormNow = true;
 
-        return ListView(
-          children: <Widget>[
-            SizedBox(
-              height: 10.0,
-            ),
-            _getCrown(context, value),
-            SizedBox(
-              height: 10.0,
-            ),
-            _getGraph(context, value)
-          ],
+        return Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar:  PreferredSize(
+            preferredSize: Size.fromHeight(100),
+            child: Image.asset(AppImages.logo),
+          ),
+          body: ListView(
+            children: <Widget>[
+              SizedBox(
+                height: 10.0,
+              ),
+              _getCrown(context, value),
+              SizedBox(
+                height: 10.0,
+              ),
+              _getGraph(context, value)
+            ],
+          ),
         );
       },
     );
@@ -150,11 +157,13 @@ class _StatsScreenState extends State<StatsScreen> {
                 SizedBox(
                   height: 10.0,
                 ),
-                Padding(
-                  padding: EdgeInsets.only(left: 65.0, right: 30.0),
+                Container(
+                  alignment: Alignment.centerRight,
+                padding: EdgeInsets.only(left: 30),
+                width: MediaQuery.of(context).size.width * 0.65,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: weekInitals.map((e) => Text(e, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)).toList(),
                   ),
                 ),

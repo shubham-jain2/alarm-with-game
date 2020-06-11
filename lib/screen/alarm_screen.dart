@@ -1,12 +1,17 @@
+import 'dart:math';
+
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/provider/alarm_provider.dart';
+import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/alarm_modify_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
+import 'package:behend/utils/app_images.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
 class AlarmScreen extends StatefulWidget {
@@ -15,53 +20,94 @@ class AlarmScreen extends StatefulWidget {
 }
 
 class _AlarmScreenState extends State<AlarmScreen> {
-  ScrollController _controller = ScrollController();
+  ScrollController _scrollController = ScrollController();
+  bool _show = true;
+  double _currentOffset = 100;
+
+  @override
+  void initState() {
+    super.initState();
+    handleScroll();
+  }
+
+  void handleScroll() async {
+    _scrollController.addListener(() {
+      print(_scrollController.offset);
+      setState(() {
+        if (_scrollController.position.userScrollDirection ==
+            ScrollDirection.idle) {
+          _show = true;
+        } else {
+          _show = false;
+        }
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Consumer<AlarmProvider>(
       builder: (context, provider, child) {
-        return  Container(
-          height: double.maxFinite,
-          child: Stack(
-            alignment: AlignmentDirectional.bottomCenter,
-            children: <Widget>[
-              ListView.builder(
-                itemCount: provider.getsavedAlarms() == null
-                    ? 0
-                    : provider.getsavedAlarms().length,
-                itemBuilder: (context, position) {
-                  return GestureDetector(
-                    onTap: () {
-                      provider.forEdit = true;
-                      pushAlarmViewScreen(context,
-                          alarmEntity: provider.getsavedAlarms()[position]);
-                    },
-                    child: Dismissible(
-                        direction: DismissDirection.endToStart,
-                        key: UniqueKey(),
-                        onDismissed: (value) {
-                          if (value == DismissDirection.endToStart) {
-                            provider.onDeleteAt(position, context);
-                          }
-                        },
-                        child: getWidget(context, provider, position)),
-                  );
-                },
-              ),
-              Padding(
-                padding: EdgeInsets.only(bottom: 30.0),
-                child: FloatingActionButton(
-                  heroTag: null,
-                  onPressed: () {
-                    pushAlarmViewScreen(context);
-                  },
-                  backgroundColor: AppColor.appYellowColor,
-                  child: Icon(Icons.add),
-                ),
-              ),
-            ],
+        return Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: PreferredSize(
+            preferredSize: Size.fromHeight(_show ? 100 : 20),
+            child: SafeArea(
+                child: Image.asset(AppImages.logo)),
           ),
+          body: NotificationListener(
+            onNotification: (notification) {
+              setState(() {
+                if (notification is ScrollStartNotification) {
+                  _show = false;
+                }
+                if (notification is ScrollEndNotification) {
+                  _show = true;
+                }
+              });
+            },
+            child: ListView.builder(
+              shrinkWrap: true,
+              controller: _scrollController,
+              itemCount: provider.getsavedAlarms() == null
+                  ? 0
+                  : provider.getsavedAlarms().length,
+              itemBuilder: (context, position) {
+                return GestureDetector(
+                  onTap: () {
+                    provider.forEdit = true;
+                    pushAlarmViewScreen(context,
+                        alarmEntity: provider.getsavedAlarms()[position]);
+                  },
+                  child: Dismissible(
+                      direction: DismissDirection.endToStart,
+                      key: UniqueKey(),
+                      onDismissed: (value) {
+                        if (value == DismissDirection.endToStart) {
+                          provider.onDeleteAt(position, context);
+                        }
+                      },
+                      child: getWidget(context, provider, position)),
+                );
+              },
+            ),
+          ),
+          floatingActionButton: Padding(
+            padding: EdgeInsets.only(bottom: 30.0),
+            child: AnimatedOpacity(
+              opacity: _show ? 1.0 : 0.4,
+              duration: Duration(milliseconds: 100),
+              child: FloatingActionButton(
+                onPressed: () {
+                  pushAlarmViewScreen(context);
+                },
+                backgroundColor: AppColor.appYellowColor,
+                child: Icon(Icons.add),
+              ),
+            ),
+          ),
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerFloat,
         );
       },
     );

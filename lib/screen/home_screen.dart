@@ -61,27 +61,15 @@ class _HomeScreenState extends State<HomeScreen> {
               decoration: _currentIndex == 2
                   ? BoxDecoration()
                   : BoxDecoration(gradient: getLinerGradient(s)),
-              child: Stack(
-                alignment: Alignment.topCenter,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 50.0, bottom: 20.0),
-                    child: Image.asset(AppImages.logo),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(top: 100.0),
-                    child: PageView(
-                      physics: NeverScrollableScrollPhysics(),
-                      onPageChanged: (index) {
-                        setState(() {
-                          _currentIndex = index;
-                        });
-                      },
-                      controller: _controller,
-                      children: [AlarmScreen(), StatsScreen(), SettingScreen()],
-                    ),
-                  ),
-                ],
+              child: PageView(
+                physics: NeverScrollableScrollPhysics(),
+                onPageChanged: (index) {
+                  setState(() {
+                    _currentIndex = index;
+                  });
+                },
+                controller: _controller,
+                children: [AlarmScreen(), StatsScreen(), SettingScreen()],
               ),
             ),
             // new
