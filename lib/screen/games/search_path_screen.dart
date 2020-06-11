@@ -1,0 +1,101 @@
+import 'dart:math';
+
+import 'package:behend/utils/app_color.dart';
+import 'package:behend/utils/app_font.dart';
+import 'package:behend/utils/app_images.dart';
+import 'package:flutter/material.dart';
+
+class SearchPathScreen extends StatefulWidget {
+  @override
+  _SearchPathScreenState createState() => _SearchPathScreenState();
+}
+
+class _SearchPathScreenState extends State<SearchPathScreen> {
+  int _currentScore = 0;
+var items = [["00", "01","02","03"], ["10", "11","12","13"],["20", "21","12","23"],["30", "31","32","33"]];
+
+
+  void createFaces() {
+
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Container(
+      decoration: BoxDecoration(
+          image: DecorationImage(
+              image: AssetImage(AppImages.pathBg), fit: BoxFit.fill)),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: PreferredSize(
+          preferredSize:
+              Size.fromHeight(MediaQuery.of(context).size.height * 0.25),
+          child: SafeArea(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Column(
+                  children: <Widget>[
+                    Text(
+                      "Memory Path",
+                      style: AppFont.getCircular20Style(color: Colors.white),
+                    ),
+                    SizedBox(height: 10,),
+                    Center(
+                      child: Text(
+                        "Memorize the position of the \n dangerous zones",
+                        textAlign: TextAlign.center,
+                        style: AppFont.getRoboto14Style(color: Colors.white),
+                      ),
+                    ),
+                  ],
+                ),
+                Text(
+                  _currentScore.toString(),
+                  style: AppFont.getCircular26Style(color: Colors.white),
+                )
+              ],
+            ),
+          ),
+        ),
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          //crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Center(
+              child: Container(
+                child: Column (
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: this.items.map((e) => emptyBox(e)).toList(),
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Row emptyBox(List<String> items) {
+   return Row(
+     mainAxisAlignment: MainAxisAlignment.center,
+     children: items.map((e) => getContainer()).toList(),
+   );
+
+  }
+
+  Widget getContainer() {
+    return  Container(
+      height: MediaQuery.of(context).size.width * 0.2,
+      width: MediaQuery.of(context).size.width * 0.2,
+      margin: EdgeInsets.all(2.0),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.2),
+        borderRadius: BorderRadius.circular(10.0),
+        //  color: Colors.black.withOpacity(.1),
+      ),
+    );
+  }
+
+}

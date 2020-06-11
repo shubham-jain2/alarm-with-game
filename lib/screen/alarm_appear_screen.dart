@@ -13,6 +13,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_admob/firebase_admob.dart';
+
+
 
 class AlarmAppearScreen extends StatefulWidget {
   final int _currentAlarmId;
@@ -24,6 +27,29 @@ class AlarmAppearScreen extends StatefulWidget {
 }
 
 class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
+
+  static const String testDevice = 'TEST_EMULATOR';
+  static const MobileAdTargetingInfo targetingInfo = MobileAdTargetingInfo(
+    testDevices: testDevice != null ? <String>[testDevice] : null,
+    keywords: <String>['demoapp', 'nice apps'],
+    contentUrl: "http:///www.google.com",
+    childDirected: true,
+    nonPersonalizedAds: true,
+  );
+  BannerAd _bannerAd;
+
+  BannerAd createBannerAd() {
+    return BannerAd(
+      adUnitId: BannerAd.testAdUnitId,
+      size: AdSize.banner,
+      targetingInfo: targetingInfo,
+      listener: (MobileAdEvent event) {
+        print("BannerAd event $event");
+      },
+    );
+  }
+
+
   final weekDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
@@ -44,7 +70,20 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   ];
 
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId).then((value) {
+      _bannerAd..load()..show();
+    }
+
+    );
+
+  }
+  
+  @override
   Widget build(BuildContext context) {
+  //  _bannerAd..load()..show();
     AppPreferenceUtil().writeString(
         PreferenceKeys.alarmBackground, backbrounds[Random().nextInt(12)]);
     print(backbrounds[Random().nextInt(12)]);
