@@ -111,7 +111,6 @@ class _MyApp2State extends State<MyApp2> {
         ),
         home: Consumer<AlarmManager>(
           builder: (context, provider, child) {
-            //TODO add appropriate widget here for loading
             return AlarmAppearScreen(provider.currentAlarmId);
           },
         ),
