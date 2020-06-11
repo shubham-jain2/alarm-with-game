@@ -42,6 +42,8 @@ import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback;
 
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
+import static androidx.core.app.NotificationCompat.CATEGORY_ALARM;
+import static androidx.core.app.NotificationCompat.PRIORITY_HIGH;
 
 public class AlarmService extends JobIntentService {
     private static final String TAG = "AlarmService";
@@ -443,7 +445,7 @@ public class AlarmService extends JobIntentService {
                 if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) {
                     Log.d(TAG, "overriding for android p+");
                     //TODO overriding full screen alarm to minmal alarm for 29 and above android. need to find a way around this
-                    showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"));
+                    showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"), true);
                 } else {
                     try {
 //                    JSONObject alarmData = new JSONObject(call.arguments.toString());
@@ -454,13 +456,13 @@ public class AlarmService extends JobIntentService {
                 }
             } else if (call.method.equals("playAlarmMin")) {
                 Log.d(TAG, "playAlarmMin called from dart with args " + call.arguments);
-                showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"));
+                showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"), false);
             }
             result.success("ok");
         });
     }
 
-    private void showAlarmNotification(int alarmId, String title, String sound) {
+    private void showAlarmNotification(int alarmId, String title, String sound, boolean withFullScreen) {
         String channelId = alarmId + "";
         NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -484,6 +486,12 @@ public class AlarmService extends JobIntentService {
 //        mBuilder.setDefaults(Notification.DEFAULT_SOUND);
         //TODO replace uri with the sound saved in alarm
         mBuilder.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
+        mBuilder.setPriority(PRIORITY_HIGH);
+        mBuilder.setCategory(CATEGORY_ALARM);
+
+        if (withFullScreen) {
+            mBuilder.setFullScreenIntent(continueIntent, true);
+        }
 
         mBuilder.setAutoCancel(true);
 
