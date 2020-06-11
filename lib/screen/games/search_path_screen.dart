@@ -12,16 +12,17 @@ class SearchPathScreen extends StatefulWidget {
 
 class _SearchPathScreenState extends State<SearchPathScreen> {
   int _currentScore = 0;
-var items = [["00", "01","02","03"], ["10", "11","12","13"],["20", "21","12","23"],["30", "31","32","33"]];
+  var items = [
+    [2, 1, 2, 1],
+    [1, 2, 3, 1],
+    [1, 2, 1, 3],
+    [1, 1, 1, 3]
+  ];
 
-
-  void createFaces() {
-
-  }
+  void createFaces() {}
 
   @override
   Widget build(BuildContext context) {
-
     return Container(
       decoration: BoxDecoration(
           image: DecorationImage(
@@ -41,7 +42,9 @@ var items = [["00", "01","02","03"], ["10", "11","12","13"],["20", "21","12","23
                       "Memory Path",
                       style: AppFont.getCircular20Style(color: Colors.white),
                     ),
-                    SizedBox(height: 10,),
+                    SizedBox(
+                      height: 10,
+                    ),
                     Center(
                       child: Text(
                         "Memorize the position of the \n dangerous zones",
@@ -65,7 +68,7 @@ var items = [["00", "01","02","03"], ["10", "11","12","13"],["20", "21","12","23
           children: <Widget>[
             Center(
               child: Container(
-                child: Column (
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: this.items.map((e) => emptyBox(e)).toList(),
                 ),
@@ -77,25 +80,27 @@ var items = [["00", "01","02","03"], ["10", "11","12","13"],["20", "21","12","23
     );
   }
 
-  Row emptyBox(List<String> items) {
-   return Row(
-     mainAxisAlignment: MainAxisAlignment.center,
-     children: items.map((e) => getContainer()).toList(),
-   );
-
-  }
-
-  Widget getContainer() {
-    return  Container(
-      height: MediaQuery.of(context).size.width * 0.2,
-      width: MediaQuery.of(context).size.width * 0.2,
-      margin: EdgeInsets.all(2.0),
-      decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(10.0),
-        //  color: Colors.black.withOpacity(.1),
-      ),
+  Row emptyBox(List<int> items) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: items.map((e) => getContainer(e)).toList(),
     );
   }
 
+  Widget getContainer(int item) {
+
+      return Container(
+          height: MediaQuery.of(context).size.width * 0.2,
+          width: MediaQuery.of(context).size.width * 0.2,
+          margin: EdgeInsets.all(2.0),
+          child: item == 3
+              ? Image.asset(AppImages.memoryFalse)
+              : item == 2 ? Image.asset(AppImages.memoryTrue) : Container(
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(10.0),
+                //  color: Colors.black.withOpacity(.1),
+              )
+          ));
+  }
 }

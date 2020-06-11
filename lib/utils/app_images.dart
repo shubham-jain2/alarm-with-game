@@ -17,6 +17,8 @@ class AppImages {
   static const String smileMilebg = imagesPath + 'smiles_bg.png';
   static const String easySortBG = imagesPath + 'easySort_bg.png';
   static const String pathBg = imagesPath + 'path_bg.png';
+  static const String memoryFalse = imagesPath + 'memory_false.png';
+  static const String memoryTrue = imagesPath + 'memory_true.png';
 
 
   static const String background1 = imagesPath + 'Background_1.jpg';
