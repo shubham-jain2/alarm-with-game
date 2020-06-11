@@ -34,12 +34,16 @@ class _AlarmScreenState extends State<AlarmScreen> {
     _scrollController.addListener(() {
       print(_scrollController.offset);
       setState(() {
-        if (_scrollController.position.userScrollDirection ==
-            ScrollDirection.idle) {
-          _show = true;
-        } else {
-          _show = false;
+        if (_scrollController.offset < 100){
+          _currentOffset = 100 - _scrollController.offset;
         }
+
+//        if (_scrollController.position.userScrollDirection ==
+//            ScrollDirection.idle) {
+//          _show = true;
+//        } else {
+//          _show = false;
+//        }
       });
     });
   }
@@ -51,7 +55,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
         return Scaffold(
           backgroundColor: Colors.transparent,
           appBar: PreferredSize(
-            preferredSize: Size.fromHeight(_show ? 100 : 20),
+            preferredSize: Size.fromHeight(max(20, _currentOffset)),
             child: SafeArea(
                 child: Image.asset(AppImages.logo)),
           ),

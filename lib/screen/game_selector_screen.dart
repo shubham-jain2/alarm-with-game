@@ -107,30 +107,30 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                                 color: _colors[position],
                               ),
                               onTap: () {
-                                if (position == 1){
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(builder: (context) => EasySortScreen()),
-                                );
-                                }else if( position == 2) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => SmilesForMiles()),
-                                  );
-                                }else if(position == 3) {
-                                  //TODO remove this for build
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(builder: (context) => KnownColorScreen()),
-                                  );
-                                }
+//                                if (position == 1){
+//                                Navigator.push(
+//                                  context,
+//                                  MaterialPageRoute(builder: (context) => EasySortScreen()),
+//                                );
+//                                }else if( position == 2) {
+//                                  Navigator.push(
+//                                    context,
+//                                    MaterialPageRoute(builder: (context) => SmilesForMiles()),
+//                                  );
+//                                }else if(position == 3) {
+//                                  //TODO remove this for build
+//                                  Navigator.push(
+//                                    context,
+//                                    MaterialPageRoute(builder: (context) => KnownColorScreen()),
+//                                  );
+//                                }
                                 //TODO Uncomment for build
-//                                setState(() {
-//                                  _selectedGameType = position;
-//                                  _selectedGameName = _titles[position];
-//                                });
-//                                Navigator.of(context).pop(
-//                                    [_selectedGameType.toString(), _selectedGameName]);
+                                setState(() {
+                                  _selectedGameType = position;
+                                  _selectedGameName = _titles[position];
+                                });
+                                Navigator.of(context).pop(
+                                    [_selectedGameType.toString(), _selectedGameName]);
                               },
                               trailing: _selectedGameType == position &&
                                   (_selectedGameName ?? "").isNotEmpty

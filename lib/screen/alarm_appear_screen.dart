@@ -3,7 +3,10 @@ import 'dart:math';
 import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/easy_sort.dart';
 import 'package:behend/screen/games/known_color.dart';
+import 'package:behend/screen/games/search_path_screen.dart';
+import 'package:behend/screen/games/smiles_for_miles.dart';
 import 'package:behend/screen/stats_screen.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -252,10 +255,12 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _continue() {
+
+
     updateScoreCard(hasAdd: true);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-      return KnownColorScreen();
+      return [EasySortScreen(), KnownColorScreen(), SearchPathScreen(), SmilesForMiles()][Random().nextInt(4)] ;
     }));
 //    Navigator.pop(context);
   }
