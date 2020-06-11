@@ -48,7 +48,7 @@ class AppFont {
         color: color ?? AppColor.appBlackColor);
   }
 
-  static getRoboto14Style({Color color, bool isBold = false}) {
+  static TextStyle getRoboto14Style({Color color, bool isBold = false}) {
     return TextStyle(
         fontFamily: "Roboto",
         fontSize: 14.0,
