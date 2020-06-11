@@ -1,9 +1,10 @@
 import 'dart:math';
 
-import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:flutter/material.dart';
+
+import '../alarm_end_screen.dart';
 
 class SearchPathScreen extends StatefulWidget {
   @override
@@ -11,15 +12,171 @@ class SearchPathScreen extends StatefulWidget {
 }
 
 class _SearchPathScreenState extends State<SearchPathScreen> {
-  int _currentScore = 0;
+  final _startRandom = Random(DateTime.now().millisecondsSinceEpoch);
+  final _directionRandom = Random(DateTime.now().millisecondsSinceEpoch);
+  static final int _maxRounds = 20, _minRounds = 3;
+
+  int get _currentScore => _roundsLeft;
+  int _roundsLeft = _minRounds;
+
+  //3=invalid,2=valid
   var items = [
     [1, 1, 1, 1],
     [1, 1, 1, 1],
     [1, 1, 1, 1],
     [1, 1, 1, 1]
   ];
+  var correctPath = [
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+  ];
 
-  void createFaces() {}
+  @override
+  void initState() {
+    super.initState();
+    _startRound(withDelay: Duration(milliseconds: 800));
+  }
+
+  void _startRound({Duration withDelay}) async {
+    _gameState = 1; //initialising
+    //Reset the lists
+    correctPath = [
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+    ];
+    //Reset the lists
+    items = [
+      [1, 1, 1, 1],
+      [1, 1, 1, 1],
+      [1, 1, 1, 1],
+      [1, 1, 1, 1]
+    ];
+    _validInputCount = 0;
+    if (withDelay != null) await Future.delayed(withDelay);
+
+    final startTile = _startRandom.nextInt(8);
+    final endTile = _startRandom.nextInt(4);
+    var currX = startTile < 4 ? 0 : (startTile - 4);
+    var currY = startTile > 3 ? 0 : startTile;
+    int endX, endY;
+    if (currX == 0) {
+      endX = 3;
+      endY = endTile;
+    } else {
+      endY = 3;
+      endX = endTile;
+    }
+    correctPath[currX][currY] = 1;
+    _totalPathLength = 1;
+    while (currX != endX || currY != endY) {
+      final directionPref = _directionRandom.nextInt(2); //0=X,1=Y
+      final nextPossibleX = currX + (endX - currX).sign;
+      final nextPossibleY = currY + (endY - currY).sign;
+      if (nextPossibleX == currX) {
+        currY = nextPossibleY;
+      } else if (nextPossibleY == currY) {
+        currX = nextPossibleX;
+      } else {
+        if (directionPref == 0)
+          currX = nextPossibleX;
+        else
+          currY = nextPossibleY;
+      }
+
+      correctPath[currX][currY] = 1;
+      _totalPathLength++;
+    }
+    _gameState = 2; //showing correct path
+    await _showIncorrectTilesForDuration(Duration(seconds: 3));
+    setState(() {
+      _gameState = 3; //waiting for input
+      _showNeutralTiles();
+    });
+  }
+
+  int _gameState = 0;
+  int _validInputCount = 0;
+  int _totalPathLength = 0;
+
+  _userActionOnTile(int x, int y) async {
+    if (_gameState == 3) {
+      bool isCorrectTap = correctPath[y][x] != 0;
+      if (isCorrectTap) {
+        if (items[x][y] != 2) {
+          items[x][y] = 2;
+          _validInputCount += 1;
+        }
+        if (_validInputCount >= _totalPathLength) {
+          _roundEnded(true);
+        }
+      } else {
+        _roundEnded(false);
+      }
+    } else if (_gameState == 5) {
+      //when round is ended, we wait for user input to start the new round.
+//      _startRound();
+    }
+  }
+
+  void _roundEnded(bool validPath) async {
+    _gameState = 4; //showing result
+    if (validPath)
+      await Future.delayed(Duration(milliseconds: 500));
+    else
+      await _showIncorrectTilesForDuration(Duration(milliseconds: 1000));
+
+    _gameState = 5; //round finished
+    if (validPath) {
+      _roundsLeft--;
+      if (_roundsLeft <= 0) {
+        _gameEnd();
+      } else {
+        //start a new round automatically here without waiting for user input after round ends in win
+        _startRound(withDelay: Duration(milliseconds: 500));
+      }
+    } else {
+      _roundsLeft++;
+      if (_roundsLeft >= 20) {
+        _gameEnd();
+      } else {
+        //start a new round automatically here without waiting for user input after round ends in lose
+        _startRound(withDelay: Duration(milliseconds: 1500));
+      }
+    }
+  }
+
+  void _gameEnd() {
+    _gameState = 6; //game finished
+    Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (BuildContext context) => AlarmEndScreen()));
+  }
+
+  _showIncorrectTilesForDuration(Duration duration) async {
+    setState(() {
+      _showIncorrectTiles();
+    });
+    await Future.delayed(duration);
+  }
+
+  void _showIncorrectTiles() {
+    correctPath.asMap().forEach((rowIndex, colmns) {
+      colmns.asMap().forEach((colIndex, value) {
+        if (value == 0) items[colIndex][rowIndex] = 3;
+      });
+    });
+  }
+
+  void _showNeutralTiles() {
+    for (var i = 0; i < items.length; i++) {
+      for (var j = 0; j < items.length; j++) {
+        items[i][j] = 1;
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +227,12 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
               child: Container(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
-                  children: this.items.asMap().map((i, e) => MapEntry(i, emptyBox(i,e))).values.toList(),
+                  children: this
+                      .items
+                      .asMap()
+                      .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
+                      .values
+                      .toList(),
                 ),
               ),
             )
@@ -80,35 +242,40 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
     );
   }
 
-  Row emptyBox(int index, List<int> items ) {
+  Row _getRowWidget(int rowIndex, List<int> items) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: items.asMap().map((i, e) => MapEntry(i, getContainer(index, i, e))).values.toList(),
+      children: items
+          .asMap()
+          .map((i, e) => MapEntry(i, _getTileWidget(rowIndex, i, e)))
+          .values
+          .toList(),
     );
   }
 
-  Widget getContainer(int columnPosition,  int rowPosition, int item) {
-
-      return GestureDetector(
-        onTap: () {
-setState(() {
-  int answer = Random().nextBool() ? 2 : 3;
-  this.items[columnPosition][rowPosition] = answer;
-});
-        },
-        child: Container(
-            height: MediaQuery.of(context).size.width * 0.2,
-            width: MediaQuery.of(context).size.width * 0.2,
-            margin: EdgeInsets.all(2.0),
-            child: item == 3
-                ? Image.asset(AppImages.memoryFalse)
-                : item == 2 ? Image.asset(AppImages.memoryTrue) : Container(
-                decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(10.0),
-                  //  color: Colors.black.withOpacity(.1),
-                )
-            )),
-      );
+  Widget _getTileWidget(int columnPosition, int rowPosition, int item) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _userActionOnTile(columnPosition, rowPosition);
+//          int answer = Random().nextBool() ? 2 : 3;
+//          this.items[columnPosition][rowPosition] = answer;
+        });
+      },
+      child: Container(
+          height: MediaQuery.of(context).size.width * 0.2,
+          width: MediaQuery.of(context).size.width * 0.2,
+          margin: EdgeInsets.all(2.0),
+          child: item == 3
+              ? Image.asset(AppImages.memoryFalse)
+              : item == 2
+                  ? Image.asset(AppImages.memoryTrue)
+                  : Container(
+                      decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(10.0),
+                      //  color: Colors.black.withOpacity(.1),
+                    ))),
+    );
   }
 }
