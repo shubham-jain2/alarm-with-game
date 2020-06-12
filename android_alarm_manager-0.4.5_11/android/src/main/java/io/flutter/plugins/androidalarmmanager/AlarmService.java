@@ -465,6 +465,7 @@ public class AlarmService extends JobIntentService {
     }
 
     private void showAlarmNotification(int alarmId, String title, String sound, boolean withFullScreen) {
+        Log.d("asdf","showAlarmNotification "+alarmId+" "+title+" "+sound+" "+withFullScreen);
         String channelId = alarmId + "";
         NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -472,10 +473,10 @@ public class AlarmService extends JobIntentService {
                 mNotificationManager.createNotificationChannel(new NotificationChannel(channelId, title, NotificationManager.IMPORTANCE_HIGH));
         }
         PendingIntent continueIntent = PendingIntent.getActivity(this
-                , 0, getActivityIntent(this, alarmId, sound)
-                , 0);
+                , alarmId, getActivityIntent(this, alarmId, sound)
+                ,  FLAG_UPDATE_CURRENT);
         PendingIntent cancelIntent = PendingIntent.getService(this
-                , 0, getServiceIntent(this, alarmId), FLAG_UPDATE_CURRENT);
+                , alarmId, getServiceIntent(this, alarmId), FLAG_UPDATE_CURRENT);
 
         NotificationCompat.Builder mBuilder =
                 new NotificationCompat.Builder(this, channelId)

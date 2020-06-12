@@ -24,7 +24,9 @@ import 'package:firebase_admob/firebase_admob.dart';
 class AlarmAppearScreen extends StatefulWidget {
   final int _currentAlarmId;
 
-  AlarmAppearScreen(this._currentAlarmId);
+  AlarmAppearScreen(this._currentAlarmId){
+    print("got alarm id in alarm appear $_currentAlarmId");
+  }
 
   @override
   _AlarmAppearScreenState createState() => _AlarmAppearScreenState();
@@ -103,7 +105,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     myBanner.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
 
@@ -175,7 +177,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                             height: 6,
                           ),
                           Text(
-                            "${value.getAlarmById(this.widget._currentAlarmId).title ?? ""}",
+                            "${value.getAlarmById(this.widget._currentAlarmId)?.title ?? ""}",
                             style:
                             AppFont.getCircular18Style(color: Colors.white),
                           )
@@ -186,7 +188,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                              if(!value.getAlarmById(widget._currentAlarmId).isReminder)
+                              if(!(value.getAlarmById(widget._currentAlarmId)?.isReminder??true))
                               SizedBox(
                                 height: 50,
                                 width: 150,
