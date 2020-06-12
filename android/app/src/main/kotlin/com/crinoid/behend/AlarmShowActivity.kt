@@ -10,7 +10,9 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.PersistableBundle
+import android.util.AttributeSet
 import android.util.Log
+import android.view.View
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -22,15 +24,21 @@ class AlarmShowActivity : FlutterActivity() {
     private var methodChannel: MethodChannel? = null
     private var currentRingtone: Ringtone? = null
 
-    override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
-        super.onCreate(savedInstanceState, persistentState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         val currentAlarmSound = intent.getStringExtra("sound")
-        Log.d("asdf", "AlarmShowActivity with alarmId = " + intent.getStringExtra("alarmId"))
+        Log.d("asdf", "AlarmShowActivity with alarmId = " + intent.getIntExtra("alarmId",-1))
+        Log.d("asdf", "AlarmShowActivity with alarmId2 = " + savedInstanceState?.get("alarmId"))
         //TODO replace uri with the sound saved in alarm
         val alarmSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
         val manager = RingtoneManager(this)
         currentRingtone = RingtoneManager.getRingtone(this, alarmSound)
         currentRingtone?.play()
+    }
+
+    override fun onCreateView(name: String?, context: Context?, attrs: AttributeSet?): View? {
+        Log.d("asdf", "AlarmShowActivity with alarmId3 = " + intent.getIntExtra("alarmId",-1))
+        return super.onCreateView(name, context, attrs)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {

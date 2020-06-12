@@ -87,7 +87,7 @@ class _MyApp2State extends State<MyApp2> {
         statusBarColor: Colors.transparent,
       ),
       child: MaterialApp(
-        title: 'Flutter Demo',
+        title: 'Behend Despertador',
         theme: ThemeData(
           // This is the theme of your application.
           //
@@ -129,7 +129,7 @@ class MyApp extends StatelessWidget {
         statusBarColor: Colors.transparent,
       ),
       child: MaterialApp(
-        title: 'Flutter Demo',
+        title: 'Behend Despertador',
         theme: ThemeData(
           // This is the theme of your application.
           //
