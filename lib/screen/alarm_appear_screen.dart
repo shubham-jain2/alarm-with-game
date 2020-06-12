@@ -259,6 +259,13 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 final games = [EasySortScreen(), KnownColorScreen(), SearchPathScreen(), SmilesForMiles()];
     updateScoreCard(hasAdd: true);
     AlarmEntity entity = provider.getAlarmById(widget._currentAlarmId);
+    if (entity == null || widget._currentAlarmId == null) {
+      Navigator.of(context)
+          .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+        return games[Random().nextInt(4)];
+      }));
+    }
+
 if (entity != null) {
   Navigator.of(context)
       .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
