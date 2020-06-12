@@ -50,7 +50,11 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
         size: AdSize.fullBanner,
         listener: (MobileAdEvent event) {
           if (event == MobileAdEvent.loaded) {
-            myBanner..show();
+            myBanner..show(
+              anchorOffset: 0.0,
+              anchorType: AnchorType.bottom ,
+                  horizontalCenterOffset: 0.0
+            );
           }
         });
   }
@@ -256,7 +260,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 
   void _continue(AlarmProvider provider) {
 
-final games = [EasySortScreen(), KnownColorScreen(), SearchPathScreen(), SmilesForMiles()];
+final games = [SearchPathScreen(), EasySortScreen(), SmilesForMiles(),  KnownColorScreen()];
     updateScoreCard(hasAdd: true);
     AlarmEntity entity = provider.getAlarmById(widget._currentAlarmId);
     if (entity == null || widget._currentAlarmId == null) {
@@ -266,18 +270,19 @@ final games = [EasySortScreen(), KnownColorScreen(), SearchPathScreen(), SmilesF
       }));
     }
 
-if (entity != null) {
+
   Navigator.of(context)
       .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
         if (entity.isReminder){
           return AlarmEndScreen();
         }
-        if (entity.gameType != 5){
-          return games[entity.gameType - 1];
+        if (entity.gameType != 4){
+          return games[entity.gameType];
         }
+
       return games[Random().nextInt(4)];
   }));
-}
+
 //    Navigator.pop(context);
   }
 }

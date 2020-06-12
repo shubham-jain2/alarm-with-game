@@ -119,7 +119,11 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                         SizedBox(
                           height: 6,
                         ),
-                        //Image.asset(AppImages.ad),
+
+                        Container(
+                          height: 300,
+                          width: 300,
+                        ),
                       ],
                     ),
                     Column(

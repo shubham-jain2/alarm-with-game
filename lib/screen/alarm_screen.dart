@@ -98,16 +98,12 @@ class _AlarmScreenState extends State<AlarmScreen> {
           ),
           floatingActionButton: Padding(
             padding: EdgeInsets.only(bottom: 30.0),
-            child: AnimatedOpacity(
-              opacity: _show ? 1.0 : 0.4,
-              duration: Duration(milliseconds: 100),
-              child: FloatingActionButton(
-                onPressed: () {
-                  pushAlarmViewScreen(context);
-                },
-                backgroundColor: AppColor.appYellowColor,
-                child: Icon(Icons.add),
-              ),
+            child: FloatingActionButton(
+              onPressed: () {
+                pushAlarmViewScreen(context);
+              },
+              backgroundColor: AppColor.appYellowColor,
+              child: Icon(Icons.add),
             ),
           ),
           floatingActionButtonLocation:
