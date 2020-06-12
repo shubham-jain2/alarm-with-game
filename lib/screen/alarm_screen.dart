@@ -59,42 +59,30 @@ class _AlarmScreenState extends State<AlarmScreen> {
             child: SafeArea(
                 child: Image.asset(AppImages.logo)),
           ),
-          body: NotificationListener(
-            onNotification: (notification) {
-              setState(() {
-                if (notification is ScrollStartNotification) {
-                  _show = false;
-                }
-                if (notification is ScrollEndNotification) {
-                  _show = true;
-                }
-              });
+          body: ListView.builder(
+            shrinkWrap: true,
+            controller: _scrollController,
+            itemCount: provider.getsavedAlarms() == null
+                ? 0
+                : provider.getsavedAlarms().length,
+            itemBuilder: (context, position) {
+              return GestureDetector(
+                onTap: () {
+                  provider.forEdit = true;
+                  pushAlarmViewScreen(context,
+                      alarmEntity: provider.getsavedAlarms()[position]);
+                },
+                child: Dismissible(
+                    direction: DismissDirection.endToStart,
+                    key: UniqueKey(),
+                    onDismissed: (value)  {
+
+                        provider.onDeleteAt(position, context);
+
+                    },
+                    child: getWidget(context, provider, position)),
+              );
             },
-            child: ListView.builder(
-              shrinkWrap: true,
-              controller: _scrollController,
-              itemCount: provider.getsavedAlarms() == null
-                  ? 0
-                  : provider.getsavedAlarms().length,
-              itemBuilder: (context, position) {
-                return GestureDetector(
-                  onTap: () {
-                    provider.forEdit = true;
-                    pushAlarmViewScreen(context,
-                        alarmEntity: provider.getsavedAlarms()[position]);
-                  },
-                  child: Dismissible(
-                      direction: DismissDirection.endToStart,
-                      key: UniqueKey(),
-                      onDismissed: (value) {
-                        if (value == DismissDirection.endToStart) {
-                          provider.onDeleteAt(position, context);
-                        }
-                      },
-                      child: getWidget(context, provider, position)),
-                );
-              },
-            ),
           ),
           floatingActionButton: Padding(
             padding: EdgeInsets.only(bottom: 30.0),
