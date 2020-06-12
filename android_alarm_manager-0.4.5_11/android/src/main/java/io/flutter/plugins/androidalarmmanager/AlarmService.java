@@ -27,6 +27,7 @@ import androidx.core.app.NotificationCompat;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -35,6 +36,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 
@@ -481,7 +483,7 @@ public class AlarmService extends JobIntentService {
                         .setLargeIcon(BitmapFactory.decodeResource(getResources(),
                                 R.drawable.ic_launcher))
                         .setContentTitle(title)
-                        .setContentText("alarm triggered on " + new Date().toString());
+                        .setContentText(new SimpleDateFormat("EEE hh:mm aa", new Locale("es", "ES")).format(new Date()));
         mBuilder.setContentIntent(continueIntent);
 //        mBuilder.setDefaults(Notification.DEFAULT_SOUND);
         //TODO replace uri with the sound saved in alarm
