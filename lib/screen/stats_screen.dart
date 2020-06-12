@@ -254,7 +254,7 @@ class BarChartSample1 extends StatelessWidget {
           showTitles: true,
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
-          interval: detectEmpty(provider) ? 1 : 5 ,
+          interval: detectEmpty(provider) ? 1 : provider.dateWiseCrown.reduce(max) / 5 ,
           getTitles: (double value) {
             if (value == 0) {
               return "";
