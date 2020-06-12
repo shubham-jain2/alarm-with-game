@@ -271,6 +271,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
               : item == 2
                   ? Image.asset(AppImages.memoryTrue)
                   : Container(
+            margin: EdgeInsets.all(2.0),
                       decoration: BoxDecoration(
                       color: Colors.black.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(10.0),

@@ -133,6 +133,7 @@ class _AlarmScreenState extends State<AlarmScreen> {
       margin: EdgeInsets.only(bottom: 8.0),
       padding: EdgeInsets.only(left: 20, right: 20.0),
       child: Card(
+        elevation: 4.0,
         clipBehavior: Clip.hardEdge,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(14.0))),

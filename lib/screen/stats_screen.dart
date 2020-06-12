@@ -81,6 +81,7 @@ class _StatsScreenState extends State<StatsScreen> {
         height: MediaQuery.of(context).size.height * 0.2,
         padding: EdgeInsets.only(left: 20.0, right: 20.0),
         child: Card(
+          elevation: 4.0,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(15.0))),
           child: Padding(
@@ -131,6 +132,7 @@ class _StatsScreenState extends State<StatsScreen> {
         width: MediaQuery.of(context).size.height * 0.7,
         height: MediaQuery.of(context).size.height * 0.5,
         child: Card(
+          elevation: 4.0,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(15.0))),
           child: Padding(
@@ -159,12 +161,12 @@ class _StatsScreenState extends State<StatsScreen> {
                 ),
                 Container(
                   alignment: Alignment.centerRight,
-                padding: EdgeInsets.only(left: 30),
-                width: MediaQuery.of(context).size.width * 0.65,
+                padding: EdgeInsets.only(left: 33),
+                width: MediaQuery.of(context).size.width * 0.67,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.end,
-                    children: weekInitals.map((e) => Text(e, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),)).toList(),
+                    children: weekInitals.map((e) => Text(e, style: AppFont.getRoboto12Style(color: AppColor.appGreyColor),)).toList(),
                   ),
                 ),
                 SizedBox(
@@ -228,7 +230,7 @@ class BarChartSample1 extends StatelessWidget {
                 provider.dateWiseCrown
                     .reduce((curr, next) => curr > next ? curr : next)
                     .toDouble(),
-                25.0),
+                5.0),
             show: true,
             color: provider.now.month == x.month
                 ? barBackgroundColor
@@ -252,8 +254,11 @@ class BarChartSample1 extends StatelessWidget {
           showTitles: true,
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
-          interval: 5,
+          interval: detectEmpty(provider) ? 1 : 5 ,
           getTitles: (double value) {
+            if (value == 0) {
+              return "";
+            }
             return value.toInt().toString();
           },
         ),
@@ -263,7 +268,7 @@ class BarChartSample1 extends StatelessWidget {
           margin: 16,
           getTitles: (double value) {
             final index = value.toInt();
-            return '${provider.currentWeekDate[index].day}';
+            return '${provider.currentWeekDate[index].day}'.padLeft(2,"0");
           },
         ),
         topTitles: SideTitles(
@@ -282,4 +287,16 @@ class BarChartSample1 extends StatelessWidget {
       barGroups: showingGroups(),
     );
   }
+
+  bool detectEmpty(StatsProvider provider){
+    bool items = true;
+    provider.dateWiseCrown.forEach((element) {
+      if (element != 0){
+        items = false;
+      }
+
+    });
+    return items;
+  }
+
 }

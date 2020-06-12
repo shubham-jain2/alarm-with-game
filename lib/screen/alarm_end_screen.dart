@@ -34,7 +34,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
   BannerAd buildBannerAd() {
     return BannerAd(
         adUnitId: BannerAd.testAdUnitId,
-        size: AdSize.banner,
+        size: AdSize.fullBanner,
         listener: (MobileAdEvent event) {
           if (event == MobileAdEvent.loaded) {
             myBanner..show();
@@ -50,7 +50,6 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
           if (event == MobileAdEvent.loaded) {
             bigbanner
               ..show(
-
                   anchorType: AnchorType.top,
                   anchorOffset: MediaQuery.of(context).size.height * 0.3);
           }
