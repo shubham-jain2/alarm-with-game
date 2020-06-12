@@ -58,7 +58,6 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId);
     myBanner = buildBannerAd()..load();
@@ -120,7 +119,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                         SizedBox(
                           height: 6,
                         ),
-                        Image.asset(AppImages.ad),
+                        //Image.asset(AppImages.ad),
                       ],
                     ),
                     Column(
@@ -161,8 +160,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
   }
 
   void _continue({BuildContext context}) {
-    //TODO for alarm change  comment line
-//    Navigator.pop(context);
+
 
     SystemNavigator.pop(animated: true);
   }

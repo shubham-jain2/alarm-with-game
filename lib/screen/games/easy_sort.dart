@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:behend/provider/game/easy_sort_provider.dart';
+import 'package:behend/screen/alarm_end_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -115,11 +116,19 @@ class _EasySortScreenState extends State<EasySortScreen> {
                                       !_game[index]) {
                                 _currentScore -= 1;
                                 if (_currentScore == 0) {
-                                  Navigator.of(context).pop();
+                                  Navigator.of(context)
+                                      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+
+                                    return AlarmEndScreen();
+                                  }));
                                 }
                               } else {
                                 if (_allTimeScore == 30) {
-                                  Navigator.of(context).pop();
+                                  Navigator.of(context)
+                                      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+
+                                    return AlarmEndScreen();
+                                  }));
                                 }
                                 _allTimeScore += 1;
                                 _currentScore += 1;

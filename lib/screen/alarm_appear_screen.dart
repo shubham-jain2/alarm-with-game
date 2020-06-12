@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
@@ -90,7 +91,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId);
     myBanner = buildBannerAd()..load();
@@ -175,7 +175,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                             height: 6,
                           ),
                           Text(
-                            "${value.getAlarmById(this.widget._currentAlarmId).title}",
+                            "${value.getAlarmById(this.widget._currentAlarmId).title ?? ""}",
                             style:
                             AppFont.getCircular18Style(color: Colors.white),
                           )
@@ -222,7 +222,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                                     "Continue",
                                     style: AppFont.getCircular16Style(),
                                   ),
-                                  onPressed: _continue,
+                                  onPressed: () => _continue(value),
                                 ),
                               ),
                             ],
@@ -254,14 +254,23 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 //    Navigator.pop(context);
   }
 
-  void _continue() {
+  void _continue(AlarmProvider provider) {
 
-
+final games = [EasySortScreen(), KnownColorScreen(), SearchPathScreen(), SmilesForMiles()];
     updateScoreCard(hasAdd: true);
-    Navigator.of(context)
-        .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-      return [EasySortScreen(), KnownColorScreen(), SearchPathScreen(), SmilesForMiles()][Random().nextInt(4)] ;
-    }));
+    AlarmEntity entity = provider.getAlarmById(widget._currentAlarmId);
+if (entity != null) {
+  Navigator.of(context)
+      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+        if (entity.isReminder){
+          return AlarmEndScreen();
+        }
+        if (entity.gameType != 5){
+          return games[entity.gameType - 1];
+        }
+      return games[Random().nextInt(4)];
+  }));
+}
 //    Navigator.pop(context);
   }
 }

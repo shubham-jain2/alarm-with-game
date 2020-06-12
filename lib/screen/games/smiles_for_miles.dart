@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:behend/screen/alarm_end_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -115,14 +116,21 @@ class _SmilesForMilesState extends State<SmilesForMiles> {
                                   createFaces();
                                 }
                                 if (_currentScore == 0) {
-                                  //TODO Write code for show alarm end screen
-                                  Navigator.of(context).pop();
+
+                                  Navigator.of(context)
+                                      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+
+                                    return AlarmEndScreen();
+                                  }));
                                 }
 
                               } else {
                                 if (_addedCard == 7) {
-                                  //TODO Write code for show alarm end screen
-                                  Navigator.of(context).pop();
+                                  Navigator.of(context)
+                                      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+
+                                    return AlarmEndScreen();
+                                  }));
                                 }
                                 _addedCard += 1;
                                 _currentScore += 1;
