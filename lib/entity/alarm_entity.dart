@@ -21,6 +21,9 @@ class AlarmEntity {
   String soundFileUri;
   String soundName;
 
+  // it starts from zero to alarms list size -1
+  int sortOrder;
+
   Color get gameColor => allGameColors[gameType];
 
   Color get shadeColor => allGameColors[gameType].withOpacity(0.15);
@@ -61,6 +64,7 @@ class AlarmEntity {
     data['gameName'] = this.gameName;
     data['soundName'] = this.soundName;
     data['soundType'] = this.soundFileUri;
+    data['sortOrder'] = this.sortOrder;
     return data;
   }
 
@@ -76,6 +80,7 @@ class AlarmEntity {
     repeatDays.sort();
     this.active = parsedJson['isActive'];
     this.gameType = parsedJson['gameType'];
+    this.sortOrder = parsedJson['sortOrder'];
     this.gameName = parsedJson['gameName'];
     this.soundName = parsedJson['soundName'];
     this.soundFileUri = parsedJson['soundType'].toString();

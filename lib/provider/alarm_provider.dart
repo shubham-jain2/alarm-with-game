@@ -16,7 +16,6 @@ class AlarmProvider extends ChangeNotifier {
 
   bool forEdit = false;
 
-
   AlarmProvider.manual() {
     initAlarmsFromStorage();
     checkSavedAlarmStatus();
@@ -44,6 +43,8 @@ class AlarmProvider extends ChangeNotifier {
       for (dynamic item in items) {
         this._savedAlarms.add(AlarmEntity.fromJson(item));
       }
+      _savedAlarms.sort((elementOne, elementTwo) =>
+          elementOne.sortOrder.compareTo(elementTwo.sortOrder));
     }
   }
 
@@ -63,7 +64,7 @@ class AlarmProvider extends ChangeNotifier {
   AlarmEntity get currentAlarm => _currentAlarm;
 
   List<int> getRepeatDays() {
-    return _currentAlarm != null ?  _currentAlarm.repeatDays : [];
+    return _currentAlarm != null ? _currentAlarm.repeatDays : [];
   }
 
   String getTime() {
@@ -110,7 +111,6 @@ class AlarmProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   void saveAlarm(BuildContext context, AlarmEntity _currentAlarm) {
     showDialog(
         context: context,
@@ -137,8 +137,17 @@ class AlarmProvider extends ChangeNotifier {
       _currentAlarm.setId();
     }
     if (_savedAlarms == null) {
+      _currentAlarm.sortOrder = 0;
       _savedAlarms = [_currentAlarm];
     } else {
+      var temp = this._savedAlarms.firstWhere(
+          (element) => element.id == _currentAlarm.id,
+          orElse: () => null);
+      if (temp == null) {
+        _currentAlarm.sortOrder = _savedAlarms.length;
+      } else {
+        _currentAlarm.sortOrder = temp.sortOrder;
+      }
       this
           ._savedAlarms
           .removeWhere((element) => element.id == _currentAlarm.id);
@@ -162,9 +171,13 @@ class AlarmProvider extends ChangeNotifier {
         .then((value) {});
   }
 
-  void setAlarmActivation(int index, bool active) {
+  Future<void> setAlarmActivation(int index, bool active) async {
     this._savedAlarms[index].active = active;
-    _refreshAlarmSchedule(this._savedAlarms[index]);
+    //_refreshAlarmSchedule(this._savedAlarms[index]);
+    if (!this._savedAlarms[index].active)
+      await cancelAlarm(this._savedAlarms[index].id);
+    else
+      await scheduleAlarm(this._savedAlarms[index]);
     _saveAlarmModification();
     notifyListeners();
   }
@@ -190,6 +203,7 @@ class AlarmProvider extends ChangeNotifier {
                   if (alarmToDelete != null) {
                     //TODO fail safe check missing : should wait for cancel future to resolve before actually deleting
                     cancelAlarm(alarmToDelete.id);
+                    refreshSortId();
                   }
                   _saveAlarmModification();
                   Scaffold.of(context).showSnackBar(SnackBar(
@@ -222,5 +236,17 @@ class AlarmProvider extends ChangeNotifier {
       return cancelAlarm(alarm.id);
     else
       return scheduleAlarm(alarm);
+  }
+
+  void updateAlarms(List<AlarmEntity> alarms) {
+    _savedAlarms.clear();
+    _savedAlarms.addAll(alarms);
+    _saveAlarmModification();
+  }
+
+  void refreshSortId() {
+    for (int i = 0; i < _savedAlarms.length; i++) {
+      _savedAlarms[i].sortOrder = i;
+    }
   }
 }

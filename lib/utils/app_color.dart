@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class AppColor  {
-  static const Color primaryColor =   Color(0xff7AE0D4);
+class AppColor {
+  static const Color primaryColor = Color(0xff7AE0D4);
   static const Color appYellowColor = Color(0xffFFEB3B);
   static const Color appPinkColor = Color(0xffC04BD4);
   static const Color appRedColor = Color(0xffF44336);
@@ -16,13 +16,7 @@ class AppColor  {
   static const Color appDarkDisableColor = Color(0xffC5C6CA);
   static const Color appDisable2Color = Color(0xffE6E8EB);
 
-static const Color switchTrackColor = Color(0xffDCDEE0);
-
-
-
-
-
-
-
-
+  static const Color switchTrackColor = Color(0xffDCDEE0);
+  static const Color showCaseBackgroundColor = Color(0xff00DFC5);
+  static const Color showTextColor = Colors.white;
 }

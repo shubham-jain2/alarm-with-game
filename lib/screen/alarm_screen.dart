@@ -2,39 +2,53 @@ import 'dart:math';
 
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/provider/alarm_provider.dart';
-import 'package:behend/provider/setting_provider.dart';
-import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/alarm_modify_screen.dart';
+import 'package:behend/screen/base/app_screen_state.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/app_strings.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
+import 'package:showcaseview/showcase.dart';
 
 class AlarmScreen extends StatefulWidget {
   @override
   _AlarmScreenState createState() => _AlarmScreenState();
 }
 
-class _AlarmScreenState extends State<AlarmScreen> {
+class _AlarmScreenState extends AppScreenState<AlarmScreen> {
   ScrollController _scrollController = ScrollController();
   bool _show = true;
   double _currentOffset = 100;
+  GlobalKey configureAlarmSCKey = GlobalKey();
+  GlobalKey _removeAlarmSCKey = GlobalKey();
+  List<AlarmEntity> alarms = [];
 
   @override
   void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(Duration(seconds: 1), (){
+       // startShowCase([configureAlarmSCKey]);
+      });
+    });
     super.initState();
     //handleScroll();
+  }
+
+  @override
+  void onShowcaseEnd(bool result) {
+    if (result != null && result) {}
   }
 
   void handleScroll() async {
     _scrollController.addListener(() {
       print(_scrollController.offset);
       setState(() {
-        if (_scrollController.offset < 100){
+        if (_scrollController.offset < 100) {
           _currentOffset = 100 - _scrollController.offset;
         }
 
@@ -52,38 +66,95 @@ class _AlarmScreenState extends State<AlarmScreen> {
   Widget build(BuildContext context) {
     return Consumer<AlarmProvider>(
       builder: (context, provider, child) {
+        alarms.clear();
+        if (provider.getsavedAlarms() != null){
+          alarms.addAll(provider.getsavedAlarms());
+        }
         return Scaffold(
           backgroundColor: Colors.transparent,
           appBar: PreferredSize(
-            preferredSize: Size.fromHeight(max(20, _currentOffset)),
-            child: SafeArea(
-                child: Image.asset(AppImages.logo)),
-          ),
-          body: ListView.builder(
-            shrinkWrap: true,
-            controller: _scrollController,
-            itemCount: provider.getsavedAlarms() == null
-                ? 0
-                : provider.getsavedAlarms().length,
-            itemBuilder: (context, position) {
-              return GestureDetector(
-                onTap: () {
-                  provider.forEdit = true;
-                  pushAlarmViewScreen(context,
-                      alarmEntity: provider.getsavedAlarms()[position]);
-                },
-                child: Dismissible(
-                    direction: DismissDirection.endToStart,
-                    key: UniqueKey(),
-                    onDismissed: (value)  {
-
-                        provider.onDeleteAt(position, context);
-
+              preferredSize: Size.fromHeight(max(20, _currentOffset)),
+              child: SafeArea(
+                child: Showcase.withWidget(
+                  key: configureAlarmSCKey,
+                  height: 100.0,
+                  width: MediaQuery.of(context).size.width,
+                  overlayColor: null,
+                  container: Row(
+                    mainAxisAlignment: MainAxisAlignment.center ,//Center Row contents horizontally,
+                   // crossAxisAlignment: CrossAxisAlignment.center, //Center Row contents vertically,
+                    children: [
+                    Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                          color:  AppColor.showCaseBackgroundColor,
+                          borderRadius: BorderRadius.all(Radius.circular(10.0))
+                      ),
+                      child: Padding(
+                          padding: const EdgeInsets.only(
+                              top: 28.0, bottom: 28.0, left: 14.0, right: 14.0),
+                          child: Text(AppStrings.configureAlarmMessage, textAlign: TextAlign.center, style: TextStyle(color: AppColor.showTextColor, fontSize: 12.0, fontFamily: "Circular"),)),
+                    )
+                  ],),
+                 /* shapeBorder: ,
+                  showcaseBackgroundColor:,
+                  descTextStyle: ,
+                  description: AppStrings.configureAlarmMessage,*/
+                  child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4.0, vertical: 2.0),
+                      child: Image.asset(AppImages.logo)),
+                ),
+              )),
+          body: ReorderableListView(
+              onReorder: (int start, int current) {
+                // dragging from top to bottom
+                if (start < current) {
+                  int end = current - 1;
+                  AlarmEntity startItem = alarms[start];
+                  int i = 0;
+                  int local = start;
+                  do {
+                    alarms[local] = alarms[++local];
+                    i++;
+                  } while (i < end - start);
+                  alarms[end] = startItem;
+                }
+                // dragging from bottom to top
+                else if (start > current) {
+                  AlarmEntity startItem = alarms[start];
+                  for (int i = start; i > current; i--) {
+                    alarms[i] = alarms[i - 1];
+                  }
+                  alarms[current] = startItem;
+                }
+                updateSortOrder(provider);
+                setState(() {});
+              },
+              children: [
+                for (int position = 0; position < alarms.length; position++)
+                  GestureDetector(
+                    key: ValueKey(alarms[position].title),
+                    onTap: () {
+                      provider.forEdit = true;
+                      pushAlarmViewScreen(context,
+                          alarmEntity: alarms[position]);
                     },
-                    child: getWidget(context, provider, position)),
-              );
-            },
-          ),
+                    child: Dismissible(
+                        direction: DismissDirection.endToStart,
+                        key: UniqueKey(),
+                        onDismissed: (value) {
+                          provider.onDeleteAt(position, context);
+                        },
+                        child: position == 1
+                            ? Showcase(
+                                key: _removeAlarmSCKey,
+                                description: AppStrings.removeAlarmMessage,
+                                child: getWidget(context, provider, position),
+                              )
+                            : getWidget(context, provider, position)),
+                  )
+              ]),
           floatingActionButton: Padding(
             padding: EdgeInsets.only(bottom: 30.0),
             child: FloatingActionButton(
@@ -112,10 +183,18 @@ class _AlarmScreenState extends State<AlarmScreen> {
   }
 
   Widget getWidget(BuildContext context, AlarmProvider provider, int position) {
-    AlarmEntity entity = provider.getsavedAlarms()[position];
+    AlarmEntity entity = alarms[position];
     return Container(
       margin: EdgeInsets.only(bottom: 8.0),
       padding: EdgeInsets.only(left: 20, right: 20.0),
+    /*  decoration: BoxDecoration(
+        boxShadow: [
+          new BoxShadow(
+            color: Colors.black,
+            blurRadius: 2.0
+          )
+        ]
+      ),*/
       child: Card(
         elevation: entity.active ? 4.0 : 1.0,
         clipBehavior: Clip.hardEdge,
@@ -200,8 +279,10 @@ class _AlarmScreenState extends State<AlarmScreen> {
                       activeColor: entity.gameColor,
                       trackColor: AppColor.switchTrackColor,
                       value: entity.active,
-                      onChanged: (value) =>
-                          provider.setAlarmActivation(position, value),
+                      onChanged: (value){
+                      //  alarms[position].active = value;
+                        provider.setAlarmActivation(position, value);
+                      }
                     )
                   ],
                 ),
@@ -238,5 +319,12 @@ class _AlarmScreenState extends State<AlarmScreen> {
         ),
       ),
     );
+  }
+
+  void updateSortOrder(AlarmProvider provider) {
+    for(int i = 0; i < alarms.length; i++){
+      alarms[i].sortOrder = i;
+    }
+    provider.updateAlarms(alarms);
   }
 }

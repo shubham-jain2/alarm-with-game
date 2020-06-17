@@ -25,6 +25,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
 //  List<Widget> _child = [AlarmScreen(), StatsScreen(), SettingScreen()];
 
+  var pages = [AlarmScreen(), StatsScreen(), SettingScreen()];
+
   @override
   void initState() {
     super.initState();
@@ -40,7 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     if (!AppPreferenceUtil().readBool(PreferenceKeys.isFreshPreviously)) {
       AppPreferenceUtil().writeString(PreferenceKeys.alarms,
-          '[{"id": ${1},"title":"Levantarse","time":"08:00 AM","isReminder":false,"days":"[0,1,2,3,4]","isActive":true,"gameType":3},{"id":${2},"title":"Siesta Rapida","time":"03:00 PM","isReminder":false,"days":"[0,1,2,3,4]","isActive":false,"gameType":2},{"id":${3},"title":"Entrenar","time":"04:00 PM","isReminder":true,"days":"[0,2,4]","isActive":true,"gameType":1}]');
+          '[{"id": ${1},"title":"Levantarse","time":"08:00 AM","isReminder":false,"days":"[0,1,2,3,4]","isActive":true,"gameType":3,"sortOrder":0},{"id":${2},"title":"Siesta Rapida","time":"03:00 PM","isReminder":false,"days":"[0,1,2,3,4]","isActive":false,"gameType":2,"sortOrder":1},{"id":${3},"title":"Entrenar","time":"04:00 PM","isReminder":true,"days":"[0,2,4]","isActive":true,"gameType":1,"sortOrder":2}]');
       AppPreferenceUtil().writeBool(PreferenceKeys.isFreshPreviously, true);
       AppPreferenceUtil().writeInt(PreferenceKeys.unigueId, 3);
     }
@@ -69,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   });
                 },
                 controller: _controller,
-                children: [AlarmScreen(), StatsScreen(), SettingScreen()],
+                children: pages,
               ),
             ),
             // new
