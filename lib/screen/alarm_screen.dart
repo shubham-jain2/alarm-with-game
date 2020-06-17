@@ -8,6 +8,7 @@ import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_strings.dart';
+import 'package:behend/utils/common_widgets.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
@@ -20,7 +21,7 @@ class AlarmScreen extends StatefulWidget {
   _AlarmScreenState createState() => _AlarmScreenState();
 }
 
-class _AlarmScreenState extends AppScreenState<AlarmScreen> {
+class _AlarmScreenState extends AppScreenState<AlarmScreen> with TickerProviderStateMixin{
   ScrollController _scrollController = ScrollController();
   bool _show = true;
   double _currentOffset = 100;
@@ -32,7 +33,7 @@ class _AlarmScreenState extends AppScreenState<AlarmScreen> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(Duration(seconds: 1), (){
-       // startShowCase([configureAlarmSCKey]);
+        startShowCase([configureAlarmSCKey]);
       });
     });
     super.initState();
@@ -77,25 +78,36 @@ class _AlarmScreenState extends AppScreenState<AlarmScreen> {
               child: SafeArea(
                 child: Showcase.withWidget(
                   key: configureAlarmSCKey,
-                  height: 100.0,
+                  height: 200.0,
                   width: MediaQuery.of(context).size.width,
                   overlayColor: null,
-                  container: Row(
-                    mainAxisAlignment: MainAxisAlignment.center ,//Center Row contents horizontally,
-                   // crossAxisAlignment: CrossAxisAlignment.center, //Center Row contents vertically,
+                  container: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                    Container(
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                          color:  AppColor.showCaseBackgroundColor,
-                          borderRadius: BorderRadius.all(Radius.circular(10.0))
+                      Container(
+                        padding: EdgeInsets.all(0.0),
+                        height: 35,
+                        child: IconButton(
+                          icon: Icon(
+                            Icons.arrow_drop_up,
+                            color: AppColor.showCaseBackgroundColor,
+                            size: 50,
+                          ), onPressed: () {  },
+                        ),
                       ),
-                      child: Padding(
-                          padding: const EdgeInsets.only(
-                              top: 28.0, bottom: 28.0, left: 14.0, right: 14.0),
-                          child: Text(AppStrings.configureAlarmMessage, textAlign: TextAlign.center, style: TextStyle(color: AppColor.showTextColor, fontSize: 12.0, fontFamily: "Circular"),)),
-                    )
-                  ],),
+                      Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                            color:  AppColor.showCaseBackgroundColor,
+                            borderRadius: BorderRadius.all(Radius.circular(10.0))
+                        ),
+                        child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: 28.0, bottom: 28.0, left: 14.0, right: 14.0),
+                            child: Text(AppStrings.configureAlarmMessage, textAlign: TextAlign.center, style: TextStyle(color: AppColor.showTextColor, fontSize: 12.0, fontFamily: "Circular"),)),
+                      ),
+                    ],
+                  ),
                  /* shapeBorder: ,
                   showcaseBackgroundColor:,
                   descTextStyle: ,
