@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/game_mixins.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -11,7 +12,7 @@ class SmilesForMiles extends StatefulWidget {
   _SmilesForMilesState createState() => _SmilesForMilesState();
 }
 
-class _SmilesForMilesState extends State<SmilesForMiles> {
+class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
   final happyFace = [
     AppImages.face1,
     AppImages.face2,
@@ -27,24 +28,28 @@ class _SmilesForMilesState extends State<SmilesForMiles> {
   ];
 
   List<String> _gamesImages = [];
-  int _currentScore = 3;
-  int _addedCard = 3;
+  int _currentScore = 4;
+  int _addedCard = 4;
   List<String> _guessFaces = [];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
 
   void createFaces() {
+Future.delayed(Duration(milliseconds: 1000)).then((value) {
+  setState(() {
     happyFace.shuffle();
     sadFace.shuffle();
     List<String> happy = []..addAll(happyFace);
     happy.removeLast();
-
     List<String> sad = []..addAll(sadFace);
     sad.removeLast();
     _guessFaces.clear();
     _gamesImages = happy + sad;
-
     _gamesImages.shuffle();
+  });
+});
+
+
   }
 
   @override
@@ -61,7 +66,7 @@ class _SmilesForMilesState extends State<SmilesForMiles> {
         backgroundColor: Colors.transparent,
         appBar: PreferredSize(
           preferredSize:
-              Size.fromHeight(MediaQuery.of(context).size.height * 0.25),
+              Size.fromHeight(MediaQuery.of(context).size.height * 0.2),
           child: SafeArea(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -86,67 +91,61 @@ class _SmilesForMilesState extends State<SmilesForMiles> {
             ),
           ),
         ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          //crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Center(
-              child: Container(
-                margin: EdgeInsets.all(20.0),
-                padding: EdgeInsets.all(10.0),
-                decoration: BoxDecoration(
-                 color: Colors.black.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(14.0),
-                  //  color: Colors.black.withOpacity(.1),
-                ),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  children: _gamesImages
-                      .map((e) => GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              if (this.happyFace.contains(e)) {
-                                if (_guessFaces.contains(e)){
-                                  _guessFaces.remove(e);
-                                }else {
-                                  this._guessFaces.add(e);
-                                }
-                                if (_guessFaces.length == 3) {
-                                  _currentScore -= 1;
-                                  createFaces();
-                                }
-                                if (_currentScore == 0) {
-
-                                  Navigator.of(context)
-                                      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-
-                                    return AlarmEndScreen();
-                                  }));
-                                }
-
-                              } else {
-                                if (_addedCard == 7) {
-                                  Navigator.of(context)
-                                      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-
-                                    return AlarmEndScreen();
-                                  }));
-                                }
-                                _addedCard += 1;
-                                _currentScore += 1;
-                                createFaces();
-                              }
-                            });
-                          },
-                          child: AnimatedOpacity(
-                              opacity: _guessFaces.contains(e) ? 0.5 : 1.0,
-                              duration: Duration(milliseconds: 100),
-                              child: Image.asset(e))))
-                      .toList(),
-                ),
-              ),
-            )
-          ],
+        body: Center(
+          child: Container(
+            margin: EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 40.0),
+            padding: EdgeInsets.all(10.0),
+            decoration: BoxDecoration(
+              color: Colors.black.withOpacity(0.2),
+              borderRadius: BorderRadius.circular(14.0),
+              //  color: Colors.black.withOpacity(.1),
+            ),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              children: _gamesImages
+                  .map((e) => GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          if (this.happyFace.contains(e)) {
+                            if (_guessFaces.contains(e)) {
+                              _guessFaces.remove(e);
+                            } else {
+                              doVibrationForCorrect();
+                              this._guessFaces.add(e);
+                            }
+                            if (_guessFaces.length == 3) {
+                              _currentScore -= 1;
+                              createFaces();
+                            }
+                            if (_currentScore == 0) {
+                              Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                      builder: (BuildContext context) {
+                                return AlarmEndScreen();
+                              }));
+                            }
+                          } else {
+                            if (_addedCard == 7) {
+                              Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                      builder: (BuildContext context) {
+                                return AlarmEndScreen();
+                              }));
+                            }
+                            _addedCard += 1;
+                            _currentScore += 1;
+                            doVibrationForWrong();
+                            createFaces();
+                          }
+                        });
+                      },
+                      child: AnimatedOpacity(
+                          opacity: _guessFaces.contains(e) ? 0.5 : 1.0,
+                          duration: Duration(milliseconds: 100),
+                          child: Image.asset(e))))
+                  .toList(),
+            ),
+          ),
         ),
       ),
     );

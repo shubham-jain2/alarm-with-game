@@ -3,12 +3,13 @@ import 'dart:math';
 import 'package:behend/entity/game_result.dart';
 import 'package:behend/game_helper.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/game_mixins.dart';
 import 'package:flutter/material.dart';
 
-class KnownColorProvider extends ChangeNotifier {
-  int _currentScore = 4;
+class KnownColorProvider extends ChangeNotifier with GameMixins {
+  int _currentScore = 7;
   bool _isLastchance = false;
-  int _addedCard = 4;
+  int _addedCard = 7;
   bool isShuffled = false;
 
   int get currentScore => _currentScore;
@@ -58,6 +59,7 @@ class KnownColorProvider extends ChangeNotifier {
 
   void userSelected(bool answer, int at, BuildContext context) {
     if (this._items[at].answer == answer) {
+      doVibrationForCorrect();
       _currentScore -= 1;
       this._isLastchance = false;
       if (_currentScore == 0) {
@@ -66,6 +68,7 @@ class KnownColorProvider extends ChangeNotifier {
         return;
       }
     } else {
+      doVibrationForWrong();
       if (_addedCard == 12) {
         Navigator.of(context).pushReplacement(MaterialPageRoute(
             builder: (BuildContext context) => AlarmEndScreen()));

@@ -78,6 +78,14 @@ class _StatsScreenState extends State<StatsScreen> {
 
   Widget _getCrown(BuildContext context, StatsProvider provider) {
     return Container(
+      decoration: BoxDecoration(
+        boxShadow: [
+           BoxShadow(
+            color: AppColor.appDisable2Color.withOpacity(0.3),
+            blurRadius: 5.0,
+          ),
+        ],
+      ),
         height: MediaQuery.of(context).size.height * 0.2,
         padding: EdgeInsets.only(left: 20.0, right: 20.0),
         child: Card(

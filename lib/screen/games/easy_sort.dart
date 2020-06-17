@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:behend/provider/game/easy_sort_provider.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/game_mixins.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -9,17 +10,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tindercard/flutter_tindercard.dart';
 import 'package:provider/provider.dart';
+import 'package:vibration/vibration.dart';
 
 class EasySortScreen extends StatefulWidget {
   @override
   _EasySortScreenState createState() => _EasySortScreenState();
 }
 
-class _EasySortScreenState extends State<EasySortScreen> {
+class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
   CardController _controller = CardController();
   int _currentScore = 10;
   int _allTimeScore = 10;
   List<bool> _game = [];
+  int _currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +34,7 @@ class _EasySortScreenState extends State<EasySortScreen> {
     return Container(
       decoration: BoxDecoration(
           image: DecorationImage(
-              image: AssetImage(AppImages.easySortBG),
-              fit: BoxFit.fill
-          )
-      ),
+              image: AssetImage(AppImages.easySortBG), fit: BoxFit.fill)),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: PreferredSize(
@@ -71,7 +71,11 @@ class _EasySortScreenState extends State<EasySortScreen> {
               children: <Widget>[
                 GestureDetector(
                   child: Image.asset(AppImages.blue_left),
-                  onTap: () => _controller.triggerLeft(),
+                  onTap: () {
+                    if (!_game[_currentIndex]) doVibrationForWrong();
+                    if (_game[_currentIndex]) doVibrationForCorrect();
+                  _controller.triggerLeft();
+                  }
                 ),
                 Expanded(
                   child: AspectRatio(
@@ -81,7 +85,6 @@ class _EasySortScreenState extends State<EasySortScreen> {
                       child: IgnorePointer(
                         ignoring: true,
                         child: TinderSwapCard(
-
                           orientation: AmassOrientation.TOP,
                           totalNum: _game.length,
                           stackNum: 4,
@@ -108,34 +111,35 @@ class _EasySortScreenState extends State<EasySortScreen> {
                           swipeUpdateCallback:
                               (DragUpdateDetails details, Alignment align) {},
                           swipeCompleteCallback:
-                              (CardSwipeOrientation orientation, int index) {
-
-                              if (orientation == CardSwipeOrientation.LEFT &&
-                                      _game[index] ||
-                                  orientation == CardSwipeOrientation.RIGHT &&
-                                      !_game[index]) {
-                                _currentScore -= 1;
-                                if (_currentScore == 0) {
-                                  Navigator.of(context)
-                                      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-
-                                    return AlarmEndScreen();
-                                  }));
-                                }
-                              } else {
-                                if (_allTimeScore == 30) {
-                                  Navigator.of(context)
-                                      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-
-                                    return AlarmEndScreen();
-                                  }));
-                                }
-                                _allTimeScore += 1;
-                                _currentScore += 1;
-
+                              (CardSwipeOrientation orientation,
+                                  int index) async {
+                            _currentIndex += 1;
+                            if (orientation == CardSwipeOrientation.LEFT &&
+                                    _game[index] ||
+                                orientation == CardSwipeOrientation.RIGHT &&
+                                    !_game[index]) {
+                              _currentScore -= 1;
+                              if (_currentScore == 0) {
+                                Navigator.of(context).pushReplacement(
+                                    MaterialPageRoute(
+                                        builder: (BuildContext context) {
+                                  return AlarmEndScreen();
+                                }));
                               }
-                              setState(() {
-                            });
+                            } else {
+
+                              if (_allTimeScore == 30) {
+                                Navigator.of(context).pushReplacement(
+                                    MaterialPageRoute(
+                                        builder: (BuildContext context) {
+                                  return AlarmEndScreen();
+                                }));
+                              }
+
+                              _allTimeScore += 1;
+                              _currentScore += 1;
+                            }
+                            setState(() {});
 
                             /// Get orientation & index of swiped card!
                           },
@@ -146,7 +150,11 @@ class _EasySortScreenState extends State<EasySortScreen> {
                 ),
                 GestureDetector(
                   child: Image.asset(AppImages.green_right),
-                  onTap: () => _controller.triggerRight(),
+                  onTap: () {
+                    if (_game[_currentIndex]) doVibrationForWrong();
+                    if (!_game[_currentIndex]) doVibrationForCorrect();
+                    _controller.triggerRight();
+                  },
                 ),
               ],
             ),
@@ -155,4 +163,6 @@ class _EasySortScreenState extends State<EasySortScreen> {
       ),
     );
   }
+
+
 }

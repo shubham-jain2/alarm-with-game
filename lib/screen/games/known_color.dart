@@ -1,4 +1,5 @@
 import 'package:behend/provider/game/known_color_provider.dart';
+import 'package:behend/screen/games/game_mixins.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -6,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tindercard/flutter_tindercard.dart';
 import 'package:provider/provider.dart';
 
-class KnownColorScreen extends StatelessWidget {
+class KnownColorScreen extends StatelessWidget with GameMixins {
   CardController _controller = CardController();
 
   @override
@@ -30,29 +31,32 @@ class KnownColorScreen extends StatelessWidget {
               backgroundColor: Colors.transparent,
               appBar: PreferredSize(
                 preferredSize:
-                    Size.fromHeight(MediaQuery.of(context).size.height * 0.3),
+                    Size.fromHeight(MediaQuery.of(context).size.height * 0.2),
                 child: SafeArea(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Column(
-                        children: <Widget>[
-                          Text(
-                            "Known color",
-                            style:
-                                AppFont.getCircular20Style(color: Colors.white),
-                          ),
-                          Text(
-                            "The color written is the color painted?",
-                            style: AppFont.getRoboto14Style(color: Colors.white),
-                          ),
-                        ],
-                      ),
-                      Text(
-                        value.currentScore.toString(),
-                        style: AppFont.getCircular26Style(color: Colors.white),
-                      )
-                    ],
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 20.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Column(
+                          children: <Widget>[
+                            Text(
+                              "Known color",
+                              style:
+                                  AppFont.getCircular20Style(color: Colors.white),
+                            ),
+                            Text(
+                              "The color written is the color painted?",
+                              style: AppFont.getRoboto14Style(color: Colors.white),
+                            ),
+                          ],
+                        ),
+                        Text(
+                          value.currentScore.toString(),
+                          style: AppFont.getCircular26Style(color: Colors.white),
+                        )
+                      ],
+                    ),
                   ),
                 ),
               ),
