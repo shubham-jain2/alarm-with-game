@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:showcaseview/showcase_widget.dart';
 
 import 'screen/home_screen.dart';
 
@@ -43,7 +44,12 @@ Future<void> main() async {
       ChangeNotifierProvider(
         create: (_) => StatsProvider(),
       )
-    ], child: MyApp()));
+    ], child: ShowCaseWidget(
+      builder: Builder(
+        builder: (context) => MyApp(),
+      ),
+
+    )));
   });
 }
 
