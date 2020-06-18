@@ -15,4 +15,7 @@ static const String result = "result";
 static const String unigueId = "uniqueId";
 static const String alarmBackground = "alarmBackground";
 
+static const String weeklyCrown = "weeklyCrown";
+static const String currentWeek = "currentWeek";
+
 }

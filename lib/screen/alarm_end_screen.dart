@@ -149,7 +149,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                           height: 60,
                           width: double.maxFinite,
                           color: Colors.white.withOpacity(0.75),
-                          child: Center(child: Text("AD SPACE")),
+                          child: Container(),
                         ),
                       ],
                     )

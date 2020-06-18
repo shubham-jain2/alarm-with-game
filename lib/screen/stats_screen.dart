@@ -89,7 +89,7 @@ class _StatsScreenState extends State<StatsScreen> {
         height: MediaQuery.of(context).size.height * 0.2,
         padding: EdgeInsets.only(left: 20.0, right: 20.0),
         child: Card(
-          elevation: 4.0,
+          elevation: 10.0,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(15.0))),
           child: Padding(
@@ -136,11 +136,13 @@ class _StatsScreenState extends State<StatsScreen> {
   Widget _getGraph(BuildContext context, StatsProvider provider) {
     return SingleChildScrollView(
       child: Container(
-        padding: EdgeInsets.only(left: 20, right: 20.0),
+        margin: EdgeInsets.only(bottom: 10.0),
+        padding: EdgeInsets.only(left: 20, right: 20.0, bottom: 10.0),
         width: MediaQuery.of(context).size.height * 0.7,
         height: MediaQuery.of(context).size.height * 0.5,
         child: Card(
-          elevation: 4.0,
+          elevation: 8.0,
+          clipBehavior: Clip.hardEdge,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(15.0))),
           child: Padding(
@@ -234,11 +236,7 @@ class BarChartSample1 extends StatelessWidget {
           color: AppColor.primaryColor,
           width: 16,
           backDrawRodData: BackgroundBarChartRodData(
-            y: max(
-                provider.dateWiseCrown
-                    .reduce((curr, next) => curr > next ? curr : next)
-                    .toDouble(),
-                5.0),
+            y: getValue(max(provider.dateWiseCrown.reduce(max), 5).toInt()).toDouble(),
             show: true,
             color: provider.now.month == x.month
                 ? barBackgroundColor
@@ -262,12 +260,12 @@ class BarChartSample1 extends StatelessWidget {
           showTitles: true,
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
-          interval: detectEmpty(provider) ? 1 : provider.dateWiseCrown.reduce(max) / 5 ,
+          interval: detectEmpty(provider) ? 1 : provider.dateWiseCrown.reduce(max) / 6 ,
           getTitles: (double value) {
             if (value == 0) {
               return "";
             }
-            return value.toInt().toString();
+            return getValue(value.toInt()).toString();
           },
         ),
         bottomTitles: SideTitles(
@@ -305,6 +303,14 @@ class BarChartSample1 extends StatelessWidget {
 
     });
     return items;
+  }
+
+  int getValue(int item) {
+    if (item % 5 == 0 || item < 5) {
+      return item;
+    }
+    return (item + (5 - (item % 5).toInt()));
+
   }
 
 }

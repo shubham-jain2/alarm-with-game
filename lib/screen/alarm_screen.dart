@@ -73,39 +73,9 @@ class _AlarmScreenState extends AppScreenState<AlarmScreen> {
         return Scaffold(
           backgroundColor: Colors.transparent,
           appBar: PreferredSize(
-              preferredSize: Size.fromHeight(max(20, _currentOffset)),
-              child: SafeArea(
-                child: Showcase.withWidget(
-                  key: configureAlarmSCKey,
-                  height: 100.0,
-                  width: MediaQuery.of(context).size.width,
-                  overlayColor: null,
-                  container: Row(
-                    mainAxisAlignment: MainAxisAlignment.center ,//Center Row contents horizontally,
-                   // crossAxisAlignment: CrossAxisAlignment.center, //Center Row contents vertically,
-                    children: [
-                    Container(
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                          color:  AppColor.showCaseBackgroundColor,
-                          borderRadius: BorderRadius.all(Radius.circular(10.0))
-                      ),
-                      child: Padding(
-                          padding: const EdgeInsets.only(
-                              top: 28.0, bottom: 28.0, left: 14.0, right: 14.0),
-                          child: Text(AppStrings.configureAlarmMessage, textAlign: TextAlign.center, style: TextStyle(color: AppColor.showTextColor, fontSize: 12.0, fontFamily: "Circular"),)),
-                    )
-                  ],),
-                 /* shapeBorder: ,
-                  showcaseBackgroundColor:,
-                  descTextStyle: ,
-                  description: AppStrings.configureAlarmMessage,*/
-                  child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 4.0, vertical: 2.0),
-                      child: Image.asset(AppImages.logo)),
-                ),
-              )),
+            preferredSize: Size.fromHeight(100),
+            child: Image.asset(AppImages.logo),
+          ),
           body: ReorderableListView(
               onReorder: (int start, int current) {
                 // dragging from top to bottom
@@ -195,126 +165,136 @@ class _AlarmScreenState extends AppScreenState<AlarmScreen> {
           )
         ]
       ),*/
-      child: Card(
-        elevation: entity.active ? 4.0 : 1.0,
-        clipBehavior: Clip.hardEdge,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(14.0))),
-        child: Container(
-          color: !entity.active ? AppColor.appBackgroundColor : Colors.white,
-          padding: EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 5.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding:
-                    const EdgeInsets.only(left: 16.0, right: 16.0, top: 18.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        Row(
-                          children: <Widget>[
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              children: <Widget>[
-                                Container(
-                                  height: 50,
-                                  width: 50,
-                                  child: Image.asset(
-                                    entity.gameIcon,
-                                    color: !entity.active
-                                        ? AppColor.appDarkDisableColor
-                                        : Colors.white,
-                                  ),
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.rectangle,
+      child: Container(
+        decoration: BoxDecoration(
+//          boxShadow: [
+//             BoxShadow(
+//              color: AppColor.switchTrackColor,
+//              blurRadius: 10.0,
+//            ),
+//          ],
+        ),
+        child: Card(
+          elevation: 10.0, //entity.active ? 6.0 : 1.0,
+          clipBehavior: Clip.hardEdge,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(14.0))),
+          child: Container(
+            color: !entity.active ? AppColor.appBackgroundColor : Colors.white,
+            padding: EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 5.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding:
+                      const EdgeInsets.only(left: 16.0, right: 16.0, top: 18.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                children: <Widget>[
+                                  Container(
+                                    height: 50,
+                                    width: 50,
+                                    child: Image.asset(
+                                      entity.gameIcon,
                                       color: !entity.active
-                                          ? AppColor.appDisableColor
-                                          : entity.gameColor,
-                                      borderRadius: BorderRadius.all(
-                                          Radius.circular(14.0))),
-                                ),
-                                SizedBox(
-                                  width: 16.0,
-                                ),
-                                Container(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.4,
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      Text(
-                                        entity.time,
-                                        style: AppFont.getCircular26Style(
-                                            color: AppColor.appBlackColor
-                                                .withOpacity(
-                                                    !entity.active ? 0.5 : 1)),
-                                      ),
-                                      Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.45,
-                                          child: Text(
-                                            entity.title,
-                                            style: AppFont.getRoboto14Style(
-                                                color: AppColor.appGreyColor),
-                                            overflow: TextOverflow.ellipsis,
-                                          ))
-                                    ],
+                                          ? AppColor.appDarkDisableColor
+                                          : Colors.white,
+                                    ),
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.rectangle,
+                                        color: !entity.active
+                                            ? AppColor.appDisableColor
+                                            : entity.gameColor,
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(14.0))),
                                   ),
-                                )
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    CupertinoSwitch(
-                      activeColor: entity.gameColor,
-                      trackColor: AppColor.switchTrackColor,
-                      value: entity.active,
-                      onChanged: (value){
-                      //  alarms[position].active = value;
-                        provider.setAlarmActivation(position, value);
-                      }
-                    )
-                  ],
+                                  SizedBox(
+                                    width: 16.0,
+                                  ),
+                                  Container(
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.4,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          entity.time,
+                                          style: AppFont.getCircular26Style(
+                                              color: AppColor.appBlackColor
+                                                  .withOpacity(
+                                                      !entity.active ? 0.5 : 1)),
+                                        ),
+                                        Container(
+                                            width: MediaQuery.of(context)
+                                                    .size
+                                                    .width *
+                                                0.45,
+                                            child: Text(
+                                              entity.title,
+                                              style: AppFont.getRoboto14Style(
+                                                  color: AppColor.appGreyColor),
+                                              overflow: TextOverflow.ellipsis,
+                                            ))
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      CupertinoSwitch(
+                        activeColor: entity.gameColor,
+                        trackColor: AppColor.switchTrackColor,
+                        value: entity.active,
+                        onChanged: (value){
+                        //  alarms[position].active = value;
+                          provider.setAlarmActivation(position, value);
+                        }
+                      )
+                    ],
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: 10.0,
-              ),
-              Container(
-                height: 50,
-                padding: EdgeInsets.only(left: 10.0, right: 10.0),
-                decoration: BoxDecoration(
-                    color: !entity.active
-                        ? AppColor.appDisableColor
-                        : entity.shadeColor,
-                    borderRadius: BorderRadius.all(Radius.circular(15)),
-                    shape: BoxShape.rectangle),
-                child: Row(
-                  children: entity.repeatDays
-                      .map((e) => Padding(
-                            padding: EdgeInsets.only(left: 10.0),
-                            child: Text(
-                              weekDays[e],
-                              style: AppFont.getRoboto12Style(
-                                  color: !entity.active
-                                      ? AppColor.appBlackColor.withOpacity(0.5)
-                                      : entity.gameColor),
-                            ),
-                          ))
-                      .toList(),
+                SizedBox(
+                  height: 10.0,
                 ),
-              )
-            ],
+                Container(
+                  height: 50,
+                  padding: EdgeInsets.only(left: 10.0, right: 10.0),
+                  decoration: BoxDecoration(
+                      color: !entity.active
+                          ? AppColor.appDisableColor
+                          : entity.shadeColor,
+                      borderRadius: BorderRadius.all(Radius.circular(15)),
+                      shape: BoxShape.rectangle),
+                  child: Row(
+                    children: entity.repeatDays
+                        .map((e) => Padding(
+                              padding: EdgeInsets.only(left: 10.0),
+                              child: Text(
+                                weekDays[e],
+                                style: AppFont.getRoboto12Style(
+                                    color: !entity.active
+                                        ? AppColor.appBlackColor.withOpacity(0.5)
+                                        : entity.gameColor),
+                              ),
+                            ))
+                        .toList(),
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),

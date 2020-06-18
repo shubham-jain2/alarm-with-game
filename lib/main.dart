@@ -10,6 +10,7 @@ import 'package:behend/provider/game/known_color_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/game_selector_screen.dart';
 import 'package:behend/screen/games/easy_sort.dart';
 import 'package:behend/screen/games/known_color.dart';
 import 'package:behend/screen/games/search_path_screen.dart';
@@ -154,7 +155,7 @@ class MyApp extends StatelessWidget {
           // closer together (more dense) than on mobile platforms.
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        //home: KnownColorScreen(),
+        //home: AlarmAppearScreen(2),
         home: HomeScreen(),
       ),
     );

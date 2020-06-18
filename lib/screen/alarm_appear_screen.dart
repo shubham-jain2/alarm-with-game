@@ -288,3 +288,4 @@ final games = [SearchPathScreen(), EasySortScreen(), SmilesForMiles(),  KnownCol
 //    Navigator.pop(context);
   }
 }
+

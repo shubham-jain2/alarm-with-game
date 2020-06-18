@@ -1,5 +1,5 @@
 import 'package:behend/provider/game/known_color_provider.dart';
-import 'package:behend/screen/games/game_mixins.dart';
+import 'package:behend/utils/game_mixins.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';

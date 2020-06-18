@@ -123,6 +123,9 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
   }
 
   void _roundEnded(bool validPath) async {
+    //TODO: to add vibration
+
+
     _gameState = 4; //showing result
     if (validPath)
       await Future.delayed(Duration(milliseconds: 500));
@@ -188,34 +191,34 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
         backgroundColor: Colors.transparent,
         appBar: PreferredSize(
           preferredSize:
-              Size.fromHeight(MediaQuery.of(context).size.height * 0.25),
+              Size.fromHeight(120),
           child: SafeArea(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Column(
-                  children: <Widget>[
-                    Text(
-                      "Memory Path",
-                      style: AppFont.getCircular20Style(color: Colors.white),
-                    ),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Center(
-                      child: Text(
-                        "Memorize the position of the \n dangerous zones",
-                        textAlign: TextAlign.center,
-                        style: AppFont.getRoboto14Style(color: Colors.white),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 20.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Column(
+                    children: <Widget>[
+                      Text(
+                        "Memory Path",
+                        style: AppFont.getCircular20Style(color: Colors.white),
                       ),
-                    ),
-                  ],
-                ),
-                Text(
-                  _currentScore.toString(),
-                  style: AppFont.getCircular26Style(color: Colors.white),
-                )
-              ],
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Center(
+                        child: Text(
+                          "Memorize the position of the \n dangerous zones",
+                          textAlign: TextAlign.center,
+                          style: AppFont.getRoboto14Style(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                ],
+              ),
             ),
           ),
         ),
@@ -223,6 +226,13 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
           mainAxisAlignment: MainAxisAlignment.start,
           //crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
+            Text(
+              _currentScore.toString(),
+              style: AppFont.getCircular26Style(color: Colors.white),
+            ),
+            SizedBox(
+              height: min(150, MediaQuery.of(context).size.height * 0.5),
+            ),
             Center(
               child: Container(
                 child: Column(

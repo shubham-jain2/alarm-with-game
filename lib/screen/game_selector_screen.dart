@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/games/easy_sort.dart';
 import 'package:behend/screen/games/known_color.dart';
+import 'package:behend/screen/games/search_path_screen.dart';
 import 'package:behend/screen/games/smiles_for_miles.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
@@ -13,6 +16,7 @@ import 'package:provider/provider.dart';
 
 class GameSelectorScreen extends StatefulWidget {
   final selectedGameName, selectedGameType;
+
 
   const GameSelectorScreen(
       {Key key, this.selectedGameName = "", this.selectedGameType = -1})
@@ -39,6 +43,8 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
     "The color written is the color painted?",
     "Play random game everyday"
   ];
+  final games = [SearchPathScreen(), EasySortScreen(), SmilesForMiles(), KnownColorScreen()];
+
 
   final List<String> _images = [
     AppIcons.memory_path,
@@ -107,6 +113,14 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                                 color: _colors[position],
                               ),
                               onTap: () {
+//                                int index = position;
+//                                if (position == 4) {
+//                                  index = Random().nextInt(position);
+//                                }
+//                                Navigator.push(
+//                                  context,
+//                                  MaterialPageRoute(builder: (context) => games[index]),
+//                                );
                                 setState(() {
                                   _selectedGameType = position;
                                   _selectedGameName = _titles[position];

@@ -3,6 +3,7 @@ import 'package:behend/game_helper.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
+import 'dart:math';
 
 class StatsProvider extends ChangeNotifier {
   int crowns = AppPreferenceUtil().readInt(PreferenceKeys.crownCount) ?? 0;
@@ -77,5 +78,17 @@ if(notifyFormNow) {
   void onChangeMonth(int index) {
     _now = DateTime.utc(_now.year, index + 1, _now.day);
     _calculateGraphData();
+  }
+
+  int getMaxValue() {
+
+   double item =   max(
+       dateWiseCrown
+           .reduce((curr, next) => curr > next ? curr : next)
+           .toDouble(),
+       5.0);
+
+
+    dateWiseCrown.reduce(max);
   }
 }

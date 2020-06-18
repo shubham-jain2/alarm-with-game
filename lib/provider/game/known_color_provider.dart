@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:behend/entity/game_result.dart';
 import 'package:behend/game_helper.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
-import 'package:behend/screen/games/game_mixins.dart';
+import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/material.dart';
 
 class KnownColorProvider extends ChangeNotifier with GameMixins {
