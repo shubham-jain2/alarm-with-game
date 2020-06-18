@@ -51,7 +51,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
             bigbanner
               ..show(
                   anchorType: AnchorType.top,
-                  anchorOffset: MediaQuery.of(context).size.height * 0.3);
+                  anchorOffset: MediaQuery.of(context).size.height * 0.35);
           }
         });
   }
@@ -148,7 +148,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                         Container(
                           height: 60,
                           width: double.maxFinite,
-                          color: Colors.white.withOpacity(0.75),
+                         // color: Colors.white.withOpacity(0.75),
                           child: Container(),
                         ),
                       ],

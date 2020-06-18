@@ -37,10 +37,9 @@ return items;
     currentWeekCrown = hasAdd ? (currentWeekCrown + 1) : (currentWeekCrown -1);
 
 
-
     List<ScoreCard> card = getScoreCard();
     final scoreCard = ScoreCard(
-        DateTime.utc(now.year, now.month, now.day), max(currentWeekCrown, 0));
+        DateTime.utc(now.year, now.month, 23), max(currentWeekCrown, 0));
     if (card.isNotEmpty) {
       card.removeWhere((element) =>
       element.playingDate == scoreCard.playingDate);
@@ -54,7 +53,7 @@ return items;
         : null;
     AppPreferenceUtil().writeString(PreferenceKeys.result, jsonEncode(temp));
     AppPreferenceUtil().writeInt(PreferenceKeys.crownCount, max(newCrowns, 0));
-    AppPreferenceUtil().writeInt(PreferenceKeys.weeklyCrown,  currentWeekCrown);
+    AppPreferenceUtil().writeInt(PreferenceKeys.weeklyCrown,  max(currentWeekCrown, 0));
     print(jsonEncode(temp));
   //}
 }

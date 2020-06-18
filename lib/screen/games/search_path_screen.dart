@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/material.dart';
 
 import '../alarm_end_screen.dart';
@@ -11,7 +12,7 @@ class SearchPathScreen extends StatefulWidget {
   _SearchPathScreenState createState() => _SearchPathScreenState();
 }
 
-class _SearchPathScreenState extends State<SearchPathScreen> {
+class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
   final _startRandom = Random(DateTime.now().millisecondsSinceEpoch);
   final _directionRandom = Random(DateTime.now().millisecondsSinceEpoch);
   static final int _maxRounds = 20, _minRounds = 3;
@@ -123,8 +124,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
   }
 
   void _roundEnded(bool validPath) async {
-    //TODO: to add vibration
-
+    validPath ? doVibrationForCorrect() : doVibrationForWrong();
 
     _gameState = 4; //showing result
     if (validPath)
@@ -190,8 +190,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: PreferredSize(
-          preferredSize:
-              Size.fromHeight(120),
+          preferredSize: Size.fromHeight(120),
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.only(top: 20.0),
@@ -216,7 +215,6 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
                       ),
                     ],
                   ),
-
                 ],
               ),
             ),
@@ -281,12 +279,12 @@ class _SearchPathScreenState extends State<SearchPathScreen> {
               : item == 2
                   ? Image.asset(AppImages.memoryTrue)
                   : Container(
-            margin: EdgeInsets.all(2.0),
+                      margin: EdgeInsets.all(2.0),
                       decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(10.0),
-                      //  color: Colors.black.withOpacity(.1),
-                    ))),
+                        color: Colors.black.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(10.0),
+                        //  color: Colors.black.withOpacity(.1),
+                      ))),
     );
   }
 }

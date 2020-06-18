@@ -236,7 +236,7 @@ class BarChartSample1 extends StatelessWidget {
           color: AppColor.primaryColor,
           width: 16,
           backDrawRodData: BackgroundBarChartRodData(
-            y: getValue(max(provider.dateWiseCrown.reduce(max), 5).toInt()).toDouble(),
+            y: getValue(provider.dateWiseCrown.reduce(max)).toDouble(),
             show: true,
             color: provider.now.month == x.month
                 ? barBackgroundColor
@@ -260,12 +260,13 @@ class BarChartSample1 extends StatelessWidget {
           showTitles: true,
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
-          interval: detectEmpty(provider) ? 1 : provider.dateWiseCrown.reduce(max) / 6 ,
+          interval: getValue(provider.dateWiseCrown.reduce(max)) / 5 ,
           getTitles: (double value) {
-            if (value == 0) {
+            if (value == 0.0) {
               return "";
             }
-            return getValue(value.toInt()).toString();
+
+            return value.ceil().toString();
           },
         ),
         bottomTitles: SideTitles(
