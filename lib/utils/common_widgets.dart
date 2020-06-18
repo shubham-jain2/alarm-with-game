@@ -1,13 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:showcaseview/get_position.dart';
 
 import 'app_color.dart';
 
-class CommonWidgets{
-
-  static Widget getArrowWidget(String contentOrientation, GlobalKey key, _alarmScreenState) {
-
+class CommonWidgets {
+  static Widget getArrowWidget(
+      String contentOrientation, GlobalKey key, _alarmScreenState) {
     GetPosition position = GetPosition(key: key);
     AnimationController _slideAnimationController;
 
@@ -15,16 +13,16 @@ class CommonWidgets{
       duration: const Duration(milliseconds: 2000),
       vsync: _alarmScreenState,
     )..addStatusListener((AnimationStatus status) {
-      if (status == AnimationStatus.completed) {
-        _slideAnimationController.reverse();
-      }
-      if (_slideAnimationController.isDismissed) {
-        // for disabling animation
-       /* if (!widget.disableAnimation) {*/
+        if (status == AnimationStatus.completed) {
+          _slideAnimationController.reverse();
+        }
+        if (_slideAnimationController.isDismissed) {
+          // for disabling animation
+          /* if (!widget.disableAnimation) {*/
           _slideAnimationController.forward();
-       // }
-      }
-    });
+          // }
+        }
+      });
 
     var _slideAnimation = CurvedAnimation(
       parent: _slideAnimationController,
@@ -46,18 +44,34 @@ class CommonWidgets{
           ).animate(_slideAnimation),
           child: isArrowUp
               ? Icon(
-            Icons.arrow_drop_up,
-            color: AppColor.showCaseBackgroundColor,
-            size: 50,
-          )
+                  Icons.arrow_drop_up,
+                  color: AppColor.showCaseBackgroundColor,
+                  size: 50,
+                )
               : Icon(
-            Icons.arrow_drop_down,
-            color: AppColor.showCaseBackgroundColor,
-            size: 50,
-          ),
+                  Icons.arrow_drop_down,
+                  color: AppColor.showCaseBackgroundColor,
+                  size: 50,
+                ),
         ),
       ),
     );
   }
 
+  static Widget iconWidget() {
+    return RichText(
+      /*overflow: TextOverflow.visible,*/
+      /*textDirection: TextDirection.,*/
+      text: TextSpan(
+        text: String.fromCharCode(Icons.arrow_drop_up.codePoint),
+        style: TextStyle(
+          inherit: false,
+          color: AppColor.showCaseBackgroundColor,
+          fontSize: 10.0,
+          fontFamily: Icons.arrow_drop_up.fontFamily,
+          package: Icons.arrow_drop_up.fontPackage,
+        ),
+      ),
+    );
+  }
 }

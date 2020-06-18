@@ -42,12 +42,8 @@ Future<void> main() async {
       ChangeNotifierProvider(
         create: (_) => StatsProvider(),
       )
-    ], child: ShowCaseWidget(
-      builder: Builder(
-        builder: (context) => MyApp(),
-      ),
-
-    )));
+    ], child: MyApp(),
+     ));
   });
 }
 

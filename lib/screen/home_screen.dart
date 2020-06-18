@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/screen/setting_screen.dart';
@@ -6,26 +8,31 @@ import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
+import 'package:behend/utils/app_strings.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:showcaseview/showcaseview.dart';
 
 import 'alarm_screen.dart';
+import 'base/app_screen_state.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
   _HomeScreenState createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends AppScreenState<HomeScreen> {
   PageController _controller = PageController();
   int _currentIndex = 0;
 
 //  List<Widget> _child = [AlarmScreen(), StatsScreen(), SettingScreen()];
 
-  var pages = [AlarmScreen(), StatsScreen(), SettingScreen()];
+  static GlobalKey<AlarmScreenState> alarmScreenKey = GlobalKey();
+  GlobalKey<StatsIconState> statsScreenKey = GlobalKey();
+  GlobalKey<SettingIconState> settingScreenKey = GlobalKey();
 
   @override
   void initState() {
@@ -36,6 +43,11 @@ class _HomeScreenState extends State<HomeScreen> {
       if (msg == AppLifecycleState.resumed.toString()) setState(() {});
       return Future.value("ok");
     });
+  }
+
+  @override
+  void onShowcaseEnd(bool result) {
+    if (result != null && result) {}
   }
 
   @override
@@ -71,7 +83,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   });
                 },
                 controller: _controller,
-                children: pages,
+                children: [
+                  ShowCaseWidget(
+                    builder: Builder(
+                      builder: (context) => AlarmScreen(() {
+                        // process stats
+                        showStatsToolTip();
+                      }, alarmScreenKey),
+                    ),
+                    onFinish: () {
+                      AppPreferenceUtil()
+                          .writeBool(PreferenceKeys.removeMessageShown, true);
+                      // process stats
+                      showStatsToolTip();
+                    },
+                  ),
+                  StatsScreen(),
+                  SettingScreen()
+                ],
               ),
             ),
             // new
@@ -96,11 +125,25 @@ class _HomeScreenState extends State<HomeScreen> {
                         activeIcon: Image.asset(AppIcons.alarmActive),
                         title: Text("")),
                     BottomNavigationBarItem(
-                        icon: Image.asset(AppIcons.statsInActive),
+                        icon: ShowCaseWidget(
+                          builder: Builder(
+                            builder: (context) => StatsIcon(statsScreenKey),
+                          ),
+                          onFinish: () {
+                            showStatsToolTip();
+                          },
+                        ),
                         activeIcon: Image.asset(AppIcons.statsActive),
                         title: Text("")),
                     BottomNavigationBarItem(
-                        icon: Image.asset(AppIcons.settingInActive),
+                        icon: ShowCaseWidget(
+                          builder: Builder(
+                            builder: (context) => SettingIcon(settingScreenKey),
+                          ),
+                          onFinish: () {
+                            alarmScreenKey.currentState.showGoodLuckShowCase();
+                          },
+                        ),
                         activeIcon: Image.asset(AppIcons.settingActive),
                         title: Text(""))
                   ],
@@ -109,6 +152,172 @@ class _HomeScreenState extends State<HomeScreen> {
             ));
       },
     );
+  }
+
+  static void showToolTip() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(Duration(seconds: 2), () {
+        // startShowCase([/*statsSCKey*/ stettingSCKey]);
+      });
+    });
+  }
+
+  void showStatsToolTip() {
+    if (!AppPreferenceUtil().readBool(PreferenceKeys.statsMessageShown)){
+      statsScreenKey.currentState.showToolTip();
+    }else if(!AppPreferenceUtil().readBool(PreferenceKeys.settingsMessageShown)){
+      settingScreenKey.currentState.showToolTip();
+    }else if (!AppPreferenceUtil().readBool(PreferenceKeys.goodLuckMessageShown)){
+      alarmScreenKey.currentState.showGoodLuckShowCase();
+    }
+
+  }
+}
+
+class SettingIcon extends StatefulWidget {
+
+  SettingIcon(GlobalKey<SettingIconState> settingScreenKey): super(key: settingScreenKey);
+
+  @override
+  State<StatefulWidget> createState() {
+    return SettingIconState();
+  }
+}
+
+class SettingIconState extends AppScreenState<SettingIcon> {
+
+  GlobalKey stettingSCKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    return Showcase.withWidget(
+      animationDuration: Duration(milliseconds: 700),
+      key: stettingSCKey,
+      height: 100,
+      width: (MediaQuery.of(context).size.width / 1.6),
+      overlayColor: null,
+      container: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Container(
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: AppColor.showCaseBackgroundColor,
+                borderRadius: BorderRadius.all(
+                    Radius.circular(10.0))),
+            child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Text(
+                  AppStrings.settingMessage,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: AppColor.showTextColor,
+                      fontSize: 14.0,
+                      fontFamily: "Circular",
+                      fontWeight: FontWeight.bold),
+                )),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 25.0),
+            child: Transform.rotate(
+              angle: 90 * pi / 90,
+              child: Image.asset(
+                AppIcons.arrowDropUpBlack,
+                color: AppColor.showCaseBackgroundColor,
+                scale: 1.9,
+              ),
+            ),
+          ),
+        ],
+      ),
+      /*shapeBorder: ,
+                  showcaseBackgroundColor:,
+                  descTextStyle: ,*/
+      //   description: AppStrings.configureAlarmMessage,
+      child: Image.asset(AppIcons.settingInActive),
+    );
+  }
+
+  void showToolTip() {
+    startShowCase([stettingSCKey]);
+  }
+
+  @override
+  void onShowcaseEnd(bool result) {
+    if (result != null && result) {
+      AppPreferenceUtil().writeBool(PreferenceKeys.settingsMessageShown, true);
+    }
+  }
+}
+
+class StatsIcon extends StatefulWidget {
+
+  StatsIcon(GlobalKey<StatsIconState> statsScreenKey): super(key: statsScreenKey);
+
+  @override
+  State<StatefulWidget> createState() {
+    return StatsIconState();
+  }
+}
+
+class StatsIconState extends AppScreenState<StatsIcon> {
+  GlobalKey statsSCKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    return Showcase.withWidget(
+          animationDuration: Duration(milliseconds: 700),
+          key: statsSCKey,
+          height: 100,
+          width: (MediaQuery.of(context).size.width / 3) + 10,
+          overlayColor: null,
+          container: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    color: AppColor.showCaseBackgroundColor,
+                    borderRadius: BorderRadius.all(Radius.circular(10.0))),
+                child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Text(
+                      AppStrings.statsMessage,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: AppColor.showTextColor,
+                          fontSize: 14.0,
+                          fontFamily: "Circular",
+                          fontWeight: FontWeight.bold),
+                    )),
+              ),
+              Transform.rotate(
+                angle: 90 * pi / 90,
+                child: Image.asset(
+                  AppIcons.arrowDropUpBlack,
+                  color: AppColor.showCaseBackgroundColor,
+                  scale: 1.9,
+                ),
+              ),
+            ],
+          ),
+          /*shapeBorder: ,
+                  showcaseBackgroundColor:,
+                  descTextStyle: ,*/
+          //   description: AppStrings.configureAlarmMessage,
+          child: Image.asset(AppIcons.statsInActive),
+        );
+  }
+
+  void showToolTip() {
+    startShowCase([statsSCKey]);
+  }
+
+  @override
+  void onShowcaseEnd(bool result) {
+    if (result != null && result) {
+      AppPreferenceUtil().writeBool(PreferenceKeys.statsMessageShown, true);
+    }
   }
 }
 

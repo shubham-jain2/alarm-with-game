@@ -65,4 +65,5 @@ class AppIcons {
   static const String music = iconPath + "music.png";
   static const String reminder = iconPath + "reminder.png";
   static const String allarmIconBig = iconPath + "allarm_icon_big.png";
+  static const String arrowDropUpBlack = iconPath + 'ic_drop_up.png';
 }

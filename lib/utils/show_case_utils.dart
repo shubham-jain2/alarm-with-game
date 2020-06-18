@@ -23,6 +23,7 @@ class ShowCaseUtils {
         widgets.where((item) => item.currentWidget != null).toList();
     if (showableWidgets.length > 0) {
       ShowCaseWidget.of(context).startShowCase(showableWidgets);
+
       return true;
     } else
       return false;
