@@ -168,20 +168,21 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
   }
 
   void showStatsToolTip() {
-    if (!AppPreferenceUtil().readBool(PreferenceKeys.statsMessageShown)){
+    if (!AppPreferenceUtil().readBool(PreferenceKeys.statsMessageShown)) {
       statsScreenKey.currentState.showToolTip();
-    }else if(!AppPreferenceUtil().readBool(PreferenceKeys.settingsMessageShown)){
+    } else if (!AppPreferenceUtil()
+        .readBool(PreferenceKeys.settingsMessageShown)) {
       settingScreenKey.currentState.showToolTip();
-    }else if (!AppPreferenceUtil().readBool(PreferenceKeys.goodLuckMessageShown)){
+    } else if (!AppPreferenceUtil()
+        .readBool(PreferenceKeys.goodLuckMessageShown)) {
       alarmScreenKey.currentState.showGoodLuckShowCase();
     }
-
   }
 }
 
 class SettingIcon extends StatefulWidget {
-
-  SettingIcon(GlobalKey<SettingIconState> settingScreenKey): super(key: settingScreenKey);
+  SettingIcon(GlobalKey<SettingIconState> settingScreenKey)
+      : super(key: settingScreenKey);
 
   @override
   State<StatefulWidget> createState() {
@@ -190,7 +191,6 @@ class SettingIcon extends StatefulWidget {
 }
 
 class SettingIconState extends AppScreenState<SettingIcon> {
-
   GlobalKey stettingSCKey = GlobalKey();
 
   @override
@@ -208,8 +208,7 @@ class SettingIconState extends AppScreenState<SettingIcon> {
             alignment: Alignment.center,
             decoration: BoxDecoration(
                 color: AppColor.showCaseBackgroundColor,
-                borderRadius: BorderRadius.all(
-                    Radius.circular(10.0))),
+                borderRadius: BorderRadius.all(Radius.circular(10.0))),
             child: Padding(
                 padding: const EdgeInsets.all(10.0),
                 child: Text(
@@ -256,8 +255,8 @@ class SettingIconState extends AppScreenState<SettingIcon> {
 }
 
 class StatsIcon extends StatefulWidget {
-
-  StatsIcon(GlobalKey<StatsIconState> statsScreenKey): super(key: statsScreenKey);
+  StatsIcon(GlobalKey<StatsIconState> statsScreenKey)
+      : super(key: statsScreenKey);
 
   @override
   State<StatefulWidget> createState() {
@@ -271,47 +270,47 @@ class StatsIconState extends AppScreenState<StatsIcon> {
   @override
   Widget build(BuildContext context) {
     return Showcase.withWidget(
-          animationDuration: Duration(milliseconds: 700),
-          key: statsSCKey,
-          height: 100,
-          width: (MediaQuery.of(context).size.width / 3) + 10,
-          overlayColor: null,
-          container: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    color: AppColor.showCaseBackgroundColor,
-                    borderRadius: BorderRadius.all(Radius.circular(10.0))),
-                child: Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: Text(
-                      AppStrings.statsMessage,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: AppColor.showTextColor,
-                          fontSize: 14.0,
-                          fontFamily: "Circular",
-                          fontWeight: FontWeight.bold),
-                    )),
-              ),
-              Transform.rotate(
-                angle: 90 * pi / 90,
-                child: Image.asset(
-                  AppIcons.arrowDropUpBlack,
-                  color: AppColor.showCaseBackgroundColor,
-                  scale: 1.9,
-                ),
-              ),
-            ],
+      animationDuration: Duration(milliseconds: 700),
+      key: statsSCKey,
+      height: 100,
+      width: (MediaQuery.of(context).size.width / 3) + 10,
+      overlayColor: null,
+      container: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: AppColor.showCaseBackgroundColor,
+                borderRadius: BorderRadius.all(Radius.circular(10.0))),
+            child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Text(
+                  AppStrings.statsMessage,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: AppColor.showTextColor,
+                      fontSize: 14.0,
+                      fontFamily: "Circular",
+                      fontWeight: FontWeight.bold),
+                )),
           ),
-          /*shapeBorder: ,
+          Transform.rotate(
+            angle: 90 * pi / 90,
+            child: Image.asset(
+              AppIcons.arrowDropUpBlack,
+              color: AppColor.showCaseBackgroundColor,
+              scale: 1.9,
+            ),
+          ),
+        ],
+      ),
+      /*shapeBorder: ,
                   showcaseBackgroundColor:,
                   descTextStyle: ,*/
-          //   description: AppStrings.configureAlarmMessage,
-          child: Image.asset(AppIcons.statsInActive),
-        );
+      //   description: AppStrings.configureAlarmMessage,
+      child: Image.asset(AppIcons.statsInActive),
+    );
   }
 
   void showToolTip() {

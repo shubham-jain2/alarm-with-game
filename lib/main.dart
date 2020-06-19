@@ -151,7 +151,7 @@ class MyApp extends StatelessWidget {
           // closer together (more dense) than on mobile platforms.
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        //home: AlarmAppearScreen(2),
+        //home: AlarmEndScreen(),
         home: HomeScreen(),
       ),
     );

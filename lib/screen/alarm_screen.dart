@@ -90,6 +90,8 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+  //  updateScoreCard(hasAdd: true);
     return Consumer<AlarmProvider>(
       builder: (context, provider, child) {
         alarms.clear();
@@ -195,7 +197,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 pushAlarmViewScreen(context);
 
                 // for testing
-                /* AppPreferenceUtil()
+                AppPreferenceUtil()
                     .writeBool(PreferenceKeys.helloMessageShown, false);
                 AppPreferenceUtil()
                     .writeBool(PreferenceKeys.removeMessageShown, false);
@@ -204,7 +206,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 AppPreferenceUtil()
                     .writeBool(PreferenceKeys.settingsMessageShown, false);
                 AppPreferenceUtil()
-                    .writeBool(PreferenceKeys.goodLuckMessageShown, false);*/
+                    .writeBool(PreferenceKeys.goodLuckMessageShown, false);
               },
               backgroundColor: AppColor.appYellowColor,
               child: Icon(Icons.add),

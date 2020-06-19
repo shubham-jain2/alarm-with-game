@@ -39,7 +39,7 @@ return items;
 
     List<ScoreCard> card = getScoreCard();
     final scoreCard = ScoreCard(
-        DateTime.utc(now.year, now.month, 23), max(currentWeekCrown, 0));
+        DateTime.utc(now.year, now.month, now.day), max(currentWeekCrown, 0));
     if (card.isNotEmpty) {
       card.removeWhere((element) =>
       element.playingDate == scoreCard.playingDate);
