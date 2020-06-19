@@ -83,8 +83,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
             child: Container(
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(AppPreferenceUtil()
-                      .readString(PreferenceKeys.alarmBackground)),
+                  image: AssetImage(AppImages.background3),
                   fit: BoxFit.cover,
                 ),
               ),
