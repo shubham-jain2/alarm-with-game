@@ -34,7 +34,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
   BannerAd buildBannerAd() {
     return BannerAd(
         adUnitId: BannerAd.testAdUnitId,
-        size: AdSize.fullBanner,
+        size: AdSize.banner,
         listener: (MobileAdEvent event) {
           if (event == MobileAdEvent.loaded) {
             myBanner..show();
@@ -83,7 +83,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
             child: Container(
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(AppImages.background3),
+                  image: AssetImage(AppPreferenceUtil().readString(PreferenceKeys.alarmBackground)),
                   fit: BoxFit.cover,
                 ),
               ),

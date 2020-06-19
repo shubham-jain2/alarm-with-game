@@ -33,10 +33,25 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
   List<String> _guessFaces = [];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
+  int _gameState = 0 ; //0 idle, 1 inProgress
 
-  void createFaces() {
+  void createFaces({bool byAdd}) {
+    if (byAdd != null){
+      _gameState = 1;
+    }
+
 Future.delayed(Duration(milliseconds: 1000)).then((value) {
   setState(() {
+    if (byAdd != null) {
+      if (byAdd) {
+        _currentScore += 1;
+        _addedCard += 1;
+
+      }else{
+        _currentScore -= 1;
+
+      }
+    }
     happyFace.shuffle();
     sadFace.shuffle();
     List<String> happy = []..addAll(happyFace);
@@ -46,6 +61,7 @@ Future.delayed(Duration(milliseconds: 1000)).then((value) {
     _guessFaces.clear();
     _gamesImages = happy + sad;
     _gamesImages.shuffle();
+    _gameState = 0;
   });
 });
 
@@ -100,7 +116,7 @@ Future.delayed(Duration(milliseconds: 1000)).then((value) {
               style: AppFont.getCircular26Style(color: Colors.white),
             ),
             SizedBox(
-              height: min(80, MediaQuery.of(context).size.height * 0.5),
+              height: 20,
             ),
             Center(
               child: Container(
@@ -116,17 +132,18 @@ Future.delayed(Duration(milliseconds: 1000)).then((value) {
                   children: _gamesImages
                       .map((e) => GestureDetector(
                           onTap: () {
+                            if (_gameState == 1) {return; }
                             setState(() {
                               if (this.happyFace.contains(e)) {
                                 if (_guessFaces.contains(e)) {
                                   _guessFaces.remove(e);
                                 } else {
-                                  doVibrationForCorrect();
+
                                   this._guessFaces.add(e);
                                 }
                                 if (_guessFaces.length == 3) {
-                                  _currentScore -= 1;
-                                  createFaces();
+                                  doVibrationForCorrect();
+                                  createFaces(byAdd: false);
                                 }
                                 if (_currentScore == 0) {
                                   Navigator.of(context).pushReplacement(
@@ -143,10 +160,10 @@ Future.delayed(Duration(milliseconds: 1000)).then((value) {
                                     return AlarmEndScreen();
                                   }));
                                 }
-                                _addedCard += 1;
-                                _currentScore += 1;
+
                                 doVibrationForWrong();
-                                createFaces();
+
+                                createFaces(byAdd: true);
                               }
                             });
                           },

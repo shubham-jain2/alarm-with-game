@@ -49,7 +49,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   BannerAd buildBannerAd() {
     return BannerAd(
         adUnitId: BannerAd.testAdUnitId,
-        size: AdSize.fullBanner,
+        size: AdSize.banner,
         listener: (MobileAdEvent event) {
           if (event == MobileAdEvent.loaded) {
             myBanner..show(
