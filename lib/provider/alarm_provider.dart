@@ -16,20 +16,27 @@ class AlarmProvider extends ChangeNotifier {
 
   bool forEdit = false;
 
-  AlarmProvider.manual() {
+  AlarmProvider.full() {
     initAlarmsFromStorage();
     checkSavedAlarmStatus();
   }
 
+  AlarmProvider.minimal() {
+    initAlarmsFromStorage();
+  }
+
   void checkSavedAlarmStatus() {
-    var alarmIds = _savedAlarms.map((e) => e.id).toList(growable: false);
-    var i = 0;
-    AndroidAlarmManager.areAlarmsScheduled(alarmIds).then((value) {
-      print("checking alarm status for $alarmIds = $value");
-      value?.forEach((element) {
-        _savedAlarms[i++].active = element;
-      });
-      notifyListeners();
+//    var alarmIds = _savedAlarms.map((e) => e.id).toList(growable: false);
+//    var i = 0;
+//    AndroidAlarmManager.areAlarmsScheduled(alarmIds).then((value) {
+//      print("checking alarm status for $alarmIds = $value");
+//      value?.forEach((element) {
+//        _savedAlarms[i++].active = element;
+//      });
+//      notifyListeners();
+//    });
+    _savedAlarms.forEach((element) {
+      setAlarmWithSystem(element);
     });
   }
 
@@ -43,7 +50,7 @@ class AlarmProvider extends ChangeNotifier {
       for (dynamic item in items) {
         this._savedAlarms.add(AlarmEntity.fromJson(item));
       }
-     sortSaveItemList();
+      sortSaveItemList();
     }
   }
 
@@ -173,11 +180,7 @@ class AlarmProvider extends ChangeNotifier {
 
   Future<void> setAlarmActivation(int index, bool active) async {
     this._savedAlarms[index].active = active;
-    //_refreshAlarmSchedule(this._savedAlarms[index]);
-    if (!this._savedAlarms[index].active)
-      await cancelAlarm(this._savedAlarms[index].id);
-    else
-      await scheduleAlarm(this._savedAlarms[index]);
+    setAlarmWithSystem(this._savedAlarms[index]);
     _saveAlarmModification();
     notifyListeners();
   }
@@ -202,7 +205,8 @@ class AlarmProvider extends ChangeNotifier {
                   final alarmToDelete = _savedAlarms.removeAt(position);
                   if (alarmToDelete != null) {
                     //TODO fail safe check missing : should wait for cancel future to resolve before actually deleting
-                    cancelAlarm(alarmToDelete.id);
+                    alarmToDelete.active = false;
+                    setAlarmWithSystem(alarmToDelete);
                     refreshSortId();
                   }
                   _saveAlarmModification();
@@ -232,10 +236,7 @@ class AlarmProvider extends ChangeNotifier {
 
   _refreshAlarmSchedule(AlarmEntity alarm) {
     //TODO should wait for cancel and schedule alarm future callback to make sure its fail safe
-    if (!alarm.active)
-      return cancelAlarm(alarm.id);
-    else
-      return scheduleAlarm(alarm);
+    setAlarmWithSystem(alarm);
   }
 
   void updateAlarms(List<AlarmEntity> alarms) {

@@ -40,7 +40,7 @@ Future<void> main() async {
         create: (_) => SettingProvider(),
       ),
       ChangeNotifierProvider(
-        create: (_) => AlarmProvider.manual(),
+        create: (_) => AlarmProvider.full(),
       ),
       ChangeNotifierProvider(
         create: (_) => StatsProvider(),
@@ -64,7 +64,7 @@ Future<void> alarm() async {
         create: (_) => AlarmManager(),
       ),
       ChangeNotifierProvider(
-        create: (_) => AlarmProvider.manual(),
+        create: (_) => AlarmProvider.minimal(),
       )
     ], child: MyApp2()));
   });

@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/screen/setting_screen.dart';
@@ -40,7 +41,11 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
     //https://stackoverflow.com/questions/49869873/flutter-update-widgets-on-resume
     SystemChannels.lifecycle.setMessageHandler((msg) {
       debugPrint('SystemChannels> $msg');
-      if (msg == AppLifecycleState.resumed.toString()) setState(() {});
+      if (msg == AppLifecycleState.resumed.toString())
+        setState(() {
+          Provider.of<AlarmProvider>(context, listen: false)
+              .checkSavedAlarmStatus();
+        });
       return Future.value("ok");
     });
   }

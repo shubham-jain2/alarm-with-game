@@ -20,8 +20,8 @@ void onAlarmTriggered(int alarmId) {
   SharedPreferences.getInstance().then((value) async {
     await value.reload();
     AppPreferenceUtil(pref: value);
-    scheduleNextAlarm(alarmId);
-    AlarmEntity entity = AlarmProvider.manual().getAlarmById(alarmId);
+    AlarmEntity entity = AlarmProvider.minimal().getAlarmById(alarmId);
+    setAlarmWithSystem(entity);
     entity.id = alarmId;
     var bgChannel = MethodChannel("myBackgroundChannel");
     bgChannel.setMethodCallHandler((call) {
@@ -31,14 +31,18 @@ void onAlarmTriggered(int alarmId) {
       }
       return Future.value("ok");
     });
-    bgChannel
-        .invokeMethod(
-            SettingProvider.isOverlay ? "playAlarmFullScreen" : "playAlarmMin",
-            entity.toJson())
-        .then((value) {})
-        .catchError((e) {
-      print(e.toString());
-    });
+    if (entity.active) {
+      bgChannel
+          .invokeMethod(
+              SettingProvider.isOverlay
+                  ? "playAlarmFullScreen"
+                  : "playAlarmMin",
+              entity.toJson())
+          .then((value) => print(value))
+          .catchError((e) => print(e.toString()));
+    } else {
+      print("alarm is in active as set in settings");
+    }
   });
 }
 
@@ -48,12 +52,19 @@ void onAlarmActionCancel(int alarmId) {
   //TODO update crown count here and other stuff
 }
 
-scheduleNextAlarm(int alarmId) {
-  //TODO alarm provider can be user in a better way
-  return scheduleAlarm(AlarmProvider.manual().getAlarmById(alarmId));
+Future<bool> setAlarmWithSystem(AlarmEntity alarm) async {
+  if (alarm != null) {
+    if (alarm.active) {
+      return _scheduleAlarm(alarm);
+    } else {
+      return _cancelAlarm(alarm.id);
+    }
+  } else {
+    return Future.error("invalid alarm data $alarm");
+  }
 }
 
-Future<bool> scheduleAlarm(AlarmEntity alarm) async {
+Future<bool> _scheduleAlarm(AlarmEntity alarm) async {
   if (alarm == null) return Future.error("alarm should not be null");
   final scheduleTimestamp = alarm.nextTriggerTimestamp();
   print("scheduling at $scheduleTimestamp $alarm");
@@ -69,7 +80,7 @@ Future<bool> scheduleAlarm(AlarmEntity alarm) async {
   return result;
 }
 
-Future<bool> cancelAlarm(int alarmId) async {
+Future<bool> _cancelAlarm(int alarmId) async {
   final result = await AndroidAlarmManager.cancel(alarmId);
   print(
       "cancelling of alarm with id $alarmId ${result ? "succeeded" : "failed"}");
