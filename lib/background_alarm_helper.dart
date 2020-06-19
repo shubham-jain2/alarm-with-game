@@ -70,7 +70,7 @@ Future<bool> _scheduleAlarm(AlarmEntity alarm) async {
   print("scheduling at $scheduleTimestamp $alarm");
   final result = await AndroidAlarmManager.oneShotAt(
       scheduleTimestamp, alarm.id, onAlarmTriggered,
-      wakeup: true, exact: true);
+      wakeup: true, exact: true, allowWhileIdle: true);
 
 //      await AndroidAlarmManager.oneShot(
 //          Duration(seconds: 10), alarm.id, onAlarmTriggered);
