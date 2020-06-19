@@ -43,8 +43,7 @@ class AlarmProvider extends ChangeNotifier {
       for (dynamic item in items) {
         this._savedAlarms.add(AlarmEntity.fromJson(item));
       }
-      _savedAlarms.sort((elementOne, elementTwo) =>
-          elementOne.sortOrder.compareTo(elementTwo.sortOrder));
+     sortSaveItemList();
     }
   }
 
@@ -154,6 +153,7 @@ class AlarmProvider extends ChangeNotifier {
 
       _refreshAlarmSchedule(_currentAlarm);
       this._savedAlarms.add(_currentAlarm);
+      sortSaveItemList();
     }
 
     _currentAlarm = null;
@@ -248,5 +248,10 @@ class AlarmProvider extends ChangeNotifier {
     for (int i = 0; i < _savedAlarms.length; i++) {
       _savedAlarms[i].sortOrder = i;
     }
+  }
+
+  void sortSaveItemList() {
+    _savedAlarms.sort((elementOne, elementTwo) =>
+        elementOne.sortOrder.compareTo(elementTwo.sortOrder));
   }
 }
