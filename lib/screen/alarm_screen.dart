@@ -41,7 +41,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
 
   String tipDefaultString = AppStrings.configureAlarmMessage;
 
-  var defaultToolAdjustValue = 0;
+  var defaultToolAdjustValue = 8;
 
   @override
   void initState() {
@@ -100,49 +100,54 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
           backgroundColor: Colors.transparent,
           appBar: PreferredSize(
             preferredSize: Size.fromHeight(100),
-            child: Showcase.withWidget(
-              animationDuration: Duration(milliseconds: 700),
-              key: configureAlarmSCKey,
-              height: 100,
-              width: MediaQuery.of(context).size.width / 2 -
-                  defaultToolAdjustValue,
-              overlayColor: null,
-              container: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    AppIcons.arrowDropUpBlack,
-                    color: AppColor.showCaseBackgroundColor,
-                    scale: 1.7,
-                  ),
-                  Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
+            child: LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints){
+                return Showcase.withWidget(
+                  animationDuration: Duration(milliseconds: 700),
+                  key: configureAlarmSCKey,
+                  height: 100,
+                  width: /*MediaQuery.of(context).size.width / 2 -
+                      defaultToolAdjustValue*/ constraints.maxWidth / 2 - defaultToolAdjustValue,
+                  overlayColor: Colors.transparent,
+                  overlayOpacity: 0.0,
+                  container: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                        AppIcons.arrowDropUpBlack,
                         color: AppColor.showCaseBackgroundColor,
-                        borderRadius: BorderRadius.all(Radius.circular(10.0))),
-                    child: Padding(
-                        padding: const EdgeInsets.only(
-                            top: 28.0, bottom: 28.0, left: 14.0, right: 14.0),
-                        child: Text(
-                          tipDefaultString,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: AppColor.showTextColor,
-                              fontSize: tipDefaultFontSize,
-                              fontFamily: "Circular",
-                              fontWeight: FontWeight.bold),
-                        )),
+                        scale: 1.7,
+                      ),
+                      Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                            color: AppColor.showCaseBackgroundColor,
+                            borderRadius: BorderRadius.all(Radius.circular(10.0))),
+                        child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: 28.0, bottom: 28.0, left: 14.0, right: 14.0),
+                            child: Text(
+                              tipDefaultString,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  color: AppColor.showTextColor,
+                                  fontSize: tipDefaultFontSize,
+                                  fontFamily: "Circular",
+                                  fontWeight: FontWeight.bold),
+                            )),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              /*shapeBorder: ,
-                    showcaseBackgroundColor:,
-                    descTextStyle: ,*/
-              //   description: AppStrings.configureAlarmMessage,
-              child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 4.0, vertical: 2.0),
-                  child: Image.asset(AppImages.logo)),
+                  /*shapeBorder: ,
+                      showcaseBackgroundColor:,
+                      descTextStyle: ,*/
+                  //   description: AppStrings.configureAlarmMessage,
+                  child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4.0, vertical: 2.0),
+                      child: Image.asset(AppImages.logo)),
+                );
+              },
             ),
           ),
           body: ReorderableListView(
@@ -192,10 +197,10 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
             padding: EdgeInsets.only(bottom: 30.0),
             child: FloatingActionButton(
               onPressed: () {
-                pushAlarmViewScreen(context);
+                //pushAlarmViewScreen(context);
 
                 // for testing
-                /* AppPreferenceUtil()
+                 AppPreferenceUtil()
                     .writeBool(PreferenceKeys.helloMessageShown, false);
                 AppPreferenceUtil()
                     .writeBool(PreferenceKeys.removeMessageShown, false);
@@ -204,7 +209,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 AppPreferenceUtil()
                     .writeBool(PreferenceKeys.settingsMessageShown, false);
                 AppPreferenceUtil()
-                    .writeBool(PreferenceKeys.goodLuckMessageShown, false);*/
+                    .writeBool(PreferenceKeys.goodLuckMessageShown, false);
               },
               backgroundColor: AppColor.appYellowColor,
               child: Icon(Icons.add),
@@ -261,47 +266,55 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 position == 0
-                    ? Showcase.withWidget(
-                        animationDuration: Duration(milliseconds: 700),
-                        disableAnimation: true,
-                        key: _removeAlarmSCKey,
-                        height: 100,
-                        width: MediaQuery.of(context).size.width,
-                        overlayColor: null,
-                        container: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(left: 8.0, top: 24.0),
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                  color: AppColor.showCaseBackgroundColor,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10.0))),
-                              child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      top: 51.0,
-                                      bottom: 51.0,
-                                      left: 26.5,
-                                      right: 26.5),
-                                  child: Text(
-                                    AppStrings.removeAlarmMessage,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                        color: AppColor.showTextColor,
-                                        fontSize: 14.0,
-                                        fontFamily: "Circular",
-                                        fontWeight: FontWeight.bold),
-                                  )),
+                    ? LayoutBuilder(
+                      builder: (BuildContext context, BoxConstraints constraints){
+                        return Center(
+                          child: Showcase.withWidget(
+                            animationDuration: Duration(milliseconds: 700),
+                            disableAnimation: true,
+                            key: _removeAlarmSCKey,
+                            height: 100,
+                            width: /*MediaQuery.of(context).size.width*/constraints.maxWidth + 9,
+                            overlayColor: Colors.transparent,
+                            overlayOpacity: 0.0,
+                            container: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  margin: EdgeInsets.only(left: 8.5, top: 22.0),
+                                  width: /*MediaQuery.of(context).size.width*/constraints.maxWidth + 9,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                      color: AppColor.showCaseBackgroundColor,
+                                      borderRadius:
+                                      BorderRadius.all(Radius.circular(14.0))),
+                                  child: Padding(
+                                      padding: const EdgeInsets.only(
+                                        top: 52.0,
+                                        bottom: 52.0,
+                                        /*left: 26.5,
+                                          right: 26.5*/),
+                                      child: Text(
+                                        AppStrings.removeAlarmMessage,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            color: AppColor.showTextColor,
+                                            fontSize: 14.0,
+                                            fontFamily: "Circular",
+                                            fontWeight: FontWeight.bold),
+                                      )),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                        /*shapeBorder: ,
-                      showcaseBackgroundColor:,
-                      descTextStyle: ,*/
-                        //   description: AppStrings.configureAlarmMessage,
-                        child: Container(),
-                      )
+                            /*shapeBorder: ,
+                          showcaseBackgroundColor:,
+                          descTextStyle: ,*/
+                            //   description: AppStrings.configureAlarmMessage,
+                            child: Center(child: Container()),
+                          ),
+                        );
+                      },
+                    )
                     : Container(),
                 Padding(
                   padding:
@@ -457,7 +470,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
     if (!isShowCaseUnderProcess) {
       setState(() {
         tipDefaultFontSize = 20.0;
-        defaultToolAdjustValue = 45;
+        defaultToolAdjustValue = 53;
         isShowCaseUnderProcess = true;
         tipDefaultString = AppStrings.goodLuckMessage;
       });

@@ -190,51 +190,56 @@ class SettingIconState extends AppScreenState<SettingIcon> {
 
   @override
   Widget build(BuildContext context) {
-    return Showcase.withWidget(
-      animationDuration: Duration(milliseconds: 700),
-      key: stettingSCKey,
-      height: 100,
-      width: (MediaQuery.of(context).size.width / 1.6),
-      overlayColor: null,
-      container: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-                color: AppColor.showCaseBackgroundColor,
-                borderRadius: BorderRadius.all(
-                    Radius.circular(10.0))),
-            child: Padding(
-                padding: const EdgeInsets.all(10.0),
-                child: Text(
-                  AppStrings.settingMessage,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: AppColor.showTextColor,
-                      fontSize: 14.0,
-                      fontFamily: "Circular",
-                      fontWeight: FontWeight.bold),
-                )),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 25.0),
-            child: Transform.rotate(
-              angle: 90 * pi / 90,
-              child: Image.asset(
-                AppIcons.arrowDropUpBlack,
-                color: AppColor.showCaseBackgroundColor,
-                scale: 1.9,
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints){
+        return Showcase.withWidget(
+          animationDuration: Duration(milliseconds: 700),
+          key: stettingSCKey,
+          height: 100,
+          width: /*(MediaQuery.of(context).size.width / 1.6)*/constraints.maxWidth / 0.59,
+          overlayColor: Colors.transparent,
+          overlayOpacity: 0.0,
+          container: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Container(
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    color: AppColor.showCaseBackgroundColor,
+                    borderRadius: BorderRadius.all(
+                        Radius.circular(10.0))),
+                child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Text(
+                      AppStrings.settingMessage,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: AppColor.showTextColor,
+                          fontSize: 14.0,
+                          fontFamily: "Circular",
+                          fontWeight: FontWeight.bold),
+                    )),
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.only(right: 25.0),
+                child: Transform.rotate(
+                  angle: 90 * pi / 90,
+                  child: Image.asset(
+                    AppIcons.arrowDropUpBlack,
+                    color: AppColor.showCaseBackgroundColor,
+                    scale: 1.9,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-      /*shapeBorder: ,
-                  showcaseBackgroundColor:,
-                  descTextStyle: ,*/
-      //   description: AppStrings.configureAlarmMessage,
-      child: Image.asset(AppIcons.settingInActive),
+          /*shapeBorder: ,
+                    showcaseBackgroundColor:,
+                    descTextStyle: ,*/
+          //   description: AppStrings.configureAlarmMessage,
+          child: Image.asset(AppIcons.settingInActive),
+        );
+      },
     );
   }
 
@@ -265,48 +270,61 @@ class StatsIconState extends AppScreenState<StatsIcon> {
 
   @override
   Widget build(BuildContext context) {
-    return Showcase.withWidget(
-          animationDuration: Duration(milliseconds: 700),
-          key: statsSCKey,
-          height: 100,
-          width: (MediaQuery.of(context).size.width / 3) + 10,
-          overlayColor: null,
-          container: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    color: AppColor.showCaseBackgroundColor,
-                    borderRadius: BorderRadius.all(Radius.circular(10.0))),
-                child: Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: Text(
-                      AppStrings.statsMessage,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: AppColor.showTextColor,
-                          fontSize: 14.0,
-                          fontFamily: "Circular",
-                          fontWeight: FontWeight.bold),
-                    )),
-              ),
-              Transform.rotate(
-                angle: 90 * pi / 90,
-                child: Image.asset(
-                  AppIcons.arrowDropUpBlack,
-                  color: AppColor.showCaseBackgroundColor,
-                  scale: 1.9,
+    var temp = MediaQuery.of(context).size.width;
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints){
+        return Container(
+          width: MediaQuery.of(context).size.width,
+          child: Center(
+            child: Showcase.withWidget(
+              animationDuration: Duration(milliseconds: 700),
+              key: statsSCKey,
+              height: 100,
+              width: MediaQuery.of(context).size.width/*(MediaQuery.of(context).size.width / 3) + 10*//**//*(constraints.maxWidth - constraints.minWidth) + 8*//*130*/,
+              overlayColor: Colors.transparent,
+              overlayOpacity: 0.0,
+              container: Center(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                          color: AppColor.showCaseBackgroundColor,
+                          borderRadius: BorderRadius.all(Radius.circular(10.0))),
+                      child: Padding(
+                          padding: const EdgeInsets.all(10.0),
+                          child: Text(
+                            AppStrings.statsMessage,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: AppColor.showTextColor,
+                                fontSize: 14.0,
+                                fontFamily: "Circular",
+                                fontWeight: FontWeight.bold),
+                          )),
+                    ),
+                    Transform.rotate(
+                      angle: 90 * pi / 90,
+                      child: Image.asset(
+                        AppIcons.arrowDropUpBlack,
+                        color: AppColor.showCaseBackgroundColor,
+                        scale: 1.9,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
+              /*shapeBorder: ,
+                        showcaseBackgroundColor:,
+                        descTextStyle: ,*/
+              //   description: AppStrings.configureAlarmMessage,
+              child: Image.asset(AppIcons.statsInActive),
+            ),
           ),
-          /*shapeBorder: ,
-                  showcaseBackgroundColor:,
-                  descTextStyle: ,*/
-          //   description: AppStrings.configureAlarmMessage,
-          child: Image.asset(AppIcons.statsInActive),
         );
+      },
+    );
   }
 
   void showToolTip() {
