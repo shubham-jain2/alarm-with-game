@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 
 class PrivacyPolicyScreen extends StatefulWidget{
@@ -19,7 +18,6 @@ class PrivacyPolicyScreen extends StatefulWidget{
 
 class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
-  WebViewController _controller;
   @override
   Widget build(BuildContext context) {
 
@@ -118,14 +116,7 @@ La Política de Privacidad de"""),
     );
   }
 
-  Future<String> getFileData() async {
-    final text =  await rootBundle.loadString("assets/files/PoliticadeprivacidadPrivacyPolicyALSoftware.html");
-    _controller.loadUrl( Uri.dataFromString(
-        text,
-        mimeType: 'text/html',
-        encoding: Encoding.getByName('utf-8')
-    ).toString());
-  }
+
 
   void openMail()  {
     final url = "mailto: mailto:AYLsoftwareCompany@gmail.com";

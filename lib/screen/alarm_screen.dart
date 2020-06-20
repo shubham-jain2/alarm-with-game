@@ -15,8 +15,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_reorderable_list/flutter_reorderable_list.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcase.dart';
+import 'package:showcaseview/showcase_widget.dart';
 
 class AlarmScreen extends StatefulWidget {
   final VoidCallback callback;
@@ -29,23 +31,27 @@ class AlarmScreen extends StatefulWidget {
 }
 
 class AlarmScreenState extends AppScreenState<AlarmScreen> {
-  ScrollController _scrollController = ScrollController();
   bool _show = true;
   double _currentOffset = 100;
   GlobalKey configureAlarmSCKey = GlobalKey();
-  GlobalKey _removeAlarmSCKey = GlobalKey();
+  GlobalKey<AlarmRowWidgetState> alarmRowKey = GlobalKey();
+
   List<AlarmEntity> alarms = [];
 
   var tipDefaultFontSize = 12.0;
 
   String tipDefaultString = AppStrings.configureAlarmMessage;
 
-  var defaultToolAdjustValue = 0;
+  var defaultToolAdjustValue = 8;
+
+  AlarmProvider currentProvider;
+
+  bool isReorderingInProcess = false;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+/*    WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(Duration(seconds: 2), () {
         if (!AppPreferenceUtil().readBool(PreferenceKeys.helloMessageShown)) {
           showConfigureShowCase();
@@ -56,7 +62,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
           widget.callback();
         }
       });
-    });
+    });*/
     //handleScroll();
   }
 
@@ -69,31 +75,14 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
     showRemoveAlarmShowCase();
   }
 
-  void handleScroll() async {
-    _scrollController.addListener(() {
-      print(_scrollController.offset);
-      setState(() {
-        if (_scrollController.offset < 100) {
-          _currentOffset = 100 - _scrollController.offset;
-        }
-
-//        if (_scrollController.position.userScrollDirection ==
-//            ScrollDirection.idle) {
-//          _show = true;
-//        } else {
-//          _show = false;
-//        }
-      });
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     //  updateScoreCard(hasAdd: true);
     return Consumer<AlarmProvider>(
       builder: (context, provider, child) {
-        alarms.clear();
-        if (provider.getsavedAlarms() != null) {
+        currentProvider = provider;
+        if (provider.getsavedAlarms() != null && !isReorderingInProcess) {
+          alarms.clear();
           alarms.addAll(provider.getsavedAlarms());
         }
         return Consumer<SettingProvider>(
@@ -103,100 +92,107 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
               body: Stack(
                 alignment: Alignment.topCenter,
                 children: <Widget>[
-                  ReorderableListView(
-                      padding: EdgeInsets.only(top: 120.0),
-                      onReorder: (int start, int current) {
-                        // dragging from top to bottom
-                        if (start < current) {
-                          int end = current - 1;
-                          AlarmEntity startItem = alarms[start];
-                          int i = 0;
-                          int local = start;
-                          do {
-                            alarms[local] = alarms[++local];
-                            i++;
-                          } while (i < end - start);
-                          alarms[end] = startItem;
-                        }
-                        // dragging from bottom to top
-                        else if (start > current) {
-                          AlarmEntity startItem = alarms[start];
-                          for (int i = start; i > current; i--) {
-                            alarms[i] = alarms[i - 1];
-                          }
-                          alarms[current] = startItem;
-                        }
-                        updateSortOrder(provider);
-                        setState(() {});
-                      },
-                      children: [
-                        for (int position = 0;
-                        position < alarms.length;
-                        position++)
-                          GestureDetector(
-                            key: ValueKey(alarms[position].title),
-                            onTap: () {
-                              provider.forEdit = true;
-                              pushAlarmViewScreen(context,
-                                  alarmEntity: alarms[position]);
-                            },
-                            child: Dismissible(
-                                direction: DismissDirection.endToStart,
-                                key: UniqueKey(),
-                                onDismissed: (value) {
-                                  provider.onDeleteAt(position, context);
-                                },
-                                child:
-                                getWidget(context, provider, position)),
-                          )
-                      ]),
-                  Showcase.withWidget(
-                    animationDuration: Duration(milliseconds: 700),
-                    key: configureAlarmSCKey,
-                    height: 100,
-                    width: MediaQuery.of(context).size.width / 2 -
-                        defaultToolAdjustValue,
-                    overlayColor: null,
-                    container: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(),
-                          child: Image.asset(
-                            AppIcons.arrowDropUpBlack,
-                            color: AppColor.showCaseBackgroundColor,
-                            scale: 1.7,
-                          ),
-                        ),
-                        Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: AppColor.showCaseBackgroundColor,
-                              borderRadius:
-                              BorderRadius.all(Radius.circular(10.0))),
-                          child: Padding(
-                              padding: const EdgeInsets.only(
-                                  top: 28.0,
-                                  bottom: 28.0,
-                                  left: 14.0,
-                                  right: 14.0),
-                              child: Text(
-                                tipDefaultString,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: AppColor.showTextColor,
-                                    fontSize: tipDefaultFontSize,
-                                    fontFamily: "Circular",
-                                    fontWeight: FontWeight.bold),
-                              )),
-                        ),
-                      ],
-                    ),
-                    /*shapeBorder: ,
-                    showcaseBackgroundColor:,
-                    descTextStyle: ,*/
-                    //   description: AppStrings.configureAlarmMessage,
-                    child: getAppBar(context, value),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 0.0),
+                    child: ReorderableList(
+                        onReorder: this._reorderCallback,
+                        onReorderDone: this._reorderDone,
+                        decoratePlaceholder: (Widget item, double opacity) {
+                          return DecoratedPlaceholder(widget: item, offset: 0);
+                        },
+                        child: ListView.builder(
+                          itemBuilder: (BuildContext context, int position) {
+                            return GestureDetector(
+                              key: ValueKey(/*alarms[position].title*/ position),
+                              onTap: () {
+                                provider.forEdit = true;
+                                pushAlarmViewScreen(context,
+                                    alarmEntity: alarms[position]);
+                              },
+                              child: Dismissible(
+                                  direction: DismissDirection.endToStart,
+                                  key: UniqueKey(),
+                                  onDismissed: (value) {
+                                    provider.onDeleteAt(position, context);
+                                  },
+                                  child: AlarmRowWidget(
+                                    data: alarms[position],
+                                    isFirst: position == 0,
+                                    isLast: position == alarms.length - 1,
+                                    context: context,
+                                    provider: provider,
+                                    position: position,
+                                    callback: widget.callback,
+                                  )),
+                            );
+                            //  Item(data: _items[index], isFirst: index == 0, isLast: index == _items.length - 1, draggingMode: _draggingMode);
+                          },
+                          itemCount: alarms.length,
+                        )),
+                  ),
+                  LayoutBuilder(
+                    builder:
+                        (BuildContext context, BoxConstraints constraints) {
+                      return ShowCaseWidget(
+                        builder: Builder(
+                            builder: (context) => Showcase.withWidget(
+                                animationDuration: Duration(milliseconds: 700),
+                                key: configureAlarmSCKey,
+                                height: 100,
+                                width:
+                                    /*MediaQuery.of(context).size.width / 2 -
+                        defaultToolAdjustValue*/
+                                    constraints.maxWidth / 2 -
+                                        defaultToolAdjustValue,
+                                overlayColor: Colors.transparent,
+                                overlayOpacity: 0.0,
+                                container: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Image.asset(
+                                      AppIcons.arrowDropUpBlack,
+                                      color: AppColor.showCaseBackgroundColor,
+                                      scale: 1.7,
+                                    ),
+                                    Container(
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                          color:
+                                              AppColor.showCaseBackgroundColor,
+                                          borderRadius: BorderRadius.all(
+                                              Radius.circular(10.0))),
+                                      child: Padding(
+                                          padding: const EdgeInsets.only(
+                                              top: 28.0,
+                                              bottom: 28.0,
+                                              left: 14.0,
+                                              right: 14.0),
+                                          child: Text(
+                                            tipDefaultString,
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                                color: AppColor.showTextColor,
+                                                fontSize: tipDefaultFontSize,
+                                                fontFamily: "Circular",
+                                                fontWeight: FontWeight.bold),
+                                          )),
+                                    ),
+                                  ],
+                                ),
+                                /*shapeBorder: ,
+                        showcaseBackgroundColor:,
+                        descTextStyle: ,*/
+                                //   description: AppStrings.configureAlarmMessage,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 4.0, vertical: 2.0),
+                                  child: getAppBar(context, value),
+                                ))),
+                        onFinish: () {
+                          showRemoveAlarmShowCase();
+                        },
+                      );
+                    },
                   ),
                 ],
               ),
@@ -223,13 +219,43 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 ),
               ),
               floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerFloat,
+                  FloatingActionButtonLocation.centerFloat,
             );
           },
-
         );
       },
     );
+  }
+
+  // Returns index of item with given key
+  int _indexOfKey(Key item) {
+    return alarms.indexWhere((AlarmEntity d) => d.getKey() == item);
+  }
+
+  void _reorderDone(Key item) {
+    final draggedItem = alarms[_indexOfKey(item)];
+    debugPrint("Reordering finished for ${draggedItem.title}}");
+    updateSortOrder(currentProvider);
+    isReorderingInProcess = false;
+    //  setState(() {});
+  }
+
+  bool _reorderCallback(Key item, Key newPosition) {
+    int draggingIndex = _indexOfKey(item);
+    int newPositionIndex = _indexOfKey(newPosition);
+
+    // Uncomment to allow only even target reorder possition
+    // if (newPositionIndex % 2 == 1)
+    //   return false;
+
+    final draggedItem = alarms[draggingIndex];
+    setState(() {
+      debugPrint("Reordering $item -> $newPosition");
+      isReorderingInProcess = true;
+      alarms.removeAt(draggingIndex);
+      alarms.insert(newPositionIndex, draggedItem);
+    });
+    return true;
   }
 
   void pushAlarmViewScreen(context, {AlarmEntity alarmEntity}) {
@@ -240,10 +266,127 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 currentAlarm: alarmEntity,
               )),
     );
+
+    // for testing
+    /*  Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => MyHomePage()),
+    );*/
+  }
+
+  void updateSortOrder(AlarmProvider provider) {
+    for (int i = 0; i < alarms.length; i++) {
+      alarms[i].sortOrder = i;
+    }
+    provider.updateAlarms(alarms);
+  }
+
+  void showConfigureShowCase() {
+    //startShowCase([configureAlarmSCKey]);
+    if (!isShowCaseUnderProcess) {
+      isShowCaseUnderProcess = true;
+      ShowCaseUtils.showCaseAvailable(context, [configureAlarmSCKey])
+          .then((value) {
+        isShowCaseUnderProcess = false;
+        AppPreferenceUtil().writeBool(PreferenceKeys.helloMessageShown, true);
+        // return callback
+      });
+    }
+  }
+
+  void showRemoveAlarmShowCase() {
+    alarmRowKey.currentState.showRemoveAlarmShowCase();
+  }
+
+  void showGoodLuckShowCase() {
+    if (!isShowCaseUnderProcess) {
+      setState(() {
+        tipDefaultFontSize = 20.0;
+        defaultToolAdjustValue = 53;
+        isShowCaseUnderProcess = true;
+        tipDefaultString = AppStrings.goodLuckMessage;
+      });
+      ShowCaseUtils.showCaseAvailable(context, [configureAlarmSCKey])
+          .then((value) {
+        isShowCaseUnderProcess = false;
+        AppPreferenceUtil()
+            .writeBool(PreferenceKeys.goodLuckMessageShown, true);
+
+        // return callback
+      });
+    }
+  }
+}
+
+class AlarmRowWidget extends StatefulWidget {
+  AlarmRowWidget(
+      {this.data,
+      this.isFirst,
+      this.isLast,
+      this.context,
+      this.provider,
+      this.position,
+      GlobalKey<AlarmRowWidgetState> globalKey,
+      this.callback})
+      : super(key: globalKey);
+
+  final AlarmEntity data;
+  final bool isFirst;
+  final bool isLast;
+  final BuildContext context;
+  final AlarmProvider provider;
+  final int position;
+  final VoidCallback callback;
+
+  @override
+  State<StatefulWidget> createState() {
+    return AlarmRowWidgetState();
+  }
+}
+
+class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
+//  static final GlobalKey removeAlarmSCKey = GlobalKey();
+
+  Widget _buildChild(BuildContext context, ReorderableItemState state) {
+    BoxDecoration decoration;
+
+    if (state == ReorderableItemState.dragProxy ||
+        state == ReorderableItemState.dragProxyFinished) {
+      // slightly transparent background white dragging (just like on iOS)
+      decoration = BoxDecoration(color: Color(0xD0FFFFFF));
+    } else {
+      bool placeholder = state == ReorderableItemState.placeholder;
+      decoration = BoxDecoration(
+          /* border: Border(
+              top: widget.isFirst && !placeholder
+                  ? Divider.createBorderSide(context) //
+                  : BorderSide.none,
+              bottom: widget.isLast && placeholder
+                  ? BorderSide.none //
+                  : Divider.createBorderSide(context)),
+          color: placeholder ? null : Colors.white*/
+          );
+    }
+
+    Widget content = SafeArea(
+        top: false,
+        bottom: false,
+        child: Opacity(
+          opacity: state == ReorderableItemState.placeholder ? 0.0 : 1.0,
+          child: getWidget(context, widget.provider, widget.position),
+        ));
+
+    // For android dragging mode, wrap the entire content in DelayedReorderableListener
+    content = DelayedReorderableListener(
+      child: content,
+    );
+
+    return content;
   }
 
   Widget getWidget(BuildContext context, AlarmProvider provider, int position) {
-    AlarmEntity entity = alarms[position];
+    AlarmEntity entity = widget.data;
+
     return Container(
       margin: EdgeInsets.only(bottom: 8.0),
       padding: EdgeInsets.only(left: 20, right: 20.0),
@@ -275,49 +418,70 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                position == 0
-                    ? Showcase.withWidget(
-                        animationDuration: Duration(milliseconds: 700),
-                        disableAnimation: true,
-                        key: _removeAlarmSCKey,
-                        height: 100,
-                        width: MediaQuery.of(context).size.width,
-                        overlayColor: null,
-                        container: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(left: 8.0, top: 24.0),
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                  color: AppColor.showCaseBackgroundColor,
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(10.0))),
-                              child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      top: 51.0,
-                                      bottom: 51.0,
-                                      left: 26.5,
-                                      right: 26.5),
-                                  child: Text(
-                                    AppStrings.removeAlarmMessage,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                        color: AppColor.showTextColor,
-                                        fontSize: 14.0,
-                                        fontFamily: "Circular",
-                                        fontWeight: FontWeight.bold),
-                                  )),
-                            ),
-                          ],
-                        ),
-                        /*shapeBorder: ,
-                      showcaseBackgroundColor:,
-                      descTextStyle: ,*/
-                        //   description: AppStrings.configureAlarmMessage,
-                        child: Container(),
-                      )
-                    : Container(),
+                /*  position == 0
+                    ? LayoutBuilder(
+                  builder:
+                      (BuildContext context, BoxConstraints constraints) {
+                    return Center(
+                      child: ShowCaseWidget(
+                        builder: Builder(builder: (context) =>
+                            Showcase.withWidget(
+                              animationDuration: Duration(milliseconds: 700),
+                              disableAnimation: true,
+                              key: removeAlarmSCKey,
+                              height: 100,
+                              width: */ /*MediaQuery.of(context).size.width*/ /* constraints
+                                  .maxWidth +
+                                  9,
+                              overlayColor: Colors.transparent,
+                              overlayOpacity: 0.0,
+                              container: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    margin:
+                                    EdgeInsets.only(left: 8.5, top: 22.0),
+                                    width: */ /*MediaQuery.of(context).size.width*/ /* constraints
+                                        .maxWidth +
+                                        9,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                        color: AppColor.showCaseBackgroundColor,
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(14.0))),
+                                    child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          top: 52.0,
+                                          bottom: 52.0,
+                                          */ /*left: 26.5,
+                                          right: 26.5*/ /*
+                                        ),
+                                        child: Text(
+                                          AppStrings.removeAlarmMessage,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              color: AppColor.showTextColor,
+                                              fontSize: 14.0,
+                                              fontFamily: "Circular",
+                                              fontWeight: FontWeight.bold),
+                                        )),
+                                  ),
+                                ],
+                              ),
+                              */ /*shapeBorder: ,
+                          showcaseBackgroundColor:,
+                          descTextStyle: ,*/ /*
+                              //   description: AppStrings.configureAlarmMessage,
+                              child: Center(child: Container()),
+                            ),),
+                        onFinish: () {
+                          widget.callback();
+                        },
+                      ),
+                    );
+                  },
+                )
+                    : Container(),*/
                 Padding(
                   padding:
                       const EdgeInsets.only(left: 16.0, right: 16.0, top: 18.0),
@@ -435,55 +599,23 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
     );
   }
 
-  void updateSortOrder(AlarmProvider provider) {
-    for (int i = 0; i < alarms.length; i++) {
-      alarms[i].sortOrder = i;
-    }
-    provider.updateAlarms(alarms);
-  }
-
-  void showConfigureShowCase() {
-    //startShowCase([configureAlarmSCKey]);
-    if (!isShowCaseUnderProcess) {
-      isShowCaseUnderProcess = true;
-      ShowCaseUtils.showCaseAvailable(
-          context, [configureAlarmSCKey, _removeAlarmSCKey]).then((value) {
-        isShowCaseUnderProcess = false;
-        AppPreferenceUtil().writeBool(PreferenceKeys.helloMessageShown, true);
-        // return callback
-      });
-    }
+  @override
+  Widget build(BuildContext context) {
+    return ReorderableItem(
+        key: widget.data.getKey(), //
+        childBuilder: _buildChild);
   }
 
   void showRemoveAlarmShowCase() {
-    if (!isShowCaseUnderProcess) {
+    /*  if (!isShowCaseUnderProcess) {
       isShowCaseUnderProcess = true;
-      ShowCaseUtils.showCaseAvailable(context, [_removeAlarmSCKey])
+      ShowCaseUtils.showCaseAvailable(context, [removeAlarmSCKey])
           .then((value) {
         isShowCaseUnderProcess = false;
         AppPreferenceUtil().writeBool(PreferenceKeys.removeMessageShown, true);
 
         // return callback
       });
-    }
-  }
-
-  void showGoodLuckShowCase() {
-    if (!isShowCaseUnderProcess) {
-      setState(() {
-        tipDefaultFontSize = 20.0;
-        defaultToolAdjustValue = 45;
-        isShowCaseUnderProcess = true;
-        tipDefaultString = AppStrings.goodLuckMessage;
-      });
-      ShowCaseUtils.showCaseAvailable(context, [configureAlarmSCKey])
-          .then((value) {
-        isShowCaseUnderProcess = false;
-        AppPreferenceUtil()
-            .writeBool(PreferenceKeys.goodLuckMessageShown, true);
-
-        // return callback
-      });
-    }
+    }*/
   }
 }

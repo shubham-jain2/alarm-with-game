@@ -163,4 +163,8 @@ class AlarmEntity {
   void setId() {
     id = getUniqueId();
   }
+
+  ValueKey getKey(){
+    return ValueKey(id);
+  }
 }

@@ -217,7 +217,7 @@ class _StatsScreenState extends State<StatsScreen> {
                       style: AppFont.getCircular18Style(),
                     ),
                     Text(
-                      "Despierta temprano todo los dias para noperder tu racha!!",
+                      "Despierta temprano todo los dias \n para noperder tu racha!!",
                       style: AppFont.getRoboto14Style(
                           color: AppColor.appGreyColor),
                       textAlign: TextAlign.center,
