@@ -93,7 +93,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 alignment: Alignment.topCenter,
                 children: <Widget>[
                   Padding(
-                    padding: const EdgeInsets.only(top: 0.0),
+                    padding: const EdgeInsets.only(top: 100.0),
                     child: ReorderableList(
                         onReorder: this._reorderCallback,
                         onReorderDone: this._reorderDone,

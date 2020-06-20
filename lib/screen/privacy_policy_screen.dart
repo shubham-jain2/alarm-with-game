@@ -42,8 +42,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
               ),
               body: Center(
                 child: Container(
-                  clipBehavior: Clip.hardEdge,
-                    padding: EdgeInsets.all(14.0),
+                    padding: EdgeInsets.only(right: 10.0, left: 10,),
                     width: MediaQuery.of(context).size.width * 0.9,
                   decoration: BoxDecoration(
                       color: AppColor.appBackgroundColor,
@@ -56,7 +55,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                         children: <Widget>[
                           RichText(
                             text:  TextSpan(
-                              text: '',
+                              text: '\n',
                               style: AppFont.getRoboto14Style(),
                               children: <TextSpan>[
                                  getTextSpanForBold("POLÍTICA DE PRIVACIDAD - A&L Software \n \n"),
@@ -95,10 +94,8 @@ La Política de Privacidad de"""),
                                 getTextSpanForNormal("no se extiende a nada inherente en la operación de otras apps o sitios web, por lo tanto más lejos del control de A&L Software no se aplicará de ninguna manera contraria a la ley o los reglamentos del gobierno. \n\n"),
                                 getTextSpanForBold("Niños \n\n"),
                                 getTextSpanForNormal("""En cumplimiento del Acta Federal de 1998 para la Privacidad On-line y la Protección de Niños (COPPA), no pediremos conscientemente información personal de ninguna persona menor a trece (13) años sin el consentimiento de sus padres. Cualquier persona que nos proporciona este tipo de información representa que tiene 13 o más años de edad.
-                                
-                                
-                                """),
-                                getTextSpanForBold("Control de su información personal \n"),
+\n\n"""),
+                                getTextSpanForBold("Control de su información personal \n\n"),
                                 getTextSpanForNormal("En cualquier momento usted puede restringir la recopilación o el uso de la información personal que es proporcionada a A&L Software Cada vez que se le solicite rellenar un formulario, como el de alta de usuario, puede marcar o desmarcar la opción de recibir información por correo electrónico. En caso de que haya marcado la opción de recibir nuestro boletín o publicidad usted puede cancelarla en cualquier momento. Esta empresa no venderá, cederá ni distribuirá la información personal que es recopilada sin su consentimiento, salvo que sea requerido por un juez con una orden judicial. A&L Software Se reserva el derecho de cambiar los términos de la presente Política de Privacidad en cualquier momento.")
 
 
