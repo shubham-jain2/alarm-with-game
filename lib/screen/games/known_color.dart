@@ -46,7 +46,7 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                                   AppFont.getCircular20Style(color: Colors.white),
                             ),
                             Text(
-                              "The color written is the color painted?",
+                              "El color escrito es el color pintado??",
                               style: AppFont.getRoboto14Style(color: Colors.white),
                             ),
                           ],

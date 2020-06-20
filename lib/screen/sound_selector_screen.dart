@@ -37,7 +37,7 @@ class _SoundSelectorScreenState extends State<SoundSelectorScreen> {
                 decoration: BoxDecoration(gradient: getLinerGradient(model)),
                 child: Column(children: [
                   AppBar(
-                    title: Text("Sound", style: AppFont.getCircular20Style()),
+                    title: Text("Sonido", style: AppFont.getCircular20Style()),
                     centerTitle: true,
                     backgroundColor: Colors.transparent,
                     elevation: 0.0,
@@ -55,7 +55,7 @@ class _SoundSelectorScreenState extends State<SoundSelectorScreen> {
                             itemBuilder: (context, index) {
                               if (index == 0) {
                                 return Text(
-                                  "Device Sounds",
+                                  "Sonido Elegido",
                                   style: AppFont.getRoboto14Style(
                                       color: AppColor.primaryColor,
                                       isBold: true),

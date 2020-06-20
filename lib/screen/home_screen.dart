@@ -364,7 +364,7 @@ Widget getAppBar(BuildContext context,
                   height: 30,
                   width: 60,
                   child: Text(
-                    "Save",
+                    "Guardar",
                     style: AppFont.getRoboto12Style(color: Colors.white),
                   ),
                   decoration: BoxDecoration(

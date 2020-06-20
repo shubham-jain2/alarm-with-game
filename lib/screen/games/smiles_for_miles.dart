@@ -98,7 +98,7 @@ Future.delayed(Duration(milliseconds: 1000)).then((value) {
                         style: AppFont.getCircular20Style(color: Colors.white),
                       ),
                       Text(
-                        "Touch only the smiling faces",
+                        "Toca solo las caras sonrientes",
                         style: AppFont.getRoboto14Style(color: Colors.white),
                       ),
                     ],

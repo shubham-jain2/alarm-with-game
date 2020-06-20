@@ -49,7 +49,7 @@ class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
                     style: AppFont.getCircular20Style(color: Colors.white),
                   ),
                   Text(
-                    "Sort the objects correctly to the right or left",
+                    "Ordena los objetos a la derecha o a la \n izquierda",
                     style: AppFont.getRoboto12Style(color: Colors.white),
                   ),
                   SizedBox(

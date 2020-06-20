@@ -9,7 +9,7 @@ import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const weekDays = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sa", "Do"];
 
 class AlarmProvider extends ChangeNotifier {
   List<AlarmEntity> _savedAlarms;
@@ -115,7 +115,7 @@ class AlarmProvider extends ChangeNotifier {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text("Save"),
+            title: Text("Guardar"),
             content: Text("Do you really want to save this?"),
             actions: <Widget>[
               FlatButton(

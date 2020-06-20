@@ -76,7 +76,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
 
-  final weekDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  final weekDays = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
 
@@ -200,7 +200,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                                   borderSide: BorderSide(color: Colors.white),
                                   color: Colors.white,
                                   child: Text(
-                                    "Cancel",
+                                    "Cancelar",
                                     style: AppFont.getCircular16Style(
                                         color: Colors.white),
                                   ),
@@ -225,7 +225,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                                           BorderRadius.circular(14.0)),
                                   color: Colors.white,
                                   child: Text(
-                                    "Continue",
+                                    "Continuar",
                                     style: AppFont.getCircular16Style(),
                                   ),
                                   onPressed: () => _continue(value),

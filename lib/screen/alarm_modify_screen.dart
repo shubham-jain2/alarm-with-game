@@ -52,13 +52,13 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                           padding: const EdgeInsets.only(
                               top: 10.0, right: 10.0, bottom: 10.0),
                           child: SizedBox(
-                            width: 80,
+                            width: 100,
                             child: RaisedButton(
                               elevation: 0.0,
                               onPressed: () => save(provider, context),
                               color: AppColor.primaryColor,
                               child: Text(
-                                "Save",
+                                "Guardar",
                                 style: TextStyle(color: Colors.white),
                               ),
                               shape: RoundedRectangleBorder(
@@ -170,7 +170,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
           },
           controller: _alarmTitleController,
           decoration: InputDecoration(
-            hintText: " Title",
+            hintText: " Titulo",
             hintStyle: AppFont.getRoboto14Style(color: AppColor.appGreyColor),
             enabledBorder: UnderlineInputBorder(
               borderSide: BorderSide(color: Colors.transparent),
@@ -200,7 +200,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                 alignment: Alignment.center,
                 height: 50,
                 child: Text(
-                  "Reminder",
+                  "Recordatorio",
                   style: AppFont.getCircular16Style(
                       color: !_currentAlarm.isReminder
                           ? AppColor.appBlackColor
@@ -228,7 +228,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                 alignment: Alignment.center,
                 height: 50,
                 child: Text(
-                  "Wake Up",
+                  "Despertador",
                   style: AppFont.getCircular16Style(
                       color: _currentAlarm.isReminder
                           ? AppColor.appBlackColor
@@ -284,7 +284,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
           Text(
-            "Repeat",
+            "Repetir",
             style: AppFont.getCircular18Style(),
           ),
           Row(
@@ -305,7 +305,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
           Padding(
             padding: EdgeInsets.only(bottom: 16.0),
             child: Text(
-              "Sound",
+              "Sonido",
               style: AppFont.getCircular18Style(),
             ),
           ),
@@ -328,7 +328,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
               },
               title: Text(
                 _currentAlarm.soundName == null
-                    ? "Select"
+                    ? "Elegir"
                     : _currentAlarm.soundName,
                 style: AppFont.getRoboto14Style(
                     color: _currentAlarm.soundName == null
@@ -354,7 +354,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 16.0),
             child: Text(
-              "Games",
+              "Juengo",
               style: AppFont.getCircular18Style(),
             ),
           ),
@@ -362,7 +362,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
             child: ListTile(
               title: Text(
                 _currentAlarm.gameName == null
-                    ? "Select"
+                    ? "Elegir"
                     : _currentAlarm.gameName,
                 style: _currentAlarm.gameName == null
                     ? AppFont.getRoboto14Style(color: AppColor.appGreyColor)

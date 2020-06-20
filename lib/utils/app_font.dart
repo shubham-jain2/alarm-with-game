@@ -26,11 +26,12 @@ class AppFont {
         color: color ?? AppColor.appBlackColor);
   }
 
-  static getCircular20Style({Color color}) {
+  static getCircular20Style({Color color, isBold = false}) {
     return TextStyle(
         fontFamily: "Circular",
         fontSize: 20.0,
-        color: color ?? AppColor.appBlackColor);
+        color: color ?? AppColor.appBlackColor,
+        fontWeight: isBold ? FontWeight.bold : FontWeight.normal);
   }
 
   static getCircular18Style({Color color, bool isBold = false}) {

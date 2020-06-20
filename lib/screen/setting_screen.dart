@@ -33,8 +33,8 @@ class SettingScreen extends StatelessWidget {
            shrinkWrap: true,
            children: <Widget>[
              ListTile (
-               title: Text("Alarms", style: AppFont.getCircular18Style(),),
-               subtitle: Text("Allow alarms in Do not Disturb mode", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
+               title: Text("Alarmas", style: AppFont.getCircular18Style(),),
+               subtitle: Text("Permitir alarmas en modo no molestar", style: AppFont.getRoboto14Style(color: AppColor.appGreyColor),),
                trailing: Checkbox(
                  activeColor: AppColor.primaryColor,
                  value: model.isDndOn,
@@ -43,8 +43,8 @@ class SettingScreen extends StatelessWidget {
 
              ),
              ListTile (
-               title: Text("Overlay", style: AppFont.getCircular18Style(),),
-               subtitle: Text("Show upon other apps", style: ThemeHelper.body1Style(context).copyWith(color: AppColor.appGreyColor)),
+               //title: Text("Overlay", style: AppFont.getCircular18Style(),),
+               title: Text("Mostrar Encima de Otras Apps", style: AppFont.getCircular18Style()),
                trailing: Checkbox(
                  activeColor: AppColor.primaryColor,
                  value: SettingProvider.isOverlay,
@@ -53,7 +53,7 @@ class SettingScreen extends StatelessWidget {
 
              ),
              ListTile (
-               title: Text("Weekend Streak", style: AppFont.getCircular18Style(),),
+               title: Text("Racha de fin de semana", style: AppFont.getCircular18Style(),),
                trailing: Checkbox(
                  activeColor: AppColor.primaryColor,
                  focusColor: AppColor.appGreyColor,
@@ -63,7 +63,7 @@ class SettingScreen extends StatelessWidget {
 
              ),
              ListTile (
-               title: Text("Colorful Theme", style: AppFont.getCircular18Style(),),
+               title: Text("Tema Colorido", style: AppFont.getCircular18Style(),),
 
                trailing: Checkbox(
                  activeColor: AppColor.primaryColor,
@@ -73,21 +73,21 @@ class SettingScreen extends StatelessWidget {
 
              ),
              ListTile (
-                 title: Text("Privacy Policy", style: AppFont.getCircular18Style(),),
+                 title: Text("Política de privacidad", style: AppFont.getCircular18Style(),),
                onTap: () =>  Navigator.push(
                  context,
                  MaterialPageRoute(builder: (context) => PrivacyPolicyScreen()),
                ),
              ),
              ListTile (
-               title: Text("Copyright License", style: AppFont.getCircular18Style(),),
+               title: Text("Licencia de Copyright", style: AppFont.getCircular18Style(),),
                onTap: () =>  Navigator.push(
                  context,
                  MaterialPageRoute(builder: (context) => CopyrightScreen()),
                ),
              ),
              ListTile (
-               title:  Text("Contact Us", style: AppFont.getCircular18Style(),),
+               title:  Text("Contactanos", style: AppFont.getCircular18Style(),),
                subtitle: Text(_supportEmail, style: AppFont.getRoboto14Style(color: AppColor.appGreyColor)),
                onTap: () async {
                  final url = "mailto:$_supportEmail";

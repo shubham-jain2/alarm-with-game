@@ -208,7 +208,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
                       ),
                       Center(
                         child: Text(
-                          "Memorize the position of the \n dangerous zones",
+                          "Memoriza el camino correcto",
                           textAlign: TextAlign.center,
                           style: AppFont.getRoboto14Style(color: Colors.white),
                         ),

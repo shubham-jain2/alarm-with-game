@@ -11,21 +11,21 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
 final allMonths = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December"
+  "Enero",
+  "Febrero",
+  "Marzo",
+  "Abril",
+  "Mayo",
+  "Junio",
+  "Julio",
+  "Agosto",
+  "Septiembre",
+  "Octubre",
+  "Noviembre",
+  "Diciembre"
 ];
 
-final weekInitals = ["M", "T", "W", "T", "F", "S", "S"];
+final weekInitals = ["L", "M", "M", "J", "V", "S", "D"];
 
 class StatsScreen extends StatefulWidget {
   @override
@@ -115,11 +115,11 @@ class _StatsScreenState extends State<StatsScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         Text(
-                          "${provider.crowns} ${provider.crowns > 1 ? "Crowns" : "Crown"}",
+                          "${provider.crowns} ${provider.crowns > 1 ? "Coronas" : "Corona"}",
                           style: AppFont.getCircular18Style(),
                         ),
                         Text(
-                          "Wake up on time everyday of the week to earn crowns!!",
+                          "Despierta a tiempo todos los dias de la semana para ganar coronas!!",
                           style: AppFont.getRoboto14Style(
                               color: AppColor.appGreyColor),
                         )
@@ -190,11 +190,11 @@ class _StatsScreenState extends State<StatsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
                     Text(
-                      "Streak",
+                      "Racha",
                       style: AppFont.getCircular18Style(),
                     ),
                     Text(
-                      "Wake up early every day to not loose \n your streak!!",
+                      "Despierta temprano todo los dias para noperder tu racha!!",
                       style: AppFont.getRoboto14Style(
                           color: AppColor.appGreyColor),
                       textAlign: TextAlign.center,

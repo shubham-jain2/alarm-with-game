@@ -79,7 +79,7 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                 child: Column(
                   children: <Widget>[
                     AppBar(
-                      title: Text("Game", style: AppFont.getCircular20Style()),
+                      title: Text("Juego", style: AppFont.getCircular20Style()),
                       centerTitle: true,
                       backgroundColor: Colors.transparent,
                       elevation: 0.0,

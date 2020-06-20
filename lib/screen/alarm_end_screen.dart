@@ -104,7 +104,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                     Column(
                       children: <Widget>[
                         Text(
-                          "We need to eat",
+                          "Necesitamos comer...",
                           style:
                               AppFont.getCircular18Style(color: Colors.white),
                         ),
@@ -112,7 +112,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                           height: 6,
                         ),
                         Text(
-                          "Ads help us develop and support app",
+                          "Los anuncios nos ayundan a desarrollar y respaldar \n la application",
                           style: AppFont.getRoboto14Style(color: Colors.white),
                         ),
                         SizedBox(
@@ -135,7 +135,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                                 borderRadius: BorderRadius.circular(14.0)),
                             color: Colors.white,
                             child: Text(
-                              "Close",
+                              "Cerrar",
                               style: AppFont.getCircular16Style(),
                             ),
                             onPressed: () => _continue(context: context),
