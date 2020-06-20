@@ -35,7 +35,6 @@ class StatsScreen extends StatefulWidget {
 }
 
 class _StatsScreenState extends State<StatsScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -46,6 +45,7 @@ class _StatsScreenState extends State<StatsScreen> {
       return Future.value("ok");
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<StatsProvider>(
@@ -56,13 +56,14 @@ class _StatsScreenState extends State<StatsScreen> {
         value.notifyFormNow = true;
 
         return Consumer<SettingProvider>(
-          builder: (BuildContext context, SettingProvider settingProvider, Widget child) {
+          builder: (BuildContext context, SettingProvider settingProvider,
+              Widget child) {
             return Scaffold(
               backgroundColor: Colors.transparent,
               body: Stack(
                 children: <Widget>[
                   Padding(
-                    padding: const EdgeInsets.only(top:100.0),
+                    padding: const EdgeInsets.only(top: 100.0),
                     child: ListView(
                       children: <Widget>[
                         SizedBox(
@@ -80,9 +81,7 @@ class _StatsScreenState extends State<StatsScreen> {
                 ],
               ),
             );
-
           },
-
         );
       },
     );
@@ -90,14 +89,14 @@ class _StatsScreenState extends State<StatsScreen> {
 
   Widget _getCrown(BuildContext context, StatsProvider provider) {
     return Container(
-      decoration: BoxDecoration(
-        boxShadow: [
-           BoxShadow(
-            color: AppColor.appDisable2Color.withOpacity(0.3),
-            blurRadius: 5.0,
-          ),
-        ],
-      ),
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: AppColor.appDisable2Color.withOpacity(0.3),
+              blurRadius: 5.0,
+            ),
+          ],
+        ),
         height: MediaQuery.of(context).size.height * 0.2,
         padding: EdgeInsets.only(left: 20.0, right: 20.0),
         child: Card(
@@ -165,7 +164,10 @@ class _StatsScreenState extends State<StatsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     IconButton(
-                      icon: Icon(Icons.arrow_back_ios, color: AppColor.appGreyColor,),
+                      icon: Icon(
+                        Icons.arrow_back_ios,
+                        color: AppColor.appGreyColor,
+                      ),
                       onPressed: () => provider.changeWeekToPrevious(true),
                     ),
                     Text(
@@ -173,7 +175,10 @@ class _StatsScreenState extends State<StatsScreen> {
                       style: AppFont.getCircular18Style(),
                     ),
                     IconButton(
-                      icon: Icon(Icons.arrow_forward_ios, color: AppColor.appGreyColor,),
+                      icon: Icon(
+                        Icons.arrow_forward_ios,
+                        color: AppColor.appGreyColor,
+                      ),
                       onPressed: () => provider.changeWeekToPrevious(false),
                     )
                   ],
@@ -183,12 +188,18 @@ class _StatsScreenState extends State<StatsScreen> {
                 ),
                 Container(
                   alignment: Alignment.centerRight,
-                padding: EdgeInsets.only(left: 33),
-                width: MediaQuery.of(context).size.width * 0.67,
+                  padding: EdgeInsets.only(left: 33),
+                  width: MediaQuery.of(context).size.width * 0.67,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.end,
-                    children: weekInitals.map((e) => Text(e, style: AppFont.getRoboto12Style(color: AppColor.appGreyColor),)).toList(),
+                    children: weekInitals
+                        .map((e) => Text(
+                              e,
+                              style: AppFont.getRoboto12Style(
+                                  color: AppColor.appGreyColor),
+                            ))
+                        .toList(),
                   ),
                 ),
                 SizedBox(
@@ -220,14 +231,12 @@ class _StatsScreenState extends State<StatsScreen> {
       ),
     );
   }
-
 }
 
 class BarChartSample1 extends StatelessWidget {
   final Color barBackgroundColor = AppColor.primaryColor.withOpacity(0.2);
   final Duration animDuration = const Duration(milliseconds: 250);
   final StatsProvider provider;
-
 
   BarChartSample1(this.provider);
 
@@ -272,7 +281,7 @@ class BarChartSample1 extends StatelessWidget {
           showTitles: true,
           textStyle: AppFont.getRoboto12Style(color: AppColor.appGreyColor),
           margin: 16,
-          interval: max(getValue(provider.dateWiseCrown.reduce(max)), 5) / 5 ,
+          interval: max(getValue(provider.dateWiseCrown.reduce(max)), 5) / 5,
           getTitles: (double value) {
             if (value == 0.0) {
               return "";
@@ -287,7 +296,7 @@ class BarChartSample1 extends StatelessWidget {
           margin: 16,
           getTitles: (double value) {
             final index = value.toInt();
-            return '${provider.currentWeekDate[index].day}'.padLeft(2,"0");
+            return '${provider.currentWeekDate[index].day}'.padLeft(2, "0");
           },
         ),
         topTitles: SideTitles(
@@ -307,13 +316,12 @@ class BarChartSample1 extends StatelessWidget {
     );
   }
 
-  bool detectEmpty(StatsProvider provider){
+  bool detectEmpty(StatsProvider provider) {
     bool items = true;
     provider.dateWiseCrown.forEach((element) {
-      if (element != 0){
+      if (element != 0) {
         items = false;
       }
-
     });
     return items;
   }
@@ -323,7 +331,5 @@ class BarChartSample1 extends StatelessWidget {
       return item;
     }
     return (item + (5 - (item % 5).toInt()));
-
   }
-
 }

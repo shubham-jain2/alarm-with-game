@@ -62,7 +62,6 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
     FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId);
     myBanner = buildBannerAd()..load();
     bigbanner = buildLargeBannerAd()..load();
-
   }
 
   @override
@@ -83,7 +82,8 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
             child: Container(
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(AppPreferenceUtil().readString(PreferenceKeys.alarmBackground)),
+                  image: AssetImage(AppPreferenceUtil()
+                      .readString(PreferenceKeys.alarmBackground)),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -118,7 +118,6 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                         SizedBox(
                           height: 6,
                         ),
-
                         Container(
                           height: 300,
                           width: 300,
@@ -147,7 +146,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                         Container(
                           height: 60,
                           width: double.maxFinite,
-                         // color: Colors.white.withOpacity(0.75),
+                          // color: Colors.white.withOpacity(0.75),
                           child: Container(),
                         ),
                       ],
@@ -163,8 +162,6 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
   }
 
   void _continue({BuildContext context}) {
-
-
     SystemNavigator.pop(animated: true);
   }
 }

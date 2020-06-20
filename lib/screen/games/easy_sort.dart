@@ -1,16 +1,12 @@
 import 'dart:math';
 
-import 'package:behend/provider/game/easy_sort_provider.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
-import 'package:behend/utils/game_mixins.dart';
-import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tindercard/flutter_tindercard.dart';
-import 'package:provider/provider.dart';
-import 'package:vibration/vibration.dart';
 
 class EasySortScreen extends StatefulWidget {
   @override
@@ -65,7 +61,6 @@ class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
           child: Container(
             padding: EdgeInsets.all(20),
             child: Column(
-
               children: <Widget>[
                 Text(
                   "$_currentScore",

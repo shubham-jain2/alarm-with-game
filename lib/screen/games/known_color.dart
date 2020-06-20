@@ -1,8 +1,8 @@
 import 'package:behend/provider/game/known_color_provider.dart';
-import 'package:behend/utils/game_mixins.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tindercard/flutter_tindercard.dart';
 import 'package:provider/provider.dart';
@@ -17,16 +17,14 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
       child: Consumer<KnownColorProvider>(
         builder:
             (BuildContext context, KnownColorProvider value, Widget child) {
-          if (!value.isShuffled){
+          if (!value.isShuffled) {
             value.initGame();
           }
           return Container(
             decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(AppImages.knownColorbg),
-                    fit: BoxFit.fill
-              )
-            ),
+                image: DecorationImage(
+                    image: AssetImage(AppImages.knownColorbg),
+                    fit: BoxFit.fill)),
             child: Scaffold(
               backgroundColor: Colors.transparent,
               appBar: PreferredSize(
@@ -42,18 +40,20 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                           children: <Widget>[
                             Text(
                               "Known color",
-                              style:
-                                  AppFont.getCircular20Style(color: Colors.white),
+                              style: AppFont.getCircular20Style(
+                                  color: Colors.white),
                             ),
                             Text(
                               "El color escrito es el color pintado??",
-                              style: AppFont.getRoboto14Style(color: Colors.white),
+                              style:
+                                  AppFont.getRoboto14Style(color: Colors.white),
                             ),
                           ],
                         ),
                         Text(
                           value.currentScore.toString(),
-                          style: AppFont.getCircular26Style(color: Colors.white),
+                          style:
+                              AppFont.getCircular26Style(color: Colors.white),
                         )
                       ],
                     ),
@@ -99,9 +99,7 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                                 value.getItem(index).name,
                                 style: AppFont.getCircular40Style(
                                     color: value.getItem(index).color,
-                                isBold: true
-                                ),
-
+                                    isBold: true),
                               )));
                         },
                         cardController: _controller,
@@ -110,7 +108,10 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                         swipeCompleteCallback:
                             (CardSwipeOrientation orientation, int index) {
                           value.userSelected(
-                              orientation == CardSwipeOrientation.LEFT, index, context);
+                              orientation == CardSwipeOrientation.LEFT,
+                              index,
+                              context);
+
                           /// Get orientation & index of swiped card!
                         },
                       ),
@@ -120,7 +121,7 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                     height: 60,
                   ),
                   Row(
-                   mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       GestureDetector(
                         onTap: () => _controller.triggerRight(),
@@ -145,7 +146,9 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                           ),
                         ),
                       ),
-                      SizedBox(width: 30,),
+                      SizedBox(
+                        width: 30,
+                      ),
                       GestureDetector(
                         onTap: () => _controller.triggerLeft(),
                         child: Container(

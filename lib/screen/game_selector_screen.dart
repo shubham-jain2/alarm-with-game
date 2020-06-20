@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/games/easy_sort.dart';
@@ -16,7 +14,6 @@ import 'package:provider/provider.dart';
 
 class GameSelectorScreen extends StatefulWidget {
   final selectedGameName, selectedGameType;
-
 
   const GameSelectorScreen(
       {Key key, this.selectedGameName = "", this.selectedGameType = -1})
@@ -43,8 +40,12 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
     "The color written is the color painted?",
     "Play random game everyday"
   ];
-  final games = [SearchPathScreen(), EasySortScreen(), SmilesForMiles(), KnownColorScreen()];
-
+  final games = [
+    SearchPathScreen(),
+    EasySortScreen(),
+    SmilesForMiles(),
+    KnownColorScreen()
+  ];
 
   final List<String> _images = [
     AppIcons.memory_path,
@@ -88,10 +89,7 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                     Expanded(
                       child: Container(
                         height: MediaQuery.of(context).size.height,
-                        width: MediaQuery
-                            .of(context)
-                            .size
-                            .width * 0.9,
+                        width: MediaQuery.of(context).size.width * 0.9,
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(14.0),
                             color: AppColor.appBackgroundColor),
@@ -127,15 +125,17 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                                     _selectedGameType = position;
                                     _selectedGameName = _titles[position];
                                   });
-                                  Navigator.of(context).pop(
-                                      [_selectedGameType.toString(), _selectedGameName]);
+                                  Navigator.of(context).pop([
+                                    _selectedGameType.toString(),
+                                    _selectedGameName
+                                  ]);
                                 },
                                 trailing: _selectedGameType == position &&
-                                    (_selectedGameName ?? "").isNotEmpty
+                                        (_selectedGameName ?? "").isNotEmpty
                                     ? Icon(Icons.check)
                                     : Container(
-                                  width: 1,
-                                ),
+                                        width: 1,
+                                      ),
                               );
                             }),
                       ),

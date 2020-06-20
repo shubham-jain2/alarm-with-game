@@ -1,10 +1,7 @@
-import 'dart:math';
-
 import 'package:behend/screen/alarm_end_screen.dart';
-import 'package:behend/utils/game_mixins.dart';
-import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/material.dart';
 
 class SmilesForMiles extends StatefulWidget {
@@ -33,39 +30,35 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
   List<String> _guessFaces = [];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
-  int _gameState = 0 ; //0 idle, 1 inProgress
+  int _gameState = 0; //0 idle, 1 inProgress
 
   void createFaces({bool byAdd}) {
-    if (byAdd != null){
+    if (byAdd != null) {
       _gameState = 1;
     }
 
-Future.delayed(Duration(milliseconds: 1000)).then((value) {
-  setState(() {
-    if (byAdd != null) {
-      if (byAdd) {
-        _currentScore += 1;
-        _addedCard += 1;
-
-      }else{
-        _currentScore -= 1;
-
-      }
-    }
-    happyFace.shuffle();
-    sadFace.shuffle();
-    List<String> happy = []..addAll(happyFace);
-    happy.removeLast();
-    List<String> sad = []..addAll(sadFace);
-    sad.removeLast();
-    _guessFaces.clear();
-    _gamesImages = happy + sad;
-    _gamesImages.shuffle();
-    _gameState = 0;
-  });
-});
-
-
+    Future.delayed(Duration(milliseconds: 1000)).then((value) {
+      setState(() {
+        if (byAdd != null) {
+          if (byAdd) {
+            _currentScore += 1;
+            _addedCard += 1;
+          } else {
+            _currentScore -= 1;
+          }
+        }
+        happyFace.shuffle();
+        sadFace.shuffle();
+        List<String> happy = []..addAll(happyFace);
+        happy.removeLast();
+        List<String> sad = []..addAll(sadFace);
+        sad.removeLast();
+        _guessFaces.clear();
+        _gamesImages = happy + sad;
+        _gamesImages.shuffle();
+        _gameState = 0;
+      });
+    });
   }
 
   @override
@@ -81,16 +74,13 @@ Future.delayed(Duration(milliseconds: 1000)).then((value) {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: PreferredSize(
-          preferredSize:
-              Size.fromHeight(120),
+          preferredSize: Size.fromHeight(120),
           child: SafeArea(
             child: Padding(
-              padding:  EdgeInsets.only(top: 20.0),
+              padding: EdgeInsets.only(top: 20.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-
-
                   Column(
                     children: <Widget>[
                       Text(
@@ -103,7 +93,6 @@ Future.delayed(Duration(milliseconds: 1000)).then((value) {
                       ),
                     ],
                   ),
-
                 ],
               ),
             ),
@@ -132,13 +121,14 @@ Future.delayed(Duration(milliseconds: 1000)).then((value) {
                   children: _gamesImages
                       .map((e) => GestureDetector(
                           onTap: () {
-                            if (_gameState == 1) {return; }
+                            if (_gameState == 1) {
+                              return;
+                            }
                             setState(() {
                               if (this.happyFace.contains(e)) {
                                 if (_guessFaces.contains(e)) {
                                   _guessFaces.remove(e);
                                 } else {
-
                                   this._guessFaces.add(e);
                                 }
                                 if (_guessFaces.length == 3) {
