@@ -189,45 +189,56 @@ class SettingIconState extends AppScreenState<SettingIcon> {
       builder: (BuildContext context, BoxConstraints constraints) {
         return Showcase.withWidget(
           animationDuration: Duration(milliseconds: 700),
+          disableAnimation: true,
           key: stettingSCKey,
           height: 100,
           width: /*(MediaQuery.of(context).size.width / 1.6)*/ constraints
                   .maxWidth /
-              0.59,
+              0.54,
           overlayColor: Colors.transparent,
           overlayOpacity: 0.0,
-          container: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    color: AppColor.showCaseBackgroundColor,
-                    borderRadius: BorderRadius.all(Radius.circular(10.0))),
-                child: Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: Text(
-                      AppStrings.settingMessage,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: AppColor.showTextColor,
-                          fontSize: 14.0,
-                          fontFamily: "Circular",
-                          fontWeight: FontWeight.bold),
-                    )),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(right: 25.0),
-                child: Transform.rotate(
-                  angle: 90 * pi / 90,
-                  child: Image.asset(
-                    AppIcons.arrowDropUpBlack,
-                    color: AppColor.showCaseBackgroundColor,
-                    scale: 1.9,
+          container: Container(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Container(
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                      color: AppColor.showCaseBackgroundColor,
+                      borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.9),
+                          spreadRadius: 1,
+                          blurRadius: 1,
+                          offset: Offset(2, 3), // changes position of shadow
+                        ),
+                      ]),
+                  child: Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: Text(
+                        AppStrings.settingMessage,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: AppColor.showTextColor,
+                            fontSize: 14.0,
+                            fontFamily: "Circular",
+                            fontWeight: FontWeight.bold),
+                      )),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 25.0),
+                  child: Transform.rotate(
+                    angle: 90 * pi / 90,
+                    child: Image.asset(
+                      AppIcons.arrowDropUpBlack,
+                      color: AppColor.showCaseBackgroundColor,
+                      scale: 1.9,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           /*shapeBorder: ,
                     showcaseBackgroundColor:,
@@ -274,11 +285,13 @@ class StatsIconState extends AppScreenState<StatsIcon> {
           child: Center(
             child: Showcase.withWidget(
               animationDuration: Duration(milliseconds: 700),
+              disableAnimation: true,
               key: statsSCKey,
               height: 100,
-              width: MediaQuery.of(context)
-                  .size
-                  .width /*(MediaQuery.of(context).size.width / 3) + 10*/ /**/ /*(constraints.maxWidth - constraints.minWidth) + 8*/ /*130*/,
+              width: /*(MediaQuery.of(context).size.width / 3) + 10*/ /**/ (constraints
+                          .maxWidth -
+                      constraints.minWidth) +
+                  16 /*130*/,
               overlayColor: Colors.transparent,
               overlayOpacity: 0.0,
               container: Center(
@@ -290,9 +303,17 @@ class StatsIconState extends AppScreenState<StatsIcon> {
                       decoration: BoxDecoration(
                           color: AppColor.showCaseBackgroundColor,
                           borderRadius:
-                              BorderRadius.all(Radius.circular(10.0))),
+                              BorderRadius.all(Radius.circular(14.0)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.grey.withOpacity(0.9),
+                              spreadRadius: 1,
+                              blurRadius: 1,
+                              offset: Offset(2, 3), // changes position of shadow
+                            ),
+                          ]),
                       child: Padding(
-                          padding: const EdgeInsets.all(10.0),
+                          padding: const EdgeInsets.all(15.0),
                           child: Text(
                             AppStrings.statsMessage,
                             textAlign: TextAlign.center,
