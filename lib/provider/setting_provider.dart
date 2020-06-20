@@ -1,10 +1,10 @@
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_dnd/flutter_dnd.dart';
 import 'package:package_info/package_info.dart';
 
 class SettingProvider extends ChangeNotifier {
-  bool _isDndOn = AppPreferenceUtil().readBool(PreferenceKeys.offDND);
   bool _weekendStreakActivated =
       AppPreferenceUtil().readBool(PreferenceKeys.weekendStreak);
   bool _activateColorfulTheme =
@@ -12,15 +12,38 @@ class SettingProvider extends ChangeNotifier {
   String appName = "";
   String version = "";
 
+  SettingProvider() {
+    checkSystemDnd();
+  }
+
   static bool get isOverlay =>
       AppPreferenceUtil().readBool(PreferenceKeys.overlay);
 
-  bool get isDndOn => _isDndOn;
+  bool get isDndOn => AppPreferenceUtil().readBool(PreferenceKeys.offDND);
 
   void setDnd(bool value) {
-    _isDndOn = value;
     AppPreferenceUtil().writeBool(PreferenceKeys.offDND, value);
+    checkSystemDnd(attemptPermission: true);
     notifyListeners();
+  }
+
+  Future<void> checkSystemDnd(
+      {bool attemptPermission = false, bool resetPreference = false}) async {
+    //TODO remove this return
+    return;
+    if (isDndOn) {
+      if (await FlutterDnd.isNotificationPolicyAccessGranted) {
+        await FlutterDnd.setInterruptionFilter(
+            FlutterDnd.INTERRUPTION_FILTER_ALARMS);
+      } else {
+        if (resetPreference) {
+          AppPreferenceUtil().writeBool(PreferenceKeys.offDND, false);
+//          notifyListeners();
+        }
+        //TODO should show a dialog explaining how to enable
+        if (attemptPermission) FlutterDnd.gotoPolicySettings();
+      }
+    } else {}
   }
 
 //  bool get isOverlay => _isOverlay;

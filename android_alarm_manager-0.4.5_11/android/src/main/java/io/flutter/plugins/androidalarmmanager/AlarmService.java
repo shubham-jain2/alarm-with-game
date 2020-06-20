@@ -222,6 +222,8 @@ public class AlarmService extends JobIntentService {
         for (int i = 0; i < requestCodes.size(); i++) {
             result.add(isAlarmScheduled(context, requestCodes.get(i)));
         }
+        Log.i(TAG, "scheduled check: " + requestCodes + " status: " + result);
+
         return result;
     }
 
@@ -301,9 +303,11 @@ public class AlarmService extends JobIntentService {
         PendingIntent existingIntent =
                 PendingIntent.getBroadcast(context, requestCode, alarm, PendingIntent.FLAG_NO_CREATE);
         if (existingIntent == null) {
-            Log.i(TAG, "cancel: broadcast receiver not found");
+            Log.i(TAG, "cancel: failed, not found for id " + requestCode);
             return;
         }
+        Log.i(TAG, "cancel: successful for id " + requestCode);
+
         AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         manager.cancel(existingIntent);
     }
@@ -465,7 +469,7 @@ public class AlarmService extends JobIntentService {
     }
 
     private void showAlarmNotification(int alarmId, String title, String sound, boolean withFullScreen) {
-        Log.d("asdf","showAlarmNotification "+alarmId+" "+title+" "+sound+" "+withFullScreen);
+        Log.d("asdf", "showAlarmNotification " + alarmId + " " + title + " " + sound + " " + withFullScreen);
         String channelId = alarmId + "";
         NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -474,7 +478,7 @@ public class AlarmService extends JobIntentService {
         }
         PendingIntent continueIntent = PendingIntent.getActivity(this
                 , alarmId, getActivityIntent(this, alarmId, sound)
-                ,  FLAG_UPDATE_CURRENT);
+                , FLAG_UPDATE_CURRENT);
         PendingIntent cancelIntent = PendingIntent.getService(this
                 , alarmId, getServiceIntent(this, alarmId), FLAG_UPDATE_CURRENT);
 
