@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:behend/get_app_bar.dart';
+import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
@@ -53,24 +55,34 @@ class _StatsScreenState extends State<StatsScreen> {
         }
         value.notifyFormNow = true;
 
-        return Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar:  PreferredSize(
-            preferredSize: Size.fromHeight(100),
-            child: Image.asset(AppImages.logo),
-          ),
-          body: ListView(
-            children: <Widget>[
-              SizedBox(
-                height: 10.0,
+        return Consumer<SettingProvider>(
+          builder: (BuildContext context, SettingProvider settingProvider, Widget child) {
+            return Scaffold(
+              backgroundColor: Colors.transparent,
+              body: Stack(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top:100.0),
+                    child: ListView(
+                      children: <Widget>[
+                        SizedBox(
+                          height: 10.0,
+                        ),
+                        _getCrown(context, value),
+                        SizedBox(
+                          height: 10.0,
+                        ),
+                        _getGraph(context, value)
+                      ],
+                    ),
+                  ),
+                  getAppBar(context, settingProvider)
+                ],
               ),
-              _getCrown(context, value),
-              SizedBox(
-                height: 10.0,
-              ),
-              _getGraph(context, value)
-            ],
-          ),
+            );
+
+          },
+
         );
       },
     );

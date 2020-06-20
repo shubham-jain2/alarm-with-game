@@ -1,5 +1,7 @@
 import 'package:behend/entity/alarm_entity.dart';
+import 'package:behend/get_app_bar.dart';
 import 'package:behend/provider/alarm_provider.dart';
+import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/alarm_modify_screen.dart';
 import 'package:behend/screen/base/app_screen_state.dart';
 import 'package:behend/utils/app_color.dart';
@@ -87,130 +89,144 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
 
   @override
   Widget build(BuildContext context) {
-
-  //  updateScoreCard(hasAdd: true);
+    //  updateScoreCard(hasAdd: true);
     return Consumer<AlarmProvider>(
       builder: (context, provider, child) {
         alarms.clear();
         if (provider.getsavedAlarms() != null) {
           alarms.addAll(provider.getsavedAlarms());
         }
-        return Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: PreferredSize(
-            preferredSize: Size.fromHeight(100),
-            child: Showcase.withWidget(
-              animationDuration: Duration(milliseconds: 700),
-              key: configureAlarmSCKey,
-              height: 100,
-              width: MediaQuery.of(context).size.width / 2 -
-                  defaultToolAdjustValue,
-              overlayColor: null,
-              container: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    AppIcons.arrowDropUpBlack,
-                    color: AppColor.showCaseBackgroundColor,
-                    scale: 1.7,
-                  ),
-                  Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: AppColor.showCaseBackgroundColor,
-                        borderRadius: BorderRadius.all(Radius.circular(10.0))),
-                    child: Padding(
-                        padding: const EdgeInsets.only(
-                            top: 28.0, bottom: 28.0, left: 14.0, right: 14.0),
-                        child: Text(
-                          tipDefaultString,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: AppColor.showTextColor,
-                              fontSize: tipDefaultFontSize,
-                              fontFamily: "Circular",
-                              fontWeight: FontWeight.bold),
-                        )),
+        return Consumer<SettingProvider>(
+          builder: (BuildContext context, SettingProvider value, Widget child) {
+            return Scaffold(
+              backgroundColor: Colors.transparent,
+              body: Stack(
+                alignment: Alignment.topCenter,
+                children: <Widget>[
+                  ReorderableListView(
+                      padding: EdgeInsets.only(top: 120.0),
+                      onReorder: (int start, int current) {
+                        // dragging from top to bottom
+                        if (start < current) {
+                          int end = current - 1;
+                          AlarmEntity startItem = alarms[start];
+                          int i = 0;
+                          int local = start;
+                          do {
+                            alarms[local] = alarms[++local];
+                            i++;
+                          } while (i < end - start);
+                          alarms[end] = startItem;
+                        }
+                        // dragging from bottom to top
+                        else if (start > current) {
+                          AlarmEntity startItem = alarms[start];
+                          for (int i = start; i > current; i--) {
+                            alarms[i] = alarms[i - 1];
+                          }
+                          alarms[current] = startItem;
+                        }
+                        updateSortOrder(provider);
+                        setState(() {});
+                      },
+                      children: [
+                        for (int position = 0;
+                        position < alarms.length;
+                        position++)
+                          GestureDetector(
+                            key: ValueKey(alarms[position].title),
+                            onTap: () {
+                              provider.forEdit = true;
+                              pushAlarmViewScreen(context,
+                                  alarmEntity: alarms[position]);
+                            },
+                            child: Dismissible(
+                                direction: DismissDirection.endToStart,
+                                key: UniqueKey(),
+                                onDismissed: (value) {
+                                  provider.onDeleteAt(position, context);
+                                },
+                                child:
+                                getWidget(context, provider, position)),
+                          )
+                      ]),
+                  Showcase.withWidget(
+                    animationDuration: Duration(milliseconds: 700),
+                    key: configureAlarmSCKey,
+                    height: 100,
+                    width: MediaQuery.of(context).size.width / 2 -
+                        defaultToolAdjustValue,
+                    overlayColor: null,
+                    container: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(),
+                          child: Image.asset(
+                            AppIcons.arrowDropUpBlack,
+                            color: AppColor.showCaseBackgroundColor,
+                            scale: 1.7,
+                          ),
+                        ),
+                        Container(
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                              color: AppColor.showCaseBackgroundColor,
+                              borderRadius:
+                              BorderRadius.all(Radius.circular(10.0))),
+                          child: Padding(
+                              padding: const EdgeInsets.only(
+                                  top: 28.0,
+                                  bottom: 28.0,
+                                  left: 14.0,
+                                  right: 14.0),
+                              child: Text(
+                                tipDefaultString,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: AppColor.showTextColor,
+                                    fontSize: tipDefaultFontSize,
+                                    fontFamily: "Circular",
+                                    fontWeight: FontWeight.bold),
+                              )),
+                        ),
+                      ],
+                    ),
+                    /*shapeBorder: ,
+                    showcaseBackgroundColor:,
+                    descTextStyle: ,*/
+                    //   description: AppStrings.configureAlarmMessage,
+                    child: getAppBar(context, value),
                   ),
                 ],
               ),
-              /*shapeBorder: ,
-                    showcaseBackgroundColor:,
-                    descTextStyle: ,*/
-              //   description: AppStrings.configureAlarmMessage,
-              child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 4.0, vertical: 2.0),
-                  child: Image.asset(AppImages.logo)),
-            ),
-          ),
-          body: ReorderableListView(
-              onReorder: (int start, int current) {
-                // dragging from top to bottom
-                if (start < current) {
-                  int end = current - 1;
-                  AlarmEntity startItem = alarms[start];
-                  int i = 0;
-                  int local = start;
-                  do {
-                    alarms[local] = alarms[++local];
-                    i++;
-                  } while (i < end - start);
-                  alarms[end] = startItem;
-                }
-                // dragging from bottom to top
-                else if (start > current) {
-                  AlarmEntity startItem = alarms[start];
-                  for (int i = start; i > current; i--) {
-                    alarms[i] = alarms[i - 1];
-                  }
-                  alarms[current] = startItem;
-                }
-                updateSortOrder(provider);
-                setState(() {});
-              },
-              children: [
-                for (int position = 0; position < alarms.length; position++)
-                  GestureDetector(
-                    key: ValueKey(alarms[position].title),
-                    onTap: () {
-                      provider.forEdit = true;
-                      pushAlarmViewScreen(context,
-                          alarmEntity: alarms[position]);
-                    },
-                    child: Dismissible(
-                        direction: DismissDirection.endToStart,
-                        key: UniqueKey(),
-                        onDismissed: (value) {
-                          provider.onDeleteAt(position, context);
-                        },
-                        child: getWidget(context, provider, position)),
-                  )
-              ]),
-          floatingActionButton: Padding(
-            padding: EdgeInsets.only(bottom: 30.0),
-            child: FloatingActionButton(
-              onPressed: () {
-                pushAlarmViewScreen(context);
+              floatingActionButton: Padding(
+                padding: EdgeInsets.only(bottom: 30.0),
+                child: FloatingActionButton(
+                  onPressed: () {
+                    pushAlarmViewScreen(context);
 
-                // for testing
-                AppPreferenceUtil()
-                    .writeBool(PreferenceKeys.helloMessageShown, false);
-                AppPreferenceUtil()
-                    .writeBool(PreferenceKeys.removeMessageShown, false);
-                AppPreferenceUtil()
-                    .writeBool(PreferenceKeys.statsMessageShown, false);
-                AppPreferenceUtil()
-                    .writeBool(PreferenceKeys.settingsMessageShown, false);
-                AppPreferenceUtil()
-                    .writeBool(PreferenceKeys.goodLuckMessageShown, false);
-              },
-              backgroundColor: AppColor.appYellowColor,
-              child: Icon(Icons.add),
-            ),
-          ),
-          floatingActionButtonLocation:
+                    // for testing
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.helloMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.removeMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.statsMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.settingsMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.goodLuckMessageShown, false);
+                  },
+                  backgroundColor: AppColor.appYellowColor,
+                  child: Icon(Icons.add),
+                ),
+              ),
+              floatingActionButtonLocation:
               FloatingActionButtonLocation.centerFloat,
+            );
+          },
+
         );
       },
     );

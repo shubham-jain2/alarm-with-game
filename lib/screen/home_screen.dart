@@ -323,7 +323,7 @@ class StatsIconState extends AppScreenState<StatsIcon> {
 LinearGradient getLinerGradient(SettingProvider model) {
   return LinearGradient(
       begin: Alignment.topCenter,
-      end: Alignment.center,
+      end: Alignment.bottomCenter,
       colors: [
         model.activateColorfulTheme
             ? AppColor.primaryColor

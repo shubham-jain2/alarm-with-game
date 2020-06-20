@@ -85,34 +85,36 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                       elevation: 0.0,
                       iconTheme: IconThemeData(color: AppColor.appGreyColor),
                     ),
-                    Container(
-                      width: MediaQuery
-                          .of(context)
-                          .size
-                          .width * 0.9,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14.0),
-                          color: AppColor.appBackgroundColor),
-                      padding: EdgeInsets.only(top: 20.0),
-                      child: ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: _titles.length,
-                          itemBuilder: (context, position) {
-                            return ListTile(
-                              title: Text(
-                                _titles[position],
-                                style: AppFont.getCircular18Style(),
-                              ),
-                              subtitle: Text(
-                                _subtitles[position],
-                                style: AppFont.getRoboto14Style(
-                                    color: AppColor.appGreyColor),
-                              ),
-                              leading: Image.asset(
-                                _images[position],
-                                color: _colors[position],
-                              ),
-                              onTap: () {
+                    Expanded(
+                      child: Container(
+                        height: MediaQuery.of(context).size.height,
+                        width: MediaQuery
+                            .of(context)
+                            .size
+                            .width * 0.9,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14.0),
+                            color: AppColor.appBackgroundColor),
+                        padding: EdgeInsets.only(top: 20.0),
+                        child: ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: _titles.length,
+                            itemBuilder: (context, position) {
+                              return ListTile(
+                                title: Text(
+                                  _titles[position],
+                                  style: AppFont.getCircular18Style(),
+                                ),
+                                subtitle: Text(
+                                  _subtitles[position],
+                                  style: AppFont.getRoboto14Style(
+                                      color: AppColor.appGreyColor),
+                                ),
+                                leading: Image.asset(
+                                  _images[position],
+                                  color: _colors[position],
+                                ),
+                                onTap: () {
 //                                int index = position;
 //                                if (position == 4) {
 //                                  index = Random().nextInt(position);
@@ -121,21 +123,22 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
 //                                  context,
 //                                  MaterialPageRoute(builder: (context) => games[index]),
 //                                );
-                                setState(() {
-                                  _selectedGameType = position;
-                                  _selectedGameName = _titles[position];
-                                });
-                                Navigator.of(context).pop(
-                                    [_selectedGameType.toString(), _selectedGameName]);
-                              },
-                              trailing: _selectedGameType == position &&
-                                  (_selectedGameName ?? "").isNotEmpty
-                                  ? Icon(Icons.check)
-                                  : Container(
-                                width: 1,
-                              ),
-                            );
-                          }),
+                                  setState(() {
+                                    _selectedGameType = position;
+                                    _selectedGameName = _titles[position];
+                                  });
+                                  Navigator.of(context).pop(
+                                      [_selectedGameType.toString(), _selectedGameName]);
+                                },
+                                trailing: _selectedGameType == position &&
+                                    (_selectedGameName ?? "").isNotEmpty
+                                    ? Icon(Icons.check)
+                                    : Container(
+                                  width: 1,
+                                ),
+                              );
+                            }),
+                      ),
                     ),
                   ],
                 ),
