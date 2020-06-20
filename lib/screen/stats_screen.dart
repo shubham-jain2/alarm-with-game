@@ -77,7 +77,7 @@ class _StatsScreenState extends State<StatsScreen> {
                       ],
                     ),
                   ),
-                  getAppBar(context, settingProvider)
+                  getAppBarWidget(context, settingProvider, Image.asset(AppImages.logo))
                 ],
               ),
             );

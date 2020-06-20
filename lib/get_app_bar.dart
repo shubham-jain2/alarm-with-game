@@ -3,7 +3,7 @@ import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:flutter/cupertino.dart';
 
-Widget getAppBar(BuildContext context, SettingProvider provider) {
+Widget getAppBarWidget(BuildContext context, SettingProvider provider, Widget child) {
   return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
       child: Container(
@@ -25,5 +25,6 @@ Widget getAppBar(BuildContext context, SettingProvider provider) {
                         ])),
           width: MediaQuery.of(context).size.width,
           height: 120,
-          child: Image.asset(AppImages.logo)));
+          child: child)
+  );
 }

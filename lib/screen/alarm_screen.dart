@@ -186,7 +186,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 4.0, vertical: 2.0),
-                                  child: getAppBar(context, value),
+                                  child: getAppBarWidget(context, value, Image.asset(AppImages.logo)),
                                 ))),
                         onFinish: () {
                           showRemoveAlarmShowCase();
