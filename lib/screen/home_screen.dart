@@ -84,20 +84,10 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
                 },
                 controller: _controller,
                 children: [
-                  ShowCaseWidget(
-                    builder: Builder(
-                      builder: (context) => AlarmScreen(() {
-                        // process stats
-                        showStatsToolTip();
-                      }, alarmScreenKey),
-                    ),
-                    onFinish: () {
-                      AppPreferenceUtil()
-                          .writeBool(PreferenceKeys.removeMessageShown, true);
-                      // process stats
-                      showStatsToolTip();
-                    },
-                  ),
+                  AlarmScreen(() {
+                    // process stats
+                    showStatsToolTip();
+                  }, alarmScreenKey),
                   StatsScreen(),
                   SettingScreen()
                 ],
