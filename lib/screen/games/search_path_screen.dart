@@ -21,6 +21,9 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
 
   int get _currentScore => _roundsLeft;
   int _roundsLeft = _minRounds;
+  final int _incorrectShowDurationOnStart = 3000,
+      _incorrectShowDurationOnEnd = 800,
+      _roundStartDelay = 800; //millis
 
   //3=invalid,2=valid
   var items = [
@@ -39,11 +42,12 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
   @override
   void initState() {
     super.initState();
-    _startRound(withDelay: Duration(milliseconds: 800));
+    _startRound();
   }
 
   void _startRound({Duration withDelay}) async {
-    _gameState = 1; //initialising
+    withDelay ??= Duration(milliseconds: _roundStartDelay);
+//    _gameState = 0; //animating
     //Reset the lists
     correctPath = [
       [0, 0, 0, 0],
@@ -61,6 +65,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
     _validInputCount = 0;
     if (withDelay != null) await Future.delayed(withDelay);
 
+    _gameState = 1; //initialising
     final startTile = _startRandom.nextInt(8);
     final endTile = _startRandom.nextInt(4);
     var currX = startTile < 4 ? 0 : (startTile - 4);
@@ -94,7 +99,9 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
       _totalPathLength++;
     }
     _gameState = 2; //showing correct path
-    await _showIncorrectTilesForDuration(Duration(seconds: 3));
+    await _showIncorrectTilesForDuration(
+      Duration(milliseconds: _incorrectShowDurationOnStart),
+    );
     setState(() {
       _gameState = 3; //waiting for input
       _showNeutralTiles();
@@ -132,28 +139,31 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
 
     _gameState = 4; //showing result
     if (validPath)
-      await Future.delayed(Duration(milliseconds: 500));
+      await Future.delayed(Duration(milliseconds: 300));
     else
-      await _showIncorrectTilesForDuration(Duration(milliseconds: 1000));
+      await _showIncorrectTilesForDuration(
+          Duration(milliseconds: _incorrectShowDurationOnEnd));
 
-    _gameState = 5; //round finished
-    if (validPath) {
-      _roundsLeft--;
-      if (_roundsLeft <= 0) {
-        _gameEnd();
+    setState(() {
+      _gameState = 5; //round finished
+      if (validPath) {
+        _roundsLeft--;
+        if (_roundsLeft <= 0) {
+          _gameEnd();
+        } else {
+          //start a new round automatically here without waiting for user input after round ends in win
+          _startRound();
+        }
       } else {
-        //start a new round automatically here without waiting for user input after round ends in win
-        _startRound(withDelay: Duration(milliseconds: 500));
+        _roundsLeft++;
+        if (_roundsLeft >= _maxRounds) {
+          _gameEnd();
+        } else {
+          //start a new round automatically here without waiting for user input after round ends in lose
+          _startRound();
+        }
       }
-    } else {
-      _roundsLeft++;
-      if (_roundsLeft >= _maxRounds) {
-        _gameEnd();
-      } else {
-        //start a new round automatically here without waiting for user input after round ends in lose
-        _startRound(withDelay: Duration(milliseconds: 1500));
-      }
-    }
+    });
   }
 
   void _gameEnd() {
@@ -243,17 +253,21 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
                 onPanUpdate: (c) {
                   _panGestureOnBoard(c.localPosition);
                 },
-                child: Container(
-                  key: _gameBoardKey,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: this
-                        .items
-                        .asMap()
-                        .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
-                        .values
-                        .toList(),
+                child: AnimatedOpacity(
+                  duration: Duration(milliseconds: _roundStartDelay),
+                  opacity: _gameState == 5 ? 0 : 1.0,
+                  child: Container(
+                    key: _gameBoardKey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: this
+                          .items
+                          .asMap()
+                          .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
+                          .values
+                          .toList(),
+                    ),
                   ),
                 ),
               ),
