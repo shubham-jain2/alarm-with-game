@@ -30,7 +30,7 @@ void onAlarmTriggered(int alarmId) {
       }
       return Future.value("ok");
     });
-    if (entity.active) {
+    if (entity?.active??false) {
       bgChannel
           .invokeMethod(
               SettingProvider.isOverlay
