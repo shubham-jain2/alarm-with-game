@@ -302,14 +302,14 @@ class StatsIconState extends AppScreenState<StatsIcon> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                           color: AppColor.showCaseBackgroundColor,
-                          borderRadius:
-                              BorderRadius.all(Radius.circular(14.0)),
+                          borderRadius: BorderRadius.all(Radius.circular(14.0)),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.grey.withOpacity(0.9),
                               spreadRadius: 1,
                               blurRadius: 1,
-                              offset: Offset(2, 3), // changes position of shadow
+                              offset:
+                                  Offset(2, 3), // changes position of shadow
                             ),
                           ]),
                       child: Padding(

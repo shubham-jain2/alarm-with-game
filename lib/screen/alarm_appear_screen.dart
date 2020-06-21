@@ -13,18 +13,16 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
+import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:firebase_admob/firebase_admob.dart';
-
-
 
 class AlarmAppearScreen extends StatefulWidget {
   final int _currentAlarmId;
 
-  AlarmAppearScreen(this._currentAlarmId){
+  AlarmAppearScreen(this._currentAlarmId) {
     print("got alarm id in alarm appear $_currentAlarmId");
   }
 
@@ -33,7 +31,6 @@ class AlarmAppearScreen extends StatefulWidget {
 }
 
 class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
-
   static const String testDevice = 'TEST_EMULATOR';
   static const MobileAdTargetingInfo targetingInfo = MobileAdTargetingInfo(
     testDevices: testDevice != null ? <String>[testDevice] : null,
@@ -43,7 +40,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     nonPersonalizedAds: true,
   );
 
-
   BannerAd myBanner;
 
   BannerAd buildBannerAd() {
@@ -52,11 +48,11 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
         size: AdSize.banner,
         listener: (MobileAdEvent event) {
           if (event == MobileAdEvent.loaded) {
-            myBanner..show(
-              anchorOffset: 0.0,
-              anchorType: AnchorType.bottom ,
-                  horizontalCenterOffset: 0.0
-            );
+            myBanner
+              ..show(
+                  anchorOffset: 0.0,
+                  anchorType: AnchorType.bottom,
+                  horizontalCenterOffset: 0.0);
           }
         });
   }
@@ -75,8 +71,15 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
         });
   }
 
-
-  final weekDays = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+  final weekDays = [
+    "Lunes",
+    "Martes",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Sábado",
+    "Domingo"
+  ];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
 
@@ -100,8 +103,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     super.initState();
     FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId);
     myBanner = buildBannerAd()..load();
-
-
   }
 
   @override
@@ -112,7 +113,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     AppPreferenceUtil().writeString(
         PreferenceKeys.alarmBackground, backbrounds[Random().nextInt(12)]);
     print(backbrounds[Random().nextInt(12)]);
@@ -183,7 +183,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                           Text(
                             "${value.getAlarmById(this.widget._currentAlarmId)?.title ?? ""}",
                             style:
-                            AppFont.getCircular18Style(color: Colors.white),
+                                AppFont.getCircular18Style(color: Colors.white),
                           )
                         ],
                       ),
@@ -192,27 +192,30 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                              if(!(value.getAlarmById(widget._currentAlarmId)?.isReminder??true))
-                              SizedBox(
-                                height: 50,
-                                width: 150,
-                                child: OutlineButton(
-                                  borderSide: BorderSide(color: Colors.white),
-                                  color: Colors.white,
-                                  child: Text(
-                                    "Cancelar",
-                                    style: AppFont.getCircular16Style(
-                                        color: Colors.white),
+                              if (!(value
+                                      .getAlarmById(widget._currentAlarmId)
+                                      ?.isReminder ??
+                                  true))
+                                SizedBox(
+                                  height: 50,
+                                  width: 150,
+                                  child: OutlineButton(
+                                    borderSide: BorderSide(color: Colors.white),
+                                    color: Colors.white,
+                                    child: Text(
+                                      "Cancelar",
+                                      style: AppFont.getCircular16Style(
+                                          color: Colors.white),
+                                    ),
+                                    splashColor: Colors.white,
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            new BorderRadius.circular(14.0)),
+                                    onPressed: () {
+                                      _cancelAction();
+                                    },
                                   ),
-                                  splashColor: Colors.white,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          new BorderRadius.circular(14.0)),
-                                  onPressed: () {
-                                    _cancelAction();
-                                  },
                                 ),
-                              ),
                               SizedBox(
                                 width: 10,
                               ),
@@ -236,8 +239,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                           SizedBox(
                             height: 80,
                           ),
-
-
                         ],
                       )
                     ],
@@ -261,8 +262,12 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _continue(AlarmProvider provider) {
-
-final games = [SearchPathScreen(), EasySortScreen(), SmilesForMiles(),  KnownColorScreen()];
+    final games = [
+      SearchPathScreen(),
+      EasySortScreen(),
+      SmilesForMiles(),
+      KnownColorScreen()
+    ];
     updateScoreCard(hasAdd: true);
     AlarmEntity entity = provider.getAlarmById(widget._currentAlarmId);
     if (entity == null || widget._currentAlarmId == null) {
@@ -272,20 +277,18 @@ final games = [SearchPathScreen(), EasySortScreen(), SmilesForMiles(),  KnownCol
       }));
     }
 
-
-  Navigator.of(context)
-      .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-        if (entity.isReminder){
-          return AlarmEndScreen();
-        }
-        if (entity.gameType != 4){
-          return games[entity.gameType];
-        }
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+      if (entity.isReminder) {
+        return AlarmEndScreen();
+      }
+      if (entity.gameType != 4) {
+        return games[entity.gameType];
+      }
 
       return games[Random().nextInt(4)];
-  }));
+    }));
 
 //    Navigator.pop(context);
   }
 }
-

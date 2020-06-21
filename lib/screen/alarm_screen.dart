@@ -97,10 +97,12 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                           return DecoratedPlaceholder(widget: item, offset: 0);
                         },
                         child: ListView.builder(
+                          padding: EdgeInsets.only(top: 40),
                           itemBuilder: (BuildContext context, int position) {
                             return GestureDetector(
-                              key: ValueKey(/*alarms[position].title*/
-                                  position),
+                              key: /*ValueKey(*/ /*alarms[position].title*/ /*
+                                  position)*/
+                                  alarms[position].getKey(),
                               onTap: () {
                                 provider.forEdit = true;
                                 pushAlarmViewScreen(context,
@@ -113,29 +115,30 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                                     provider.onDeleteAt(position, context);
                                   },
                                   child: ShowCaseWidget(
-                                      builder: Builder(
-                                    builder: (context) => AlarmRowWidget(
-                                        data: alarms[position],
-                                        isFirst: position == 0,
-                                        isLast: position == alarms.length - 1,
-                                        context: context,
-                                        provider: provider,
-                                        position: position,
-                                        globalKey:
-                                            position == 1 ? alarmRowKey : null,
-                                        removeAlarmSCKey: position == 1
-                                            ? removeAlarmSCKey
-                                            : null),
-                                  ),
-                                  onFinish: (){
-                                    widget.callback();
-                                  },)),
+                                    builder: Builder(
+                                      builder: (context) => AlarmRowWidget(
+                                          data: alarms[position],
+                                          isFirst: position == 0,
+                                          isLast: position == alarms.length - 1,
+                                          context: context,
+                                          provider: provider,
+                                          position: position,
+                                          globalKey: position == 1
+                                              ? alarmRowKey
+                                              : null,
+                                          removeAlarmSCKey: position == 1
+                                              ? removeAlarmSCKey
+                                              : null),
+                                    ),
+                                    onFinish: () {
+                                      widget.callback();
+                                    },
+                                  )),
                             );
                           },
                           itemCount: alarms.length,
                         )),
                   ),
-
                   ShowCaseWidget(
                     builder: Builder(
                       builder: (context) =>
@@ -151,37 +154,36 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 padding: EdgeInsets.only(bottom: 30.0),
                 child: FloatingActionButton(
                   onPressed: () {
-                    if (provider.getsavedAlarms().length == 30) {
-                      showDialog(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return AlertDialog(
-                              title: Text("Info"),
-                              content: Text("30 Alarms limit has been reached"),
-                              actions: <Widget>[
-                                FlatButton(
-                                  onPressed: () => Navigator.of(context).pop(),
-                                  child: Text("Ok"),
-                                ),
-                              ],
-                            );
-                          });
-                    }else{
-                      pushAlarmViewScreen(context);
-                    }
-
+//                    if (provider.getsavedAlarms().length == 30) {
+//                      showDialog(
+//                          context: context,
+//                          builder: (BuildContext context) {
+//                            return AlertDialog(
+//                              title: Text("Info"),
+//                              content: Text("30 Alarms limit has been reached"),
+//                              actions: <Widget>[
+//                                FlatButton(
+//                                  onPressed: () => Navigator.of(context).pop(),
+//                                  child: Text("Ok"),
+//                                ),
+//                              ],
+//                            );
+//                          });
+//                    } else {
+//                      pushAlarmViewScreen(context);
+//                    }
 
 //                    // for testing
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.helloMessageShown, false);
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.removeMessageShown, false);
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.statsMessageShown, false);
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.settingsMessageShown, false);
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.goodLuckMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.helloMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.removeMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.statsMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.settingsMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.goodLuckMessageShown, false);
                   },
                   backgroundColor: AppColor.appYellowColor,
                   child: Icon(Icons.add),
@@ -312,20 +314,29 @@ class AlarmScreenAppBarState extends AppScreenState<AlarmScreenAppBar> {
                 Container(
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                      color: AppColor.showCaseBackgroundColor,
-                      borderRadius: BorderRadius.all(Radius.circular(14.0)),
+                    color: AppColor.showCaseBackgroundColor,
+                    borderRadius: BorderRadius.all(Radius.circular(14.0)),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.grey.withOpacity(0.9),
                         spreadRadius: 1,
                         blurRadius: 1,
-                        offset: Offset(
-                            2, 3), // changes position of shadow
+                        offset: Offset(2, 3), // changes position of shadow
                       ),
-                    ],),
+                    ],
+                  ),
                   child: Padding(
                       padding: EdgeInsets.only(
-                          top: 28.0, bottom: 28.0, left: tipDefaultString == AppStrings.configureAlarmMessage ? 14.0 : 22.0, right: tipDefaultString == AppStrings.configureAlarmMessage ? 14.0 : 22.0),
+                          top: 28.0,
+                          bottom: 28.0,
+                          left: tipDefaultString ==
+                                  AppStrings.configureAlarmMessage
+                              ? 14.0
+                              : 22.0,
+                          right: tipDefaultString ==
+                                  AppStrings.configureAlarmMessage
+                              ? 14.0
+                              : 22.0),
                       child: Text(
                         tipDefaultString,
                         textAlign: TextAlign.center,
@@ -345,7 +356,8 @@ class AlarmScreenAppBarState extends AppScreenState<AlarmScreenAppBar> {
             child: Padding(
               padding:
                   const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
-              child: getAppBarWidget(context, widget.value, Image.asset(AppImages.logo)),
+              child: getAppBarWidget(
+                  context, widget.value, Image.asset(AppImages.logo)),
             ));
       },
     );
@@ -476,63 +488,68 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          position == 1
+          (position == 1)
               ? LayoutBuilder(
-            builder:
-                (BuildContext context, BoxConstraints constraints) {
-              return Center(
-                child: Showcase.withWidget(
-                  animationDuration:
-                  Duration(milliseconds: 700),
-                  disableAnimation: true,
-                  key: widget.removeAlarmSCKey,
-                  height: 100,
-                  width: /*MediaQuery.of(context).size.width*/ constraints
-                      .maxWidth,
-                  overlayColor: Colors.transparent,
-                  overlayOpacity: 0.0,
-                  container: Column(
-                    crossAxisAlignment:
-                    CrossAxisAlignment.center,
-                    children: [
-                      Container(
-                        margin: EdgeInsets.only(
-                            left: 8.0, top: 1.0),
-                        width: /* MediaQuery.of(context).size.width*/ constraints
-                            .maxWidth - 8,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                            color: AppColor
-                                .showCaseBackgroundColor,
-                            borderRadius: BorderRadius.all(
-                                Radius.circular(14.0))),
-                        child: Padding(
-                            padding: const EdgeInsets.only(
-                                top: 52.0,
-                                bottom: 52.0,
-                                left: 10,
-                                right: 10),
-                            child: Text(
-                              AppStrings.removeAlarmMessage,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  color: AppColor.showTextColor,
-                                  fontSize: 14.0,
-                                  fontFamily: "Circular",
-                                  fontWeight: FontWeight.bold),
-                            )),
-                      ),
-                    ],
-                  ),
+                  builder: (BuildContext context, BoxConstraints constraints) {
+                    return Center(
+                      child: widget.removeAlarmSCKey != null
+                          ? (!AppPreferenceUtil()
+                                  .readBool(PreferenceKeys.removeMessageShown)
+                              ? Showcase.withWidget(
+                                  animationDuration:
+                                      Duration(milliseconds: 700),
+                                  disableAnimation: true,
+                                  key: widget.removeAlarmSCKey,
+                                  height: 100,
+                                  width: /*MediaQuery.of(context).size.width*/ constraints
+                                      .maxWidth,
+                                  overlayColor: Colors.transparent,
+                                  overlayOpacity: 0.0,
+                                  container: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        margin: EdgeInsets.only(
+                                            left: 8.0, top: 1.0),
+                                        width: /* MediaQuery.of(context).size.width*/ constraints
+                                                .maxWidth -
+                                            8,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                            color: AppColor
+                                                .showCaseBackgroundColor,
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(14.0))),
+                                        child: Padding(
+                                            padding: const EdgeInsets.only(
+                                                top: 52.0,
+                                                bottom: 52.0,
+                                                left: 10,
+                                                right: 10),
+                                            child: Text(
+                                              AppStrings.removeAlarmMessage,
+                                              textAlign: TextAlign.center,
+                                              style: TextStyle(
+                                                  color: AppColor.showTextColor,
+                                                  fontSize: 14.0,
+                                                  fontFamily: "Circular",
+                                                  fontWeight: FontWeight.bold),
+                                            )),
+                                      ),
+                                    ],
+                                  ),
 //                               shapeBorder: ,
 //                          showcaseBackgroundColor:,
 //                          descTextStyle: ,
-                  //   description: AppStrings.configureAlarmMessage,
-                  child: Center(child: Container()),
-                ),
-              );
-            },
-          )
+                                  //   description: AppStrings.configureAlarmMessage,
+                                  child: Center(child: Container()),
+                                )
+                              : Container())
+                          : Container(),
+                    );
+                  },
+                )
               : Container(),
           Container(
             decoration: BoxDecoration(
@@ -549,14 +566,15 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(14.0))),
               child: Container(
-                color: !entity.active ? AppColor.appBackgroundColor : Colors.white,
+                color:
+                    !entity.active ? AppColor.appBackgroundColor : Colors.white,
                 padding: EdgeInsets.fromLTRB(5.0, 5.0, 5.0, 5.0),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Padding(
-                      padding:
-                          const EdgeInsets.only(left: 16.0, right: 16.0, top: 18.0),
+                      padding: const EdgeInsets.only(
+                          left: 16.0, right: 16.0, top: 18.0),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
@@ -590,7 +608,8 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
                                       ),
                                       Container(
                                         width:
-                                            MediaQuery.of(context).size.width * 0.4,
+                                            MediaQuery.of(context).size.width *
+                                                0.4,
                                         child: Column(
                                           mainAxisSize: MainAxisSize.min,
                                           crossAxisAlignment:
@@ -600,9 +619,10 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
                                               entity.time,
                                               style: AppFont.getCircular26Style(
                                                   color: AppColor.appBlackColor
-                                                      .withOpacity(!entity.active
-                                                          ? 0.5
-                                                          : 1)),
+                                                      .withOpacity(
+                                                          !entity.active
+                                                              ? 0.5
+                                                              : 1)),
                                             ),
                                             Container(
                                                 width: MediaQuery.of(context)
@@ -611,9 +631,12 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
                                                     0.45,
                                                 child: Text(
                                                   entity.title,
-                                                  style: AppFont.getRoboto14Style(
-                                                      color: AppColor.appGreyColor),
-                                                  overflow: TextOverflow.ellipsis,
+                                                  style:
+                                                      AppFont.getRoboto14Style(
+                                                          color: AppColor
+                                                              .appGreyColor),
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
                                                 ))
                                           ],
                                         ),
@@ -681,8 +704,7 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
   }
 
   void showRemoveAlarmShowCase() {
-    if (!AppPreferenceUtil()
-        .readBool(PreferenceKeys.removeMessageShown)){
+    if (!AppPreferenceUtil().readBool(PreferenceKeys.removeMessageShown)) {
       if (widget.removeAlarmSCKey != null) {
         if (!isShowCaseUnderProcess) {
           isShowCaseUnderProcess = true;

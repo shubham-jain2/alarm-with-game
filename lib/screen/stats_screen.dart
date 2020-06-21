@@ -65,6 +65,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: 100.0),
                     child: ListView(
+                      padding: const EdgeInsets.only(top: 40.0),
                       children: <Widget>[
                         SizedBox(
                           height: 10.0,
@@ -77,7 +78,8 @@ class _StatsScreenState extends State<StatsScreen> {
                       ],
                     ),
                   ),
-                  getAppBarWidget(context, settingProvider, Image.asset(AppImages.logo))
+                  getAppBarWidget(
+                      context, settingProvider, Image.asset(AppImages.logo))
                 ],
               ),
             );

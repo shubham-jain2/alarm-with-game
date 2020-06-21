@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 part 'colors.dart';
 
-
 /// App Main Theme
 ThemeData buildTheme() {
   return ThemeData(

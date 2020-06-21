@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+
 
 class AppImages {
   static const String imagesPath = 'assets/images/';
@@ -20,7 +20,6 @@ class AppImages {
   static const String memoryFalse = imagesPath + 'memory_false.png';
   static const String memoryTrue = imagesPath + 'memory_true.png';
 
-
   static const String background1 = imagesPath + 'Background_1.jpg';
   static const String background2 = imagesPath + 'Background_2.jpg';
   static const String background3 = imagesPath + 'Background_3.jpg';
@@ -33,7 +32,6 @@ class AppImages {
   static const String background10 = imagesPath + 'Background_10.jpg';
   static const String background11 = imagesPath + 'Background_11.jpg';
   static const String background12 = imagesPath + 'Background_12.jpg';
-
 
   static const String face1 = imagesPath + "face1.png";
   static const String face2 = imagesPath + "face2.png";

@@ -51,4 +51,3 @@ const Color selectedFlight = const Color(0x1A007E41);
 const Color inActiveSliderLineColor = Colors.transparent;
 
 //const Color kColorLightGrey = Color.fromARGB(255, 236, 236, 236);
-
