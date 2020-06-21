@@ -30,7 +30,7 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
   List<String> _guessFaces = [];
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
   Color gradientEnd = Colors.transparent;
-  int _gameState = 0; //0 idle, 1 inProgress
+  int _gameState = 0; //0 waitingForInput, 1 transitioning
 
   void createFaces({bool byAdd}) {
     if (byAdd != null) {
@@ -108,60 +108,64 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
               height: 20,
             ),
             Center(
-              child: Container(
-                margin: EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 40.0),
-                padding: EdgeInsets.all(10.0),
-                decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(14.0),
-                  //  color: Colors.black.withOpacity(.1),
-                ),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  children: _gamesImages
-                      .map((e) => GestureDetector(
-                          onTap: () {
-                            if (_gameState == 1) {
-                              return;
-                            }
-                            setState(() {
-                              if (this.happyFace.contains(e)) {
-                                if (_guessFaces.contains(e)) {
-                                  _guessFaces.remove(e);
-                                } else {
-                                  this._guessFaces.add(e);
-                                }
-                                if (_guessFaces.length == 3) {
-                                  doVibrationForCorrect();
-                                  createFaces(byAdd: false);
-                                }
-                                if (_currentScore == 0) {
-                                  Navigator.of(context).pushReplacement(
-                                      MaterialPageRoute(
-                                          builder: (BuildContext context) {
-                                    return AlarmEndScreen();
-                                  }));
-                                }
-                              } else {
-                                if (_addedCard == 7) {
-                                  Navigator.of(context).pushReplacement(
-                                      MaterialPageRoute(
-                                          builder: (BuildContext context) {
-                                    return AlarmEndScreen();
-                                  }));
-                                }
-
-                                doVibrationForWrong();
-
-                                createFaces(byAdd: true);
+              child: AnimatedOpacity(
+                opacity: _gameState == 1 ? 0 : 1.0,
+                duration: Duration(milliseconds: 800),
+                child: Container(
+                  margin: EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 40.0),
+                  padding: EdgeInsets.all(10.0),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(14.0),
+                    //  color: Colors.black.withOpacity(.1),
+                  ),
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    children: _gamesImages
+                        .map((e) => GestureDetector(
+                            onTap: () {
+                              if (_gameState != 0) {
+                                return;
                               }
-                            });
-                          },
-                          child: AnimatedOpacity(
-                              opacity: _guessFaces.contains(e) ? 0.5 : 1.0,
-                              duration: Duration(milliseconds: 100),
-                              child: Image.asset(e))))
-                      .toList(),
+                              setState(() {
+                                if (this.happyFace.contains(e)) {
+                                  if (_guessFaces.contains(e)) {
+                                    _guessFaces.remove(e);
+                                  } else {
+                                    this._guessFaces.add(e);
+                                  }
+                                  if (_guessFaces.length == 3) {
+                                    doVibrationForCorrect();
+                                    createFaces(byAdd: false);
+                                  }
+                                  if (_currentScore == 0) {
+                                    Navigator.of(context).pushReplacement(
+                                        MaterialPageRoute(
+                                            builder: (BuildContext context) {
+                                      return AlarmEndScreen();
+                                    }));
+                                  }
+                                } else {
+                                  if (_addedCard == 7) {
+                                    Navigator.of(context).pushReplacement(
+                                        MaterialPageRoute(
+                                            builder: (BuildContext context) {
+                                      return AlarmEndScreen();
+                                    }));
+                                  }
+
+                                  doVibrationForWrong();
+
+                                  createFaces(byAdd: true);
+                                }
+                              });
+                            },
+                            child: AnimatedOpacity(
+                                opacity: _guessFaces.contains(e) ? 0.5 : 1.0,
+                                duration: Duration(milliseconds: 100),
+                                child: Image.asset(e))))
+                        .toList(),
+                  ),
                 ),
               ),
             ),

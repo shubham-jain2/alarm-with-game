@@ -17,8 +17,13 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
   final _directionRandom = Random(DateTime.now().millisecondsSinceEpoch);
   static final int _maxRounds = 20, _minRounds = 3;
 
+  var _gameBoardKey = GlobalKey();
+
   int get _currentScore => _roundsLeft;
   int _roundsLeft = _minRounds;
+  final int _incorrectShowDurationOnStart = 3000,
+      _incorrectShowDurationOnEnd = 800,
+      _roundStartDelay = 800; //millis
 
   //3=invalid,2=valid
   var items = [
@@ -37,11 +42,12 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
   @override
   void initState() {
     super.initState();
-    _startRound(withDelay: Duration(milliseconds: 800));
+    _startRound();
   }
 
   void _startRound({Duration withDelay}) async {
-    _gameState = 1; //initialising
+    withDelay ??= Duration(milliseconds: _roundStartDelay);
+//    _gameState = 0; //animating
     //Reset the lists
     correctPath = [
       [0, 0, 0, 0],
@@ -59,6 +65,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
     _validInputCount = 0;
     if (withDelay != null) await Future.delayed(withDelay);
 
+    _gameState = 1; //initialising
     final startTile = _startRandom.nextInt(8);
     final endTile = _startRandom.nextInt(4);
     var currX = startTile < 4 ? 0 : (startTile - 4);
@@ -92,7 +99,9 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
       _totalPathLength++;
     }
     _gameState = 2; //showing correct path
-    await _showIncorrectTilesForDuration(Duration(seconds: 3));
+    await _showIncorrectTilesForDuration(
+      Duration(milliseconds: _incorrectShowDurationOnStart),
+    );
     setState(() {
       _gameState = 3; //waiting for input
       _showNeutralTiles();
@@ -104,23 +113,25 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
   int _totalPathLength = 0;
 
   _userActionOnTile(int x, int y) async {
-    if (_gameState == 3) {
-      bool isCorrectTap = correctPath[y][x] != 0;
-      if (isCorrectTap) {
-        if (items[x][y] != 2) {
-          items[x][y] = 2;
-          _validInputCount += 1;
+    setState(() {
+      if (_gameState == 3) {
+        bool isCorrectTap = correctPath[y][x] != 0;
+        if (isCorrectTap) {
+          if (items[x][y] != 2) {
+            items[x][y] = 2;
+            _validInputCount += 1;
+          }
+          if (_validInputCount >= _totalPathLength) {
+            _roundEnded(true);
+          }
+        } else {
+          _roundEnded(false);
         }
-        if (_validInputCount >= _totalPathLength) {
-          _roundEnded(true);
-        }
-      } else {
-        _roundEnded(false);
-      }
-    } else if (_gameState == 5) {
-      //when round is ended, we wait for user input to start the new round.
+      } else if (_gameState == 5) {
+        //when round is ended, we wait for user input to start the new round.
 //      _startRound();
-    }
+      }
+    });
   }
 
   void _roundEnded(bool validPath) async {
@@ -128,28 +139,31 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
 
     _gameState = 4; //showing result
     if (validPath)
-      await Future.delayed(Duration(milliseconds: 500));
+      await Future.delayed(Duration(milliseconds: 300));
     else
-      await _showIncorrectTilesForDuration(Duration(milliseconds: 1000));
+      await _showIncorrectTilesForDuration(
+          Duration(milliseconds: _incorrectShowDurationOnEnd));
 
-    _gameState = 5; //round finished
-    if (validPath) {
-      _roundsLeft--;
-      if (_roundsLeft <= 0) {
-        _gameEnd();
+    setState(() {
+      _gameState = 5; //round finished
+      if (validPath) {
+        _roundsLeft--;
+        if (_roundsLeft <= 0) {
+          _gameEnd();
+        } else {
+          //start a new round automatically here without waiting for user input after round ends in win
+          _startRound();
+        }
       } else {
-        //start a new round automatically here without waiting for user input after round ends in win
-        _startRound(withDelay: Duration(milliseconds: 500));
+        _roundsLeft++;
+        if (_roundsLeft >= _maxRounds) {
+          _gameEnd();
+        } else {
+          //start a new round automatically here without waiting for user input after round ends in lose
+          _startRound();
+        }
       }
-    } else {
-      _roundsLeft++;
-      if (_roundsLeft >= 20) {
-        _gameEnd();
-      } else {
-        //start a new round automatically here without waiting for user input after round ends in lose
-        _startRound(withDelay: Duration(milliseconds: 1500));
-      }
-    }
+    });
   }
 
   void _gameEnd() {
@@ -232,15 +246,29 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
               height: min(150, MediaQuery.of(context).size.height * 0.5),
             ),
             Center(
-              child: Container(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: this
-                      .items
-                      .asMap()
-                      .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
-                      .values
-                      .toList(),
+              child: GestureDetector(
+                onPanStart: (c) {
+                  _panGestureOnBoard(c.localPosition);
+                },
+                onPanUpdate: (c) {
+                  _panGestureOnBoard(c.localPosition);
+                },
+                child: AnimatedOpacity(
+                  duration: Duration(milliseconds: _roundStartDelay),
+                  opacity: _gameState == 5 ? 0 : 1.0,
+                  child: Container(
+                    key: _gameBoardKey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: this
+                          .items
+                          .asMap()
+                          .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
+                          .values
+                          .toList(),
+                    ),
+                  ),
                 ),
               ),
             )
@@ -250,8 +278,9 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
     );
   }
 
-  Row _getRowWidget(int rowIndex, List<int> items) {
+  Widget _getRowWidget(int rowIndex, List<int> items) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: items
           .asMap()
@@ -262,29 +291,32 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
   }
 
   Widget _getTileWidget(int columnPosition, int rowPosition, int item) {
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          _userActionOnTile(columnPosition, rowPosition);
-//          int answer = Random().nextBool() ? 2 : 3;
-//          this.items[columnPosition][rowPosition] = answer;
-        });
-      },
-      child: Container(
-          height: MediaQuery.of(context).size.width * 0.2,
-          width: MediaQuery.of(context).size.width * 0.2,
-          margin: EdgeInsets.all(2.0),
-          child: item == 3
-              ? Image.asset(AppImages.memoryFalse)
-              : item == 2
-                  ? Image.asset(AppImages.memoryTrue)
-                  : Container(
-                      margin: EdgeInsets.all(2.0),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(10.0),
-                        //  color: Colors.black.withOpacity(.1),
-                      ))),
-    );
+    return Container(
+        height: MediaQuery.of(context).size.width * 0.2,
+        width: MediaQuery.of(context).size.width * 0.2,
+        margin: EdgeInsets.all(2.0),
+        child: item == 3
+            ? Image.asset(AppImages.memoryFalse)
+            : item == 2
+                ? Image.asset(AppImages.memoryTrue)
+                : Container(
+                    margin: EdgeInsets.all(2.0),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(10.0),
+                      //  color: Colors.black.withOpacity(.1),
+                    )));
+  }
+
+  void _panGestureOnBoard(Offset localPosition) {
+    final keyContext = _gameBoardKey.currentContext;
+    if (keyContext != null) {
+      final box = keyContext.findRenderObject() as RenderBox;
+
+      int panY = (localPosition.dy / (box.size.height / 4.0)).floor();
+      int panX = (localPosition.dx / (box.size.width / 4.0)).floor();
+      if (panY < 4 && panX < 4) _userActionOnTile(panY, panX);
+//      print("approx ${box.size.toString()} $localPosition x = $panX y = $panY");
+    }
   }
 }
