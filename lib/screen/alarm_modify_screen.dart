@@ -26,6 +26,14 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
 
   _AlarmModifyScreenState(this._currentAlarm);
 
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _alarmTitleController.text = _currentAlarm.title;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -170,7 +178,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
   }
 
   Widget _getTitle(BuildContext context, AlarmProvider provider) {
-    _alarmTitleController.text = _currentAlarm.title;
+
     return Container(
       padding: EdgeInsets.only(left: 10.0, right: 10.0),
       decoration: BoxDecoration(
@@ -179,6 +187,8 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
       height: 50,
       child: TextField(
           onEditingComplete: () {
+
+            _currentAlarm.title = _alarmTitleController.text;
             FocusScope.of(context).unfocus();
           },
           controller: _alarmTitleController,
