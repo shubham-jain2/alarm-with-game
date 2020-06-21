@@ -59,19 +59,19 @@ class MyIconButton extends StatelessWidget {
   ///
   /// The [icon] argument must be specified, and is typically either an [Icon]
   /// or an [ImageIcon].
-  const MyIconButton({
-    Key key,
-    this.iconSize: 24.0,
-    this.padding: const EdgeInsets.all(0.0),
-    this.alignment: Alignment.center,
-    @required this.icon,
-    this.color,
-    this.highlightColor,
-    this.splashColor,
-    this.disabledColor,
-    @required this.onPressed,
-    this.tooltip
-  }) : assert(iconSize != null),
+  const MyIconButton(
+      {Key key,
+      this.iconSize: 24.0,
+      this.padding: const EdgeInsets.all(0.0),
+      this.alignment: Alignment.center,
+      @required this.icon,
+      this.color,
+      this.highlightColor,
+      this.splashColor,
+      this.disabledColor,
+      @required this.onPressed,
+      this.tooltip})
+      : assert(iconSize != null),
         assert(padding != null),
         assert(alignment != null),
         assert(icon != null),
@@ -185,7 +185,8 @@ class MyIconButton extends StatelessWidget {
       button: true,
       enabled: onPressed != null,
       child: new ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: _kMinButtonSize, minHeight: _kMinButtonSize),
+        constraints: const BoxConstraints(
+            minWidth: _kMinButtonSize, minHeight: _kMinButtonSize),
         child: new Padding(
           padding: padding,
           child: new SizedBox(
@@ -194,12 +195,8 @@ class MyIconButton extends StatelessWidget {
             child: new Align(
               alignment: alignment,
               child: IconTheme.merge(
-                  data: new IconThemeData(
-                      size: iconSize,
-                      color: currentColor
-                  ),
-                  child: icon
-              ),
+                  data: new IconThemeData(size: iconSize, color: currentColor),
+                  child: icon),
             ),
           ),
         ),
@@ -207,10 +204,7 @@ class MyIconButton extends StatelessWidget {
     );
 
     if (tooltip != null) {
-      result = new Tooltip(
-          message: tooltip,
-          child: result
-      );
+      result = new Tooltip(message: tooltip, child: result);
     }
     return new InkResponse(
       onTap: onPressed,
@@ -228,8 +222,11 @@ class MyIconButton extends StatelessWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(new DiagnosticsProperty<Widget>('icon', icon, showName: false));
-    properties.add(new ObjectFlagProperty<VoidCallback>('onPressed', onPressed, ifNull: 'disabled'));
-    properties.add(new StringProperty('tooltip', tooltip, defaultValue: null, quoted: false));
+    properties
+        .add(new DiagnosticsProperty<Widget>('icon', icon, showName: false));
+    properties.add(new ObjectFlagProperty<VoidCallback>('onPressed', onPressed,
+        ifNull: 'disabled'));
+    properties.add(new StringProperty('tooltip', tooltip,
+        defaultValue: null, quoted: false));
   }
 }

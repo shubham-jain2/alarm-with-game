@@ -26,7 +26,6 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
 
   _AlarmModifyScreenState(this._currentAlarm);
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -45,7 +44,6 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
               builder: (context, provider, child) {
                 return Stack(
                   children: <Widget>[
-
                     Padding(
                       padding: EdgeInsets.only(left: 20, right: 20.0, top: 60),
                       child: ListView(
@@ -80,26 +78,32 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                       ),
                     ),
                     Container(
-
                         height: 100,
                         width: MediaQuery.of(context).size.width,
                         decoration: BoxDecoration(
-                          // borderRadius: BorderRadius.only(bottomLeft: Radius.circular(20.0), bottomRight: Radius.circular(20.0)),
+                            // borderRadius: BorderRadius.only(bottomLeft: Radius.circular(20.0), bottomRight: Radius.circular(20.0)),
                             gradient: LinearGradient(
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
                                 stops: [0.7, 1.0],
                                 colors: model.activateColorfulTheme
-                                    ? [AppColor.primaryColor, AppColor.primaryColor.withOpacity(0.0)]
-                            : [AppColor.appBackgroundColor, AppColor.appBackgroundColor.withOpacity(0.3)]
-                            )
-
-                        ),
+                                    ? [
+                                        AppColor.primaryColor,
+                                        AppColor.primaryColor.withOpacity(0.0)
+                                      ]
+                                    : [
+                                        AppColor.appBackgroundColor,
+                                        AppColor.appBackgroundColor
+                                            .withOpacity(0.3)
+                                      ])),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             IconButton(
-                                icon: Icon(Icons.arrow_back, color: AppColor.appGreyColor,),
+                                icon: Icon(
+                                  Icons.arrow_back,
+                                  color: AppColor.appGreyColor,
+                                ),
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 }),
@@ -117,13 +121,13 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                                     style: TextStyle(color: Colors.white),
                                   ),
                                   shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(30.0)),
+                                      borderRadius:
+                                          BorderRadius.circular(30.0)),
                                 ),
                               ),
                             )
                           ],
-                        )
-                    ),
+                        )),
                   ],
                 );
               },
@@ -178,7 +182,6 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
   }
 
   Widget _getTitle(BuildContext context, AlarmProvider provider) {
-
     return Container(
       padding: EdgeInsets.only(left: 10.0, right: 10.0),
       decoration: BoxDecoration(
@@ -187,7 +190,6 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
       height: 50,
       child: TextField(
           onEditingComplete: () {
-
             _currentAlarm.title = _alarmTitleController.text;
             FocusScope.of(context).unfocus();
           },

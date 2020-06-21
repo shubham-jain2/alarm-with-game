@@ -2,7 +2,6 @@ import 'package:behend/utils/theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-
 import 'theme_dimensions.dart';
 
 ///100% — FF
@@ -134,7 +133,8 @@ class ThemeHelper {
       Theme.of(context).textTheme.body2.copyWith(
           color: color ?? Theme.of(context).textTheme.body2.color,
           fontWeight: weight,
-          letterSpacing: letterSpacing, fontSize: 14.0);
+          letterSpacing: letterSpacing,
+          fontSize: 14.0);
 
   static TextStyle body1Style(BuildContext context,
           {Color color,
@@ -274,8 +274,7 @@ class ThemeHelper {
                         },
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: ThemeHelper.titleText(
-                              context, text,
+                          child: ThemeHelper.titleText(context, text,
                               style: titleStyle(context,
                                   color: Theme.of(context).accentColor,
                                   fontSize: 20)),
