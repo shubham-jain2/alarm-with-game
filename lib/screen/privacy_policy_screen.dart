@@ -103,8 +103,7 @@ La Política de Privacidad de"""),
                       )
                     ),
                   ),
-                  getAppBarWidget(context, model,
-                  Row(
+                  getAppBarWidget(context, model, Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
                       IconButton (
