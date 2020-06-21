@@ -100,8 +100,8 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                           //padding: EdgeInsets.only(top: 40),
                           itemBuilder: (BuildContext context, int position) {
                             return GestureDetector(
-                              key: ValueKey(/*alarms[position].title*/
-                                  position),
+                              key: /*ValueKey(*//*alarms[position].title*//*
+                                  position)*/alarms[position].getKey(),
                               onTap: () {
                                 provider.forEdit = true;
                                 pushAlarmViewScreen(context,
@@ -477,12 +477,13 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          position == 1
-              ? LayoutBuilder(
+          (position == 1) ?
+          LayoutBuilder(
             builder:
                 (BuildContext context, BoxConstraints constraints) {
               return Center(
-                child: Showcase.withWidget(
+                child: widget.removeAlarmSCKey != null ?  (!AppPreferenceUtil()
+                    .readBool(PreferenceKeys.removeMessageShown) ? Showcase.withWidget(
                   animationDuration:
                   Duration(milliseconds: 700),
                   disableAnimation: true,
@@ -530,11 +531,10 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
 //                          descTextStyle: ,
                   //   description: AppStrings.configureAlarmMessage,
                   child: Center(child: Container()),
-                ),
-              );
+                ) : Container()) : Container(),
+              ) ;
             },
-          )
-              : Container(),
+          ): Container(),
           Container(
             decoration: BoxDecoration(
 //          boxShadow: [
