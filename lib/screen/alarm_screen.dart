@@ -89,7 +89,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 alignment: Alignment.topCenter,
                 children: <Widget>[
                   Padding(
-                    padding: const EdgeInsets.only(top: 100.0),
+                    padding: const EdgeInsets.only(top: 80.0),
                     child: ReorderableList(
                         onReorder: this._reorderCallback,
                         onReorderDone: this._reorderDone,
@@ -97,6 +97,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                           return DecoratedPlaceholder(widget: item, offset: 0);
                         },
                         child: ListView.builder(
+                          //padding: EdgeInsets.only(top: 40),
                           itemBuilder: (BuildContext context, int position) {
                             return GestureDetector(
                               key: ValueKey(/*alarms[position].title*/
