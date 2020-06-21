@@ -47,6 +47,7 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
             _currentScore -= 1;
           }
         }
+        _checkGameEnd();
         happyFace.shuffle();
         sadFace.shuffle();
         List<String> happy = []..addAll(happyFace);
@@ -138,25 +139,17 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
                                     doVibrationForCorrect();
                                     createFaces(byAdd: false);
                                   }
-                                  if (_currentScore == 0) {
-                                    Navigator.of(context).pushReplacement(
-                                        MaterialPageRoute(
-                                            builder: (BuildContext context) {
-                                      return AlarmEndScreen();
-                                    }));
-                                  }
                                 } else {
+                                  doVibrationForWrong();
                                   if (_addedCard == 7) {
                                     Navigator.of(context).pushReplacement(
                                         MaterialPageRoute(
                                             builder: (BuildContext context) {
                                       return AlarmEndScreen();
                                     }));
+                                  } else {
+                                    createFaces(byAdd: true);
                                   }
-
-                                  doVibrationForWrong();
-
-                                  createFaces(byAdd: true);
                                 }
                               });
                             },
@@ -173,5 +166,14 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
         ),
       ),
     );
+  }
+
+  void _checkGameEnd() {
+    if (_currentScore == 0) {
+      Navigator.of(context)
+          .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+        return AlarmEndScreen();
+      }));
+    }
   }
 }
