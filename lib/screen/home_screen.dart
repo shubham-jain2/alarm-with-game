@@ -46,7 +46,7 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
           Provider.of<AlarmProvider>(context, listen: false)
               .checkSavedAlarmStatus();
         });
-      return Future.value("ok");
+      return Future.value("Ok");
     });
   }
 
@@ -99,54 +99,63 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
               ),
             ),
             // new
-            bottomNavigationBar: Consumer<StatsProvider>(
-              builder:
-                  (BuildContext context, StatsProvider value, Widget child) {
-                return BottomNavigationBar(
-                  backgroundColor: AppColor.appBackgroundColor,
-                  elevation: 0.0,
-                  onTap: (index) {
-                    if (index == 1) {
-                      value.refreshData();
-                    }
-                    _controller.animateToPage(index,
-                        duration: Duration(milliseconds: 200),
-                        curve: Curves.ease);
-                  },
-                  currentIndex: _currentIndex,
-                  items: [
-                    BottomNavigationBarItem(
-                        icon: Image.asset(AppIcons.alarmInactive),
-                        activeIcon: Image.asset(AppIcons.alarmActive),
-                        title: Text("")),
-                    BottomNavigationBarItem(
-                        icon: ShowCaseWidget(
-                          builder: Builder(
-                            builder: (context) => StatsIcon(statsScreenKey),
-                          ),
-                          onFinish: () {
-                            showStatsToolTip();
-                          },
+            bottomNavigationBar: Container(
+              width: MediaQuery.of(context).size.width,
+              decoration: BoxDecoration(
+                  color: Colors.blue,
+                  gradient: LinearGradient(
+                      colors: [
+                        AppColor.appBlueColor.withOpacity(00),
+                        AppColor.appBlueColor.withOpacity(0.0)
+                      ],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0.0, 0.5])),
+              child: BottomNavigationBar(
+                backgroundColor: Colors.transparent,
+                elevation: 0.0,
+                onTap: (index) {
+                  _controller.animateToPage(index,
+                      duration: Duration(milliseconds: 200),
+                      curve: Curves.ease);
+                },
+                currentIndex: _currentIndex,
+                items: [
+                  BottomNavigationBarItem(
+                      icon: Image.asset(AppIcons.alarmInactive),
+                      activeIcon: Image.asset(AppIcons.alarmActive),
+                      title: Text("")),
+                  BottomNavigationBarItem(
+                      icon: ShowCaseWidget(
+                        builder: Builder(
+                          builder: (context) => StatsIcon(statsScreenKey),
                         ),
-                        activeIcon: Image.asset(AppIcons.statsActive),
-                        title: Text("")),
-                    BottomNavigationBarItem(
-                        icon: ShowCaseWidget(
-                          builder: Builder(
-                            builder: (context) => SettingIcon(settingScreenKey),
-                          ),
-                          onFinish: () {
-                            alarmScreenKey.currentState.showGoodLuckShowCase();
-                          },
+                        onFinish: () {
+                          showStatsToolTip();
+                        },
+                      ),
+                      activeIcon: Image.asset(AppIcons.statsActive),
+                      title: Text("")),
+                  BottomNavigationBarItem(
+                      icon: ShowCaseWidget(
+                        builder: Builder(
+                          builder: (context) => SettingIcon(settingScreenKey),
                         ),
-                        activeIcon: Image.asset(AppIcons.settingActive),
-                        title: Text(""))
-                  ],
-                );
-              },
+                        onFinish: () {
+                          alarmScreenKey.currentState.showGoodLuckShowCase();
+                        },
+                      ),
+                      activeIcon: Image.asset(AppIcons.settingActive),
+                      title: Text(""))
+                ],
+              ),
             ));
       },
     );
+  }
+
+  void onTapItem(int index){
+
   }
 
   static void showToolTip() {
@@ -361,7 +370,7 @@ class StatsIconState extends AppScreenState<StatsIcon> {
 
 LinearGradient getLinerGradient(SettingProvider model) {
   return LinearGradient(
-      begin: Alignment.topCenter,
+      begin: Alignment.center,
       end: Alignment.bottomCenter,
       colors: [
         model.activateColorfulTheme

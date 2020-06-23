@@ -108,56 +108,59 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
             SizedBox(
               height: 20,
             ),
-            Center(
-              child: AnimatedOpacity(
-                opacity: _gameState == 1 ? 0 : 1.0,
-                duration: Duration(milliseconds: 800),
-                child: Container(
-                  margin: EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 40.0),
-                  padding: EdgeInsets.all(10.0),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(14.0),
-                    //  color: Colors.black.withOpacity(.1),
-                  ),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    children: _gamesImages
-                        .map((e) => GestureDetector(
-                            onTap: () {
-                              if (_gameState != 0) {
-                                return;
-                              }
-                              setState(() {
-                                if (this.happyFace.contains(e)) {
-                                  if (_guessFaces.contains(e)) {
-                                    _guessFaces.remove(e);
-                                  } else {
-                                    this._guessFaces.add(e);
-                                  }
-                                  if (_guessFaces.length == 3) {
-                                    doVibrationForCorrect();
-                                    createFaces(byAdd: false);
-                                  }
-                                } else {
-                                  doVibrationForWrong();
-                                  if (_addedCard == 7) {
-                                    Navigator.of(context).pushReplacement(
-                                        MaterialPageRoute(
-                                            builder: (BuildContext context) {
-                                      return AlarmEndScreen();
-                                    }));
-                                  } else {
-                                    createFaces(byAdd: true);
-                                  }
+            Container(
+              height: MediaQuery.of(context).size.height * 0.7,
+              child: Center(
+                child: AnimatedOpacity(
+                  opacity: _gameState == 1 ? 0 : 1.0,
+                  duration: Duration(milliseconds: 800),
+                  child: Container(
+                    margin: EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 40.0),
+                    padding: EdgeInsets.all(10.0),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(14.0),
+                      //  color: Colors.black.withOpacity(.1),
+                    ),
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      children: _gamesImages
+                          .map((e) => GestureDetector(
+                              onTap: () {
+                                if (_gameState != 0) {
+                                  return;
                                 }
-                              });
-                            },
-                            child: AnimatedOpacity(
-                                opacity: _guessFaces.contains(e) ? 0.5 : 1.0,
-                                duration: Duration(milliseconds: 100),
-                                child: Image.asset(e))))
-                        .toList(),
+                                setState(() {
+                                  if (this.happyFace.contains(e)) {
+                                    if (_guessFaces.contains(e)) {
+                                      _guessFaces.remove(e);
+                                    } else {
+                                      this._guessFaces.add(e);
+                                    }
+                                    if (_guessFaces.length == 3) {
+                                      doVibrationForCorrect();
+                                      createFaces(byAdd: false);
+                                    }
+                                  } else {
+                                    doVibrationForWrong();
+                                    if (_addedCard == 7) {
+                                      Navigator.of(context).pushReplacement(
+                                          MaterialPageRoute(
+                                              builder: (BuildContext context) {
+                                        return AlarmEndScreen();
+                                      }));
+                                    } else {
+                                      createFaces(byAdd: true);
+                                    }
+                                  }
+                                });
+                              },
+                              child: AnimatedOpacity(
+                                  opacity: _guessFaces.contains(e) ? 0.5 : 1.0,
+                                  duration: Duration(milliseconds: 100),
+                                  child: Image.asset(e, height: MediaQuery.of(context).size.width * 0.3,))))
+                          .toList(),
+                    ),
                   ),
                 ),
               ),

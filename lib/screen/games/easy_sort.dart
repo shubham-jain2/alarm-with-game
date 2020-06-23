@@ -33,41 +33,32 @@ class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
               image: AssetImage(AppImages.easySortBG), fit: BoxFit.fill)),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: PreferredSize(
-          preferredSize: Size.fromHeight(120.0),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 20.0),
-              child: Column(
-                children: <Widget>[
-                  Text(
-                    "Easy Sort",
-                    style: AppFont.getCircular20Style(color: Colors.white),
-                  ),
-                  Text(
-                    "Ordena los objetos a la derecha o a la \n izquierda",
-                    style: AppFont.getRoboto12Style(color: Colors.white),
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
         body: Align(
           alignment: Alignment.topCenter,
           child: Container(
             padding: EdgeInsets.all(20),
+            height: MediaQuery.of(context).size.height * 0.8,
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
+                Column(
+                  children: <Widget>[
+                    Text(
+                      "Easy Sort",
+                      style: AppFont.getCircular20Style(color: Colors.white),
+                    ),
+                    Text(
+                      "Ordena los objetos a la derecha o a la \n izquierda",
+                      style: AppFont.getRoboto12Style(color: Colors.white), textAlign: TextAlign.center,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                  ],
+                ),
                 Text(
                   "$_currentScore",
                   style: AppFont.getCircular26Style(color: Colors.white),
-                ),
-                SizedBox(
-                  height: min(150, MediaQuery.of(context).size.height * 0.5),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

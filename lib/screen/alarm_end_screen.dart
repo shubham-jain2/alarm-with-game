@@ -114,6 +114,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
                         Text(
                           "Los anuncios nos ayundan a desarrollar y respaldar \n la application",
                           style: AppFont.getRoboto14Style(color: Colors.white),
+                          textAlign: TextAlign.center,
                         ),
                         SizedBox(
                           height: 6,

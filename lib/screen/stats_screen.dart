@@ -211,20 +211,23 @@ class _StatsScreenState extends State<StatsScreen> {
                 SizedBox(
                   height: 10.0,
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: <Widget>[
-                    Text(
-                      "Racha",
-                      style: AppFont.getCircular18Style(),
-                    ),
-                    Text(
-                      "Despierta temprano todo los dias \n para noperder tu racha!!",
-                      style: AppFont.getRoboto14Style(
-                          color: AppColor.appGreyColor),
-                      textAlign: TextAlign.center,
-                    )
-                  ],
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: <Widget>[
+                      Text(
+                        "Racha",
+                        style: AppFont.getCircular18Style(),
+                      ),
+                      Text(
+                        "Despierta temprano todos los días \n para no perder tu racha!!",
+                        style: AppFont.getRoboto14Style(
+                            color: AppColor.appGreyColor),
+                        textAlign: TextAlign.center,
+                      )
+                    ],
+                  ),
                 ),
               ],
             ),
