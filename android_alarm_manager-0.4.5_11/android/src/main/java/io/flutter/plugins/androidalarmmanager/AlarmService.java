@@ -5,6 +5,7 @@
 package io.flutter.plugins.androidalarmmanager;
 
 import android.app.AlarmManager;
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -12,14 +13,19 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.BitmapFactory;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.media.RingtoneManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.core.app.AlarmManagerCompat;
 import androidx.core.app.JobIntentService;
 import androidx.core.app.NotificationCompat;
@@ -160,6 +166,10 @@ public class AlarmService extends JobIntentService {
                     intervalMillis,
                     callbackHandle);
         }
+//        Uri tmpo = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+//        Uri ringtoneUri = Uri.parse("content://media/internal/audio/media/170");
+//
+//        new AsyncRingtonePlayer(context).play(ringtoneUri,0);
 
         // Create an Intent for the alarm and set the desired Dart callback handle.
         Intent alarm = new Intent(context, AlarmBroadcastReceiver.class);
@@ -430,6 +440,7 @@ public class AlarmService extends JobIntentService {
             NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
             mNotificationManager.cancel(cancelAlarmId);
         }
+        new AsyncRingtonePlayer(this).stop();
         return super.onStartCommand(intent, flags, startId);
     }
 
@@ -468,13 +479,35 @@ public class AlarmService extends JobIntentService {
         });
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void setNotificationChannelAudio(NotificationChannel notificationChannel, Uri ringtoneUri) {
+        AudioAttributes audioAttributes = new AudioAttributes.Builder()
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .setUsage(AudioAttributes.USAGE_ALARM)
+                .build();
+        notificationChannel.setSound(ringtoneUri, audioAttributes);
+        notificationChannel.enableVibration(true);
+        notificationChannel.setVibrationPattern(getVibrationPattern());
+    }
+
     private void showAlarmNotification(int alarmId, String title, String sound, boolean withFullScreen) {
         Log.d("asdf", "showAlarmNotification " + alarmId + " " + title + " " + sound + " " + withFullScreen);
         String channelId = alarmId + "";
+        //RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+        Uri ringtoneUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+        if (!TextUtils.isEmpty(sound)) {
+            ringtoneUri = Uri.parse(sound);
+        }
         NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            if (mNotificationManager.getNotificationChannel(channelId) == null)
-                mNotificationManager.createNotificationChannel(new NotificationChannel(channelId, title, NotificationManager.IMPORTANCE_HIGH));
+            NotificationChannel currentChannel = mNotificationManager.getNotificationChannel(channelId);
+            if (currentChannel == null) {
+                currentChannel = new NotificationChannel(channelId, title, NotificationManager.IMPORTANCE_HIGH);
+                setNotificationChannelAudio(currentChannel, ringtoneUri);
+                mNotificationManager.createNotificationChannel(currentChannel);
+            } else {
+                setNotificationChannelAudio(currentChannel, ringtoneUri);
+            }
         }
         PendingIntent continueIntent = PendingIntent.getActivity(this
                 , alarmId, getActivityIntent(this, alarmId, sound)
@@ -485,17 +518,17 @@ public class AlarmService extends JobIntentService {
         NotificationCompat.Builder mBuilder =
                 new NotificationCompat.Builder(this, channelId)
                         .setSmallIcon(R.drawable.ic_stat_icon)
+                        .setVibrate(getVibrationPattern())
                         .setLargeIcon(BitmapFactory.decodeResource(getResources(),
                                 R.drawable.ic_launcher))
                         .setContentTitle(title)
                         .setContentText(new SimpleDateFormat("EEE hh:mm aa", new Locale("es", "ES")).format(new Date()));
         mBuilder.setContentIntent(continueIntent);
-//        mBuilder.setDefaults(Notification.DEFAULT_SOUND);
-        //TODO replace uri with the sound saved in alarm
-        mBuilder.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
         mBuilder.setPriority(PRIORITY_HIGH);
         mBuilder.setCategory(CATEGORY_ALARM);
 
+//        new AsyncRingtonePlayer(this).play(ringtoneUri, 0);
+        mBuilder.setSound(ringtoneUri, AudioManager.STREAM_ALARM);
         if (withFullScreen) {
             mBuilder.setFullScreenIntent(continueIntent, true);
         }
@@ -504,8 +537,14 @@ public class AlarmService extends JobIntentService {
 
         mBuilder.addAction(new NotificationCompat.Action(-1, "Cancel", cancelIntent));
         mBuilder.addAction(new NotificationCompat.Action(-1, "Continue", continueIntent));
-        mNotificationManager.notify(alarmId, mBuilder.build());
+        Notification notifiation = mBuilder.build();
+        notifiation.flags |= Notification.FLAG_INSISTENT;
+        mNotificationManager.notify(alarmId, notifiation);
         setVibration();
+    }
+
+    public static long[] getVibrationPattern() {
+        return new long[]{0, 500, 1000};
     }
 
     private void setVibration() {

@@ -22,7 +22,6 @@ class AlarmShowActivity : FlutterActivity() {
 
     private val sharedData: HashMap<String, Int> = HashMap()
     private var methodChannel: MethodChannel? = null
-    private var currentRingtone: Ringtone? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,9 +30,6 @@ class AlarmShowActivity : FlutterActivity() {
 //        Log.d("asdf", "AlarmShowActivity with alarmId2 = " + savedInstanceState?.get("alarmId"))
         //TODO replace uri with the sound saved in alarm
         val alarmSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-        val manager = RingtoneManager(this)
-        currentRingtone = RingtoneManager.getRingtone(this, alarmSound)
-        currentRingtone?.play()
     }
 
     override fun onCreateView(name: String?, context: Context?, attrs: AttributeSet?): View? {
@@ -73,29 +69,14 @@ class AlarmShowActivity : FlutterActivity() {
                 val ringtoneUri = (call.arguments as String).toInt()
                 Log.d("asdf", "try to play ringtone with uri : $ringtoneUri")
                 val mgr = RingtoneManager(this)
-//                mgr.setType(RingtoneManager.TYPE_ALARM);
-
-//                val tmp = MediaStore.Audio.Media.getc
-//                val index = mgr.getRingtonePosition(DEFAULT_RINGTONE_URI)
-                currentRingtone = mgr.getRingtone(0)// Uri.parse(ringtoneUri)))
-                currentRingtone?.audioAttributes = AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ALARM)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build()
-//                RingtoneManager.get()
-//                currentRingtone?.play()
             } else if (call.method!!.contentEquals("stopRingtone")) {
                 Log.d("Asdf", "stop ringoten")
-                currentRingtone?.stop()
-                currentRingtone = null
             }
         }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        currentRingtone?.stop()
-        currentRingtone = null
     }
 
     override fun onNewIntent(intent: Intent) {
