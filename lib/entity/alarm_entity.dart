@@ -119,40 +119,40 @@ class AlarmEntity {
   DateTime nextTriggerTimestamp() {
     if (repeatDays.isEmpty) return null;
 
-    final DateFormat df = new DateFormat('hh:mm a');
-    final triggerTime = df.parse(time);
-    final nowStamp = new DateTime.now();
+    final nowDateTime = new DateTime.now();
+    final triggerDateTime = DateFormat('hh:mm a').parse(time);
+    var triggerTodayTime = DateTime(nowDateTime.year, nowDateTime.month,
+        nowDateTime.day, triggerDateTime.hour, triggerDateTime.minute);
     var includeToday = false;
 
     //Checking if trigger time is more than current time
-    if (triggerTime.hour > nowStamp.hour ||
-        (triggerTime.hour == nowStamp.hour &&
-            triggerTime.minute > nowStamp.minute + 1)) {
-      //Fail safe check : trigger time should be at least 1 minute more then the current time to make sure, alarm doesn't ring immediately when set for today
+    if (triggerTodayTime.difference(nowDateTime).inSeconds > 20) {
+      //Fail safe check : trigger time should be at least 20 seconds more then the current time to make sure
+      // , alarm doesn't ring immediately when set for today
 
       //when trigger time is more then current time, next trigger day can be == today, otherwise next trigger day must be > today
       includeToday = true;
     }
-    final today = nowStamp.weekday;
+    final today = nowDateTime.weekday;
     final nextWeekday = repeatDays.firstWhere((element) {
           return includeToday ? (element + 1) >= today : (element + 1) > today;
         }, orElse: () => repeatDays[0]) +
         1;
 
-    var resultStamp = new DateTime(nowStamp.year, nowStamp.month, nowStamp.day,
-        triggerTime.hour, triggerTime.minute);
+//    var resultStamp = new DateTime(nowDateTime.year, nowDateTime.month,
+//        nowDateTime.day, triggerTodayTime.hour, triggerTodayTime.minute);
 
     final daysToAdd = (nextWeekday - today + 7) % 7;
     if (daysToAdd > 0)
-      resultStamp = resultStamp.add(Duration(
+      triggerTodayTime = triggerTodayTime.add(Duration(
         days: daysToAdd,
       ));
     //when next trigger day is same as today and time has past now, schedule for next week
-    if (nowStamp.isAfter(resultStamp))
-      resultStamp = resultStamp.add(Duration(
+    if (nowDateTime.isAfter(triggerTodayTime))
+      triggerTodayTime = triggerTodayTime.add(Duration(
         days: 7,
       ));
-    return resultStamp;
+    return triggerTodayTime;
   }
 
   @override
@@ -164,7 +164,7 @@ class AlarmEntity {
     id = getUniqueId();
   }
 
-  ValueKey getKey(){
+  ValueKey getKey() {
     return ValueKey(id);
   }
 }
