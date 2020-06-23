@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/game_helper.dart';
+import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
 import 'package:behend/screen/games/easy_sort.dart';
@@ -253,6 +254,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _cancelAction() {
+    AlarmManager.stopRingtone();
     updateScoreCard(hasAdd: false);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
@@ -262,6 +264,8 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _continue(AlarmProvider provider) {
+    AlarmManager.stopRingtone();
+
     final games = [
       SearchPathScreen(),
       EasySortScreen(),
