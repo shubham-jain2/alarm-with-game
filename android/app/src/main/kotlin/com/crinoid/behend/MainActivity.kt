@@ -8,6 +8,7 @@ import android.media.AudioAttributes
 import android.media.AudioAttributes.USAGE_ALARM
 import android.media.Ringtone
 import android.media.RingtoneManager
+import android.net.Uri
 import android.util.Log
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -42,9 +43,11 @@ class MainActivity : FlutterActivity() {
                 var i = 0
                 while (cursor.moveToNext()) {
                     val notificationTitle: String = cursor.getString(RingtoneManager.TITLE_COLUMN_INDEX)
-//                    val notificationUri: String = manager.getRingtoneUri(i++).path!!// cursor.getString(RingtoneManager.URI_COLUMN_INDEX).toString() + "/" + cursor.getString(RingtoneManager.ID_COLUMN_INDEX)
+                    val notificationUri: String = manager.getRingtoneUri(i++).path!!// cursor.getString(RingtoneManager.URI_COLUMN_INDEX).toString() + "/" + cursor.getString(RingtoneManager.ID_COLUMN_INDEX)
+                    val ringtoneURI: Uri = manager.getRingtoneUri(cursor.position)
+                    val stringUri = ringtoneURI.toString()
                     //instead of using the URI, using the position ixn cursor
-                    list[notificationTitle] = "${i++}"
+                    list[notificationTitle] = stringUri//notificationUri//"${i++}"
                 }
 //                cursor.close()
                 result.success(list)
