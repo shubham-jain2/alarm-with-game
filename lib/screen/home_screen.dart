@@ -72,7 +72,8 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
                 alignment: Alignment.bottomCenter,
                 children: <Widget>[
                   Container(
-                    height: MediaQuery.of(context).size.height - 50,
+                    padding: EdgeInsets.only(bottom: 50),
+                    height: MediaQuery.of(context).size.height,
                     decoration: _currentIndex == 2
                         ? BoxDecoration()
                         : BoxDecoration(gradient: getLinerGradient(s)),
@@ -95,51 +96,53 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
                     ),
                   ),
                   Container(
+                    width: MediaQuery.of(context).size.width,
                     decoration: BoxDecoration(
-
                         gradient: LinearGradient(
                           colors: [
-                            AppColor.appBackgroundColor.withOpacity(0.0),
+                            AppColor.appBackgroundColor.withOpacity(0.2),
                             AppColor.appBackgroundColor
                           ],
                           begin: Alignment.topCenter,
                           end: Alignment.center,
+                          stops: [0.0, 0.3]
                         )),
-                    height: 20,
+
+                    height: 60,
+                    child:  Container(
+                      width: MediaQuery.of(context).size.width * 0.6,
+                      child: Padding(
+                        padding:  EdgeInsets.only(left: 0, right: 0, top: 5.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: <Widget>[
+                            GestureDetector(
+                              onTap: () => onTapItem(0),
+                              child: _currentIndex == 0
+                                  ? Image.asset(AppIcons.alarmActive)
+                                  : Image.asset(AppIcons.alarmInactive),
+                            ),
+                            GestureDetector(
+                              onTap: () => onTapItem(1),
+                              child: _currentIndex == 1
+                                  ? Image.asset(AppIcons.statsActive)
+                                  : Image.asset(AppIcons.statsInActive),
+                            ),
+                            GestureDetector(
+                              onTap: () => onTapItem(2),
+                              child: _currentIndex == 2
+                                  ? Image.asset(AppIcons.settingActive)
+                                  : Image.asset(AppIcons.settingInActive),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
                   )
                 ],
               ),
-              Container(
-                color: AppColor.appBackgroundColor,
-                  width: MediaQuery.of(context).size.width * 0.7,
-                  height: 30,
 
-                  child: Container(
-                    width: MediaQuery.of(context).size.width * 0.5,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        GestureDetector(
-                          onTap: () => onTapItem(0),
-                          child: _currentIndex == 0
-                              ? Image.asset(AppIcons.alarmActive)
-                              : Image.asset(AppIcons.alarmInactive),
-                        ),
-                        GestureDetector(
-                          onTap: () => onTapItem(1),
-                          child: _currentIndex == 1
-                              ? Image.asset(AppIcons.statsActive)
-                              : Image.asset(AppIcons.statsInActive),
-                        ),
-                        GestureDetector(
-                          onTap: () => onTapItem(2),
-                          child: _currentIndex == 2
-                              ? Image.asset(AppIcons.settingActive)
-                              : Image.asset(AppIcons.settingInActive),
-                        )
-                      ],
-                    ),
-                  )),
+
             ],
           ),
         );
@@ -147,8 +150,10 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
     );
   }
 
-  onTapItem(int index) => _controller.animateToPage(0,
+  onTapItem(int index) =>
+   _controller.animateToPage(index,
       duration: Duration(milliseconds: 500), curve: Curves.easeOut);
+
 
   static void showToolTip() {
     WidgetsBinding.instance.addPostFrameCallback((_) {

@@ -128,7 +128,7 @@ class _StatsScreenState extends State<StatsScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         Text(
-                          "${provider.crowns} ${provider.crowns > 1 ? "Coronas" : "Corona"}",
+                          "${provider.crowns} Coronas",
                           style: AppFont.getCircular18Style(),
                         ),
                         Text(
