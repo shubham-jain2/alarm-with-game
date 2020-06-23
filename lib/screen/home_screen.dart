@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
-import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/screen/setting_screen.dart';
 import 'package:behend/screen/stats_screen.dart';
 import 'package:behend/utils/app_color.dart';
@@ -66,97 +65,90 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
 
     return Consumer<SettingProvider>(
       builder: (context, s, child) {
-        return Scaffold(
-            backgroundColor: AppColor.appBackgroundColor,
-//               appBar: PreferredSize(
-//                 preferredSize: Size.fromHeight(50),
-//                 child:  Center(
-//                     child: Padding(
-//                       padding: const EdgeInsets.only(top: 50.0, bottom: 20.0),
-//                       child: Image.asset(AppImages.logo),
-//                     )),
-//               ),
-            body: Container(
-              decoration: _currentIndex == 2
-                  ? BoxDecoration()
-                  : BoxDecoration(gradient: getLinerGradient(s)),
-              child: PageView(
-                physics: NeverScrollableScrollPhysics(),
-                onPageChanged: (index) {
-                  setState(() {
-                    _currentIndex = index;
-                  });
-                },
-                controller: _controller,
-                children: [
-                  AlarmScreen(() {
-                    // process stats
-                    showStatsToolTip();
-                  }, alarmScreenKey),
-                  StatsScreen(),
-                  SettingScreen()
-                ],
-              ),
-            ),
-            // new
-            bottomNavigationBar: Container(
-              width: MediaQuery.of(context).size.width,
-              decoration: BoxDecoration(
-                  color: Colors.blue,
-                  gradient: LinearGradient(
-                      colors: [
-                        AppColor.appBlueColor.withOpacity(00),
-                        AppColor.appBlueColor.withOpacity(0.0)
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      stops: [0.0, 0.5])),
-              child: BottomNavigationBar(
-                backgroundColor: Colors.transparent,
-                elevation: 0.0,
-                onTap: (index) {
-                  _controller.animateToPage(index,
-                      duration: Duration(milliseconds: 200),
-                      curve: Curves.ease);
-                },
-                currentIndex: _currentIndex,
-                items: [
-                  BottomNavigationBarItem(
-                      icon: Image.asset(AppIcons.alarmInactive),
-                      activeIcon: Image.asset(AppIcons.alarmActive),
-                      title: Text("")),
-                  BottomNavigationBarItem(
-                      icon: ShowCaseWidget(
-                        builder: Builder(
-                          builder: (context) => StatsIcon(statsScreenKey),
-                        ),
-                        onFinish: () {
+        return Material(
+          child: Column(
+            children: <Widget>[
+              Stack(
+                alignment: Alignment.bottomCenter,
+                children: <Widget>[
+                  Container(
+                    height: MediaQuery.of(context).size.height - 50,
+                    decoration: _currentIndex == 2
+                        ? BoxDecoration()
+                        : BoxDecoration(gradient: getLinerGradient(s)),
+                    child: PageView(
+                      physics: NeverScrollableScrollPhysics(),
+                      onPageChanged: (index) {
+                        setState(() {
+                          _currentIndex = index;
+                        });
+                      },
+                      controller: _controller,
+                      children: [
+                        AlarmScreen(() {
+                          // process stats
                           showStatsToolTip();
-                        },
-                      ),
-                      activeIcon: Image.asset(AppIcons.statsActive),
-                      title: Text("")),
-                  BottomNavigationBarItem(
-                      icon: ShowCaseWidget(
-                        builder: Builder(
-                          builder: (context) => SettingIcon(settingScreenKey),
-                        ),
-                        onFinish: () {
-                          alarmScreenKey.currentState.showGoodLuckShowCase();
-                        },
-                      ),
-                      activeIcon: Image.asset(AppIcons.settingActive),
-                      title: Text(""))
+                        }, alarmScreenKey),
+                        StatsScreen(),
+                        SettingScreen()
+                      ],
+                    ),
+                  ),
+                  Container(
+                    decoration: BoxDecoration(
+
+                        gradient: LinearGradient(
+                          colors: [
+                            AppColor.appBackgroundColor.withOpacity(0.0),
+                            AppColor.appBackgroundColor
+                          ],
+                          begin: Alignment.topCenter,
+                          end: Alignment.center,
+                        )),
+                    height: 20,
+                  )
                 ],
               ),
-            ));
+              Container(
+                color: AppColor.appBackgroundColor,
+                  width: MediaQuery.of(context).size.width * 0.7,
+                  height: 30,
+
+                  child: Container(
+                    width: MediaQuery.of(context).size.width * 0.5,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        GestureDetector(
+                          onTap: () => onTapItem(0),
+                          child: _currentIndex == 0
+                              ? Image.asset(AppIcons.alarmActive)
+                              : Image.asset(AppIcons.alarmInactive),
+                        ),
+                        GestureDetector(
+                          onTap: () => onTapItem(1),
+                          child: _currentIndex == 1
+                              ? Image.asset(AppIcons.statsActive)
+                              : Image.asset(AppIcons.statsInActive),
+                        ),
+                        GestureDetector(
+                          onTap: () => onTapItem(2),
+                          child: _currentIndex == 2
+                              ? Image.asset(AppIcons.settingActive)
+                              : Image.asset(AppIcons.settingInActive),
+                        )
+                      ],
+                    ),
+                  )),
+            ],
+          ),
+        );
       },
     );
   }
 
-  void onTapItem(int index){
-
-  }
+  onTapItem(int index) => _controller.animateToPage(0,
+      duration: Duration(milliseconds: 500), curve: Curves.easeOut);
 
   static void showToolTip() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
