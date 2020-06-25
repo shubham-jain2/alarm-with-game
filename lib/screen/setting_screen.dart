@@ -57,7 +57,7 @@ class SettingScreen extends StatelessWidget {
                     ),
                     ListTile(
                       title: Text(
-                        "Racha de fin de semana",
+                        "Racha de Fin de Semana",
                         style: AppFont.getCircular18Style(),
                       ),
                       trailing: Checkbox(
@@ -80,7 +80,7 @@ class SettingScreen extends StatelessWidget {
                     ),
                     ListTile(
                       title: Text(
-                        "Política de privacidad",
+                        "Política de Privacidad",
                         style: AppFont.getCircular18Style(),
                       ),
                       onTap: () => Navigator.push(
