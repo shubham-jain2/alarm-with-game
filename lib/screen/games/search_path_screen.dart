@@ -203,76 +203,72 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
               image: AssetImage(AppImages.pathBg), fit: BoxFit.fill)),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: PreferredSize(
-          preferredSize: Size.fromHeight(120),
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 20.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Column(
-                    children: <Widget>[
-                      Text(
-                        "Memory Path",
-                        style: AppFont.getCircular20Style(color: Colors.white),
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Center(
-                        child: Text(
-                          "Memoriza el camino correcto",
-                          textAlign: TextAlign.center,
-                          style: AppFont.getRoboto14Style(color: Colors.white),
+        body: SafeArea(
+          child: Container(
+           // padding: EdgeInsets.only(top: 20),
+            alignment: Alignment.center,
+            height: MediaQuery.of(context).size.height * 0.7,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Column(
+                      children: <Widget>[
+                        Text(
+                          "Memory Path",
+                          style: AppFont.getCircular20Style(color: Colors.white),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Center(
+                          child: Text(
+                            "Memoriza el camino correcto",
+                            textAlign: TextAlign.center,
+                            style: AppFont.getRoboto14Style(color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                Text(
+                  _currentScore.toString(),
+                  style: AppFont.getCircular26Style(color: Colors.white),
+                ),
+                Center(
+                  child: GestureDetector(
+                    onPanStart: (c) {
+                      _panGestureOnBoard(c.localPosition);
+                    },
+                    onPanUpdate: (c) {
+                      _panGestureOnBoard(c.localPosition);
+                    },
+                    child: AnimatedOpacity(
+                      duration: Duration(milliseconds: _roundStartDelay),
+                      opacity: _gameState == 5 ? 0 : 1.0,
+                      child: Container(
+                        key: _gameBoardKey,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: this
+                              .items
+                              .asMap()
+                              .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
+                              .values
+                              .toList(),
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          //crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Text(
-              _currentScore.toString(),
-              style: AppFont.getCircular26Style(color: Colors.white),
-            ),
-            SizedBox(
-              height: min(150, MediaQuery.of(context).size.height * 0.5),
-            ),
-            Center(
-              child: GestureDetector(
-                onPanStart: (c) {
-                  _panGestureOnBoard(c.localPosition);
-                },
-                onPanUpdate: (c) {
-                  _panGestureOnBoard(c.localPosition);
-                },
-                child: AnimatedOpacity(
-                  duration: Duration(milliseconds: _roundStartDelay),
-                  opacity: _gameState == 5 ? 0 : 1.0,
-                  child: Container(
-                    key: _gameBoardKey,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: this
-                          .items
-                          .asMap()
-                          .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
-                          .values
-                          .toList(),
                     ),
                   ),
-                ),
-              ),
-            )
-          ],
+                )
+              ],
+            ),
+          ),
         ),
       ),
     );

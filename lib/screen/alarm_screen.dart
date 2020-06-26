@@ -151,7 +151,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 ],
               ),
               floatingActionButton: Padding(
-                padding: EdgeInsets.only(bottom: 30.0),
+                padding: EdgeInsets.only(bottom: 20.0),
                 child: FloatingActionButton(
                   onPressed: () {
                     if (provider.getsavedAlarms().length == 30) {

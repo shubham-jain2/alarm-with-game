@@ -174,7 +174,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
                             height: 6,
                           ),
                           Text(
-                            "${weekDays[DateTime.now().weekday - 1]} · ${DateTime.now().day} ${allMonths[DateTime.now().month - 1]}",
+                            "${weekDays[DateTime.now().weekday - 1]} · ${allMonths[DateTime.now().month - 1]}  ${DateTime.now().day}",
                             style:
                                 AppFont.getCircular18Style(color: Colors.white),
                           ),

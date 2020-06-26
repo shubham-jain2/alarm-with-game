@@ -379,7 +379,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 16.0),
             child: Text(
-              "Juengo",
+              "Juego",
               style: AppFont.getCircular18Style(),
             ),
           ),

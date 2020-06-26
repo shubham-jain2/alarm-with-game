@@ -34,11 +34,11 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
     "Suprise Me"
   ];
   final List<String> _subtitles = [
-    "Memorize the position of the dangerous zones",
-    "Sort the objects correctly to the right or left",
-    "Touch only the smiling faces",
-    "The color written is the color painted?",
-    "Play random game everyday"
+    "Memoriza el camino correcto",
+    "Ordena los objetos a la derecha o a la izquierda",
+    "Toca solo las caras sonrientes",
+    "El color escrito es el color pintado?",
+    "Juega al azar todos los días"
   ];
   final games = [
     SearchPathScreen(),
