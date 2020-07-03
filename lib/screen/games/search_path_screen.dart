@@ -205,7 +205,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
         backgroundColor: Colors.transparent,
         body: SafeArea(
           child: Container(
-           // padding: EdgeInsets.only(top: 20),
+            padding: EdgeInsets.only(top: 30),
             alignment: Alignment.center,
             height: MediaQuery.of(context).size.height * 0.7,
             child: Column(

@@ -9,6 +9,7 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/app_strings.dart';
+import 'package:behend/utils/custom_switch.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:behend/utils/show_case_utils.dart';
 import 'package:flutter/cupertino.dart';
@@ -434,6 +435,11 @@ class AlarmRowWidget extends StatefulWidget {
 }
 
 class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
+
+  final activeThumb = [AppIcons.activeThumbImage1, AppIcons.activeThumbImage2, AppIcons.activeThumbImage3, AppIcons.activeThumbImage4];
+
+
+
   Widget _buildChild(BuildContext context, ReorderableItemState state) {
     BoxDecoration decoration;
 
@@ -647,9 +653,10 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
                               ),
                             ],
                           ),
-                          CupertinoSwitch(
+                          CustomSwitch(
+                            key: ValueKey(entity.id),
                               activeColor: entity.gameColor,
-                              trackColor: AppColor.switchTrackColor,
+                              color: entity.gameColor,
                               value: entity.active,
                               onChanged: (value) {
                                 //  alarms[position].active = value;

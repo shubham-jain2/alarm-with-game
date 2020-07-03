@@ -38,7 +38,7 @@ class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
             alignment: Alignment.topCenter,
             child: Container(
               
-              padding: EdgeInsets.all(20),
+              padding: EdgeInsets.all(30),
               height: MediaQuery.of(context).size.height * 0.8,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -62,94 +62,103 @@ class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
                     "$_currentScore",
                     style: AppFont.getCircular26Style(color: Colors.white),
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    //crossAxisAlignment: ,
+                  Stack(
+                    alignment: Alignment.topCenter,
                     children: <Widget>[
-                      GestureDetector(
-                          child: Image.asset(AppImages.blue_left),
-                          onTap: () {
-                            if (!_game[_currentIndex]) doVibrationForWrong();
-                            if (_game[_currentIndex]) doVibrationForCorrect();
-                            _controller.triggerLeft();
-                          }),
-                      Expanded(
-                        child: AspectRatio(
-                          aspectRatio: 1.0,
-                          child: Container(
-                            padding: EdgeInsets.only(bottom: 30),
-                            child: IgnorePointer(
-                              ignoring: true,
-                              child: TinderSwapCard(
-                                orientation: AmassOrientation.TOP,
-                                totalNum: _game.length,
-                                stackNum: 4,
-                                swipeEdge: 4.0,
-                                maxWidth: 200,
-                                maxHeight: 200,
-                                //MediaQuery.of(context).size.width * 0.9,
-                                minWidth: 50,
-                                //MediaQuery.of(context).size.width * 0.8,
-                                minHeight: 50,
-                                //MediaQuery.of(context).size.width * 0.8,
-                                cardBuilder: (context, index) => Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(14.0),
-                                  ),
-                                  child: Image.asset(
-                                    _game[index]
-                                        ? AppImages.logo_blue
-                                        : AppImages.logo_green,
+                      Positioned(
+                          bottom: 50,
+                          child: Image.asset(AppImages.easySortCardBG)),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //crossAxisAlignment: ,
+                        children: <Widget>[
+                          GestureDetector(
+                              child: Image.asset(AppImages.blue_left),
+                              onTap: () {
+                                if (!_game[_currentIndex]) doVibrationForWrong();
+                                if (_game[_currentIndex]) doVibrationForCorrect();
+                                _controller.triggerLeft();
+                              }),
+                          Expanded(
+                            child: AspectRatio(
+                              aspectRatio: 1.0,
+                              child: Container(
+                                padding: EdgeInsets.only(bottom: 30),
+                                child: IgnorePointer(
+                                  ignoring: true,
+                                  child: TinderSwapCard(
+                                    orientation: AmassOrientation.TOP,
+                                    totalNum: _game.length,
+                                    stackNum: 4,
+                                    swipeEdge: 4.0,
+                                    maxWidth: 200,
+                                    maxHeight: 200,
+                                    //MediaQuery.of(context).size.width * 0.9,
+                                    minWidth: 50,
+                                    //MediaQuery.of(context).size.width * 0.8,
+                                    minHeight: 50,
+                                    //MediaQuery.of(context).size.width * 0.8,
+                                    cardBuilder: (context, index) => Container(
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(14.0),
+                                      ),
+                                      child: Image.asset(
+                                        _game[index]
+                                            ? AppImages.logo_blue
+                                            : AppImages.logo_green,
+                                      ),
+                                    ),
+                                    cardController: _controller,
+                                    swipeUpdateCallback: (DragUpdateDetails details,
+                                        Alignment align) {},
+                                    swipeCompleteCallback:
+                                        (CardSwipeOrientation orientation,
+                                            int index) async {
+                                      _currentIndex += 1;
+                                      if (orientation == CardSwipeOrientation.LEFT &&
+                                              _game[index] ||
+                                          orientation == CardSwipeOrientation.RIGHT &&
+                                              !_game[index]) {
+                                        _currentScore -= 1;
+                                        if (_currentScore == 0) {
+                                          Navigator.of(context).pushReplacement(
+                                              MaterialPageRoute(
+                                                  builder: (BuildContext context) {
+                                            return AlarmEndScreen();
+                                          }));
+                                        }
+                                      } else {
+                                        if (_allTimeScore == 30) {
+                                          Navigator.of(context).pushReplacement(
+                                              MaterialPageRoute(
+                                                  builder: (BuildContext context) {
+                                            return AlarmEndScreen();
+                                          }));
+                                        }
+
+                                        _allTimeScore += 1;
+                                        _currentScore += 1;
+                                      }
+                                      setState(() {});
+
+                                      /// Get orientation & index of swiped card!
+                                    },
                                   ),
                                 ),
-                                cardController: _controller,
-                                swipeUpdateCallback: (DragUpdateDetails details,
-                                    Alignment align) {},
-                                swipeCompleteCallback:
-                                    (CardSwipeOrientation orientation,
-                                        int index) async {
-                                  _currentIndex += 1;
-                                  if (orientation == CardSwipeOrientation.LEFT &&
-                                          _game[index] ||
-                                      orientation == CardSwipeOrientation.RIGHT &&
-                                          !_game[index]) {
-                                    _currentScore -= 1;
-                                    if (_currentScore == 0) {
-                                      Navigator.of(context).pushReplacement(
-                                          MaterialPageRoute(
-                                              builder: (BuildContext context) {
-                                        return AlarmEndScreen();
-                                      }));
-                                    }
-                                  } else {
-                                    if (_allTimeScore == 30) {
-                                      Navigator.of(context).pushReplacement(
-                                          MaterialPageRoute(
-                                              builder: (BuildContext context) {
-                                        return AlarmEndScreen();
-                                      }));
-                                    }
-
-                                    _allTimeScore += 1;
-                                    _currentScore += 1;
-                                  }
-                                  setState(() {});
-
-                                  /// Get orientation & index of swiped card!
-                                },
                               ),
                             ),
                           ),
-                        ),
-                      ),
-                      GestureDetector(
-                        child: Image.asset(AppImages.green_right),
-                        onTap: () {
-                          if (_game[_currentIndex]) doVibrationForWrong();
-                          if (!_game[_currentIndex]) doVibrationForCorrect();
-                          _controller.triggerRight();
-                        },
+                          GestureDetector(
+                            child: Image.asset(AppImages.green_right),
+                            onTap: () {
+                              if (_game[_currentIndex]) doVibrationForWrong();
+                              if (!_game[_currentIndex]) doVibrationForCorrect();
+                              _controller.triggerRight();
+                            },
+                          ),
+                        ],
                       ),
                     ],
                   ),
