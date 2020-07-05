@@ -16,6 +16,7 @@ import 'package:behend/screen/games/known_color.dart';
 import 'package:behend/screen/games/search_path_screen.dart';
 import 'package:behend/screen/games/smiles_for_miles.dart';
 import 'package:behend/screen/privacy_policy_screen.dart';
+import 'package:behend/screen/tool_tips.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/material.dart';
@@ -152,7 +153,7 @@ class MyApp extends StatelessWidget {
           // closer together (more dense) than on mobile platforms.
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        //home: EasySortScreen(),
+        //home: exampleToolTips(),
         home: HomeScreen(),
       ),
     );

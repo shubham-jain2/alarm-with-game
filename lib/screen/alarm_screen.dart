@@ -155,36 +155,36 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                 padding: EdgeInsets.only(bottom: 20.0),
                 child: FloatingActionButton(
                   onPressed: () {
-                    if (provider.getsavedAlarms().length == 30) {
-                      showDialog(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return AlertDialog(
-                              title: Text("Info"),
-                              content: Text("30 Alarms limit has been reached"),
-                              actions: <Widget>[
-                                FlatButton(
-                                  onPressed: () => Navigator.of(context).pop(),
-                                  child: Text("Ok"),
-                                ),
-                              ],
-                            );
-                          });
-                    } else {
-                      pushAlarmViewScreen(context);
-                    }
+//                    if (provider.getsavedAlarms().length == 30) {
+//                      showDialog(
+//                          context: context,
+//                          builder: (BuildContext context) {
+//                            return AlertDialog(
+//                              title: Text("Info"),
+//                              content: Text("30 Alarms limit has been reached"),
+//                              actions: <Widget>[
+//                                FlatButton(
+//                                  onPressed: () => Navigator.of(context).pop(),
+//                                  child: Text("Ok"),
+//                                ),
+//                              ],
+//                            );
+//                          });
+//                    } else {
+//                      pushAlarmViewScreen(context);
+//                    }
 
 //                    // for testing
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.helloMessageShown, false);
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.removeMessageShown, false);
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.statsMessageShown, false);
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.settingsMessageShown, false);
-//                    AppPreferenceUtil()
-//                        .writeBool(PreferenceKeys.goodLuckMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.helloMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.removeMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.statsMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.settingsMessageShown, false);
+                    AppPreferenceUtil()
+                        .writeBool(PreferenceKeys.goodLuckMessageShown, false);
                   },
                   backgroundColor: AppColor.appYellowColor,
                   child: Icon(Icons.add),
