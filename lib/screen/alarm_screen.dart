@@ -499,57 +499,51 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
                   builder: (BuildContext context, BoxConstraints constraints) {
                     return Center(
                       child: widget.removeAlarmSCKey != null
-                          ? (!AppPreferenceUtil()
-                                  .readBool(PreferenceKeys.removeMessageShown)
-                              ? Showcase.withWidget(
-                                  animationDuration:
-                                      Duration(milliseconds: 700),
-                                  disableAnimation: true,
-                                  key: widget.removeAlarmSCKey,
-                                  height: 100,
-                                  width: /*MediaQuery.of(context).size.width*/ constraints
-                                      .maxWidth,
-                                  overlayColor: Colors.transparent,
-                                  overlayOpacity: 0.0,
-                                  container: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        margin: EdgeInsets.only(
-                                            left: 8.0, top: 1.0),
-                                        width: /* MediaQuery.of(context).size.width*/ constraints
-                                                .maxWidth -
-                                            8,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                            color: AppColor
-                                                .showCaseBackgroundColor,
-                                            borderRadius: BorderRadius.all(
-                                                Radius.circular(14.0))),
-                                        child: Padding(
-                                            padding: const EdgeInsets.only(
-                                                top: 52.0,
-                                                bottom: 52.0,
-                                                left: 10,
-                                                right: 10),
-                                            child: Text(
-                                              AppStrings.removeAlarmMessage,
-                                              textAlign: TextAlign.center,
-                                              style: AppFont.getCircular14Style(
-                                                  color: AppColor.showTextColor,
-                                                  isBold: true),
-                                            )),
-                                      ),
-                                    ],
+                          ? Showcase.withWidget(
+                              animationDuration: Duration(milliseconds: 700),
+                              disableAnimation: true,
+                              key: widget.removeAlarmSCKey,
+                              height: 100,
+                              width: /*MediaQuery.of(context).size.width*/ constraints
+                                  .maxWidth,
+                              overlayColor: Colors.transparent,
+                              overlayOpacity: 0.0,
+                              container: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    margin:
+                                        EdgeInsets.only(left: 8.0, top: 1.0),
+                                    width: /* MediaQuery.of(context).size.width*/ constraints
+                                            .maxWidth -
+                                        8,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                        color: AppColor.showCaseBackgroundColor,
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(14.0))),
+                                    child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            top: 52.0,
+                                            bottom: 52.0,
+                                            left: 10,
+                                            right: 10),
+                                        child: Text(
+                                          AppStrings.removeAlarmMessage,
+                                          textAlign: TextAlign.center,
+                                          style: AppFont.getCircular14Style(
+                                              color: AppColor.showTextColor,
+                                              isBold: true),
+                                        )),
                                   ),
+                                ],
+                              ),
 //                               shapeBorder: ,
 //                          showcaseBackgroundColor:,
 //                          descTextStyle: ,
-                                  //   description: AppStrings.configureAlarmMessage,
-                                  child: Center(child: Container()),
-                                )
-                              : Container())
+                              //   description: AppStrings.configureAlarmMessage,
+                              child: Center(child: Container()),
+                            )
                           : Container(),
                     );
                   },
