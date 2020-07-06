@@ -30,7 +30,7 @@ class _CustomSwitchState extends State<CustomSwitch>
             begin: widget.value ? Alignment.centerRight : Alignment.centerLeft,
             end: widget.value ? Alignment.centerLeft : Alignment.centerRight)
         .animate(CurvedAnimation(
-            parent: _animationController, curve: Curves.linear));
+            parent: _animationController, curve: Curves.easeIn));
   }
 
   @override
@@ -46,7 +46,6 @@ class _CustomSwitchState extends State<CustomSwitch>
               _animationController.forward();
             }
             widget.onChanged(!widget.value);
-
           },
           child: Container(
             width: 60.0,
@@ -101,7 +100,7 @@ class _CustomSwitchState extends State<CustomSwitch>
 
   @override
   void dispose() {
-_animationController.dispose();
+    _animationController.dispose();
     super.dispose();
   }
 }

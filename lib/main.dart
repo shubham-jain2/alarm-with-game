@@ -1,31 +1,16 @@
-import 'dart:io';
-import 'dart:isolate';
-
 import 'package:android_alarm_manager/android_alarm_manager.dart';
-import 'package:behend/provider/stats_provider.dart';
-import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
-import 'package:behend/provider/game/known_color_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
+import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
-import 'package:behend/screen/alarm_end_screen.dart';
-import 'package:behend/screen/game_selector_screen.dart';
-import 'package:behend/screen/games/easy_sort.dart';
-import 'package:behend/screen/games/known_color.dart';
-import 'package:behend/screen/games/search_path_screen.dart';
-import 'package:behend/screen/games/smiles_for_miles.dart';
-import 'package:behend/screen/privacy_policy_screen.dart';
-import 'package:behend/screen/tool_tips.dart';
+import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:showcaseview/showcase_widget.dart';
-
-import 'screen/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,21 +19,23 @@ Future<void> main() async {
       .initialize(appId: "ca-app-pub-3940256099942544~3347511713");
   SharedPreferences.getInstance().then((value) {
     AppPreferenceUtil(pref: value);
-    runApp(MultiProvider(providers: [
-      ChangeNotifierProvider(
-        create: (_) => AlarmManager(),
-      ),
-      ChangeNotifierProvider(
-        create: (_) => SettingProvider(),
-      ),
-      ChangeNotifierProvider(
-        create: (_) => AlarmProvider.full(),
-      ),
-      ChangeNotifierProvider(
-        create: (_) => StatsProvider(),
-      )
-    ], child: MyApp(),
-     ));
+    runApp(MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => AlarmManager(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => SettingProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => AlarmProvider.full(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => StatsProvider(),
+        )
+      ],
+      child: MyApp(),
+    ));
   });
 }
 
@@ -153,7 +140,7 @@ class MyApp extends StatelessWidget {
           // closer together (more dense) than on mobile platforms.
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        //home: exampleToolTips(),
+        //home: BubbleShowcaseDemoApp(),
         home: HomeScreen(),
       ),
     );

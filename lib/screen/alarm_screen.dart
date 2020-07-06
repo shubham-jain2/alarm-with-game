@@ -145,9 +145,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                       builder: (context) =>
                           AlarmScreenAppBar(value: value, key: alarmAppBarKey),
                     ),
-                    onFinish: () {
-                      showRemoveAlarmShowCase();
-                    },
+                    onFinish: showRemoveAlarmShowCase,
                   ),
                 ],
               ),
@@ -435,10 +433,12 @@ class AlarmRowWidget extends StatefulWidget {
 }
 
 class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
-
-  final activeThumb = [AppIcons.activeThumbImage1, AppIcons.activeThumbImage2, AppIcons.activeThumbImage3, AppIcons.activeThumbImage4];
-
-
+  final activeThumb = [
+    AppIcons.activeThumbImage1,
+    AppIcons.activeThumbImage2,
+    AppIcons.activeThumbImage3,
+    AppIcons.activeThumbImage4
+  ];
 
   Widget _buildChild(BuildContext context, ReorderableItemState state) {
     BoxDecoration decoration;
@@ -536,11 +536,9 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
                                             child: Text(
                                               AppStrings.removeAlarmMessage,
                                               textAlign: TextAlign.center,
-                                              style: TextStyle(
+                                              style: AppFont.getCircular14Style(
                                                   color: AppColor.showTextColor,
-                                                  fontSize: 14.0,
-                                                  fontFamily: "Circular",
-                                                  fontWeight: FontWeight.bold),
+                                                  isBold: true),
                                             )),
                                       ),
                                     ],
@@ -654,7 +652,7 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
                             ],
                           ),
                           CustomSwitch(
-                            key: ValueKey(entity.id),
+                              key: ValueKey(entity.id),
                               activeColor: entity.gameColor,
                               color: entity.gameColor,
                               value: entity.active,

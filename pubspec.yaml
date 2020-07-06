@@ -38,6 +38,9 @@ dependencies:
   vibration: ^1.4.0
   showcaseview: ^0.1.5
   simple_tooltip: ^0.1.10
+  super_tooltip: ^0.9.0
+
+
 
 
   android_alarm_manager:
