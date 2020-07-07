@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
-import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/screen/setting_screen.dart';
 import 'package:behend/screen/stats_screen.dart';
 import 'package:behend/utils/app_color.dart';
@@ -154,9 +153,7 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
     );
   }
 
-  void onTapItem(int index){
-
-  }
+  void onTapItem(int index) {}
 
   static void showToolTip() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -191,6 +188,7 @@ class SettingIcon extends StatefulWidget {
 
 class SettingIconState extends AppScreenState<SettingIcon> {
   GlobalKey stettingSCKey = GlobalKey();
+  GlobalKey itemKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -201,12 +199,12 @@ class SettingIconState extends AppScreenState<SettingIcon> {
           disableAnimation: true,
           key: stettingSCKey,
           height: 100,
-          width: /*(MediaQuery.of(context).size.width / 1.6)*/ constraints
-                  .maxWidth /
-              0.54,
+          width:
+              constraints.maxWidth + MediaQuery.of(context).size.width * 0.24,
           overlayColor: Colors.transparent,
           overlayOpacity: 0.0,
           container: Container(
+            padding: EdgeInsets.only(right: 40),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -228,11 +226,8 @@ class SettingIconState extends AppScreenState<SettingIcon> {
                       child: Text(
                         AppStrings.settingMessage,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: AppColor.showTextColor,
-                            fontSize: 14.0,
-                            fontFamily: "Circular",
-                            fontWeight: FontWeight.bold),
+                        style: AppFont.getCircular14Style(
+                            color: AppColor.showTextColor, isBold: true),
                       )),
                 ),
                 Padding(
@@ -253,7 +248,10 @@ class SettingIconState extends AppScreenState<SettingIcon> {
                     showcaseBackgroundColor:,
                     descTextStyle: ,*/
           //   description: AppStrings.configureAlarmMessage,
-          child: Image.asset(AppIcons.settingInActive),
+          child: Image.asset(
+            AppIcons.settingInActive,
+            key: itemKey,
+          ),
         );
       },
     );
@@ -297,10 +295,8 @@ class StatsIconState extends AppScreenState<StatsIcon> {
               disableAnimation: true,
               key: statsSCKey,
               height: 100,
-              width: /*(MediaQuery.of(context).size.width / 3) + 10*/ /**/ (constraints
-                          .maxWidth -
-                      constraints.minWidth) +
-                  16 /*130*/,
+              width: constraints.maxWidth +
+                  MediaQuery.of(context).size.width * 0.54,
               overlayColor: Colors.transparent,
               overlayOpacity: 0.0,
               container: Center(

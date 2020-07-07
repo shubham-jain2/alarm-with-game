@@ -54,7 +54,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                                   getTextSpanForBold("Introducción \n \n"),
                                   getTextSpanForNormal(
                                       "El presente documento de Política de Privacidad establece los términos en que A&L Software usa y protege la información que es proporcionada por sus usuarios al momento de utilizar su aplicación"),
-                                  getTextSpanForBold(" Behend "),
+                                  getTextSpanForBold(" Behend. "),
                                   getTextSpanForNormal(
                                       "Esta empresa usará métodos razonables para mantener la seguridad de los datos de sus usuarios, Sin embargo, ningún sistema de seguridad es impenetrable, debido a esto, no le podemos garantizar la seguridad total de sus datos, aun asi lo aseguramos que los datos solo se emplearán de acuerdo con los términos de este documento en lo que concierne a A&L Software, sin embargo esta Política de Privacidad puede cambiar con el tiempo o ser actualizada por lo que le recomendamos y enfatizamos revisar continuamente esta página para asegurarse que está de acuerdo con dichos cambios. \n\n"),
                                   getTextSpanForBold("Como Contactarnos \n\n"),
@@ -67,6 +67,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                               onTap: openMail,
                               child: Text(
                                 "AYLsoftwareCompany@gmail.com",
+                                style: TextStyle(decoration: TextDecoration.underline),
                               ),
                             ),
                             RichText(

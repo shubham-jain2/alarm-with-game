@@ -16,6 +16,7 @@ class AppImages {
   static const String knownColorbg = imagesPath + 'known_color_bg.png';
   static const String smileMilebg = imagesPath + 'smiles_bg.png';
   static const String easySortBG = imagesPath + 'easySort_bg.png';
+  static const String easySortCardBG = imagesPath + 'easy_sort_bg.png';
   static const String pathBg = imagesPath + 'path_bg.png';
   static const String memoryFalse = imagesPath + 'memory_false.png';
   static const String memoryTrue = imagesPath + 'memory_true.png';
@@ -52,7 +53,11 @@ class AppIcons {
   static const String settingInActive = iconPath + "ic_setting_inactive.png";
   static const String statsActive = iconPath + "ic_stats_active.png";
   static const String statsInActive = iconPath + "ic_stats_inactive.png";
-  static const String activeThumbImage = iconPath + "active_thumb_circle.png";
+  static const String activeThumbImage3 = iconPath + "active_thumb_circle.png";
+  static const String activeThumbImage4 = iconPath + "Union.png";
+  static const String activeThumbImage2 = iconPath + "Union_1.png";
+  static const String activeThumbImage1 = iconPath + "Union_2.png";
+
   static const String inactiveThumbImage =
       iconPath + "inactive_thumb_image.png";
   static const String memory_path = iconPath + "memory_path.png";
@@ -64,4 +69,7 @@ class AppIcons {
   static const String reminder = iconPath + "reminder.png";
   static const String allarmIconBig = iconPath + "allarm_icon_big.png";
   static const String arrowDropUpBlack = iconPath + 'ic_drop_up.png';
+  static const String inactive_thumb = iconPath + 'inactive_thumb.png';
+
+
 }

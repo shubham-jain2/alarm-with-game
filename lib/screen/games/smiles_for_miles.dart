@@ -78,7 +78,7 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
           preferredSize: Size.fromHeight(120),
           child: SafeArea(
             child: Padding(
-              padding: EdgeInsets.only(top: 20.0),
+              padding: EdgeInsets.only(top: 30.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
@@ -117,7 +117,7 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
                   child: Container(
                     margin: EdgeInsets.fromLTRB(20.0, 20.0, 20.0, 40.0),
                     padding: EdgeInsets.all(10.0),
-                    decoration: BoxDecoration(
+                    decoration: _gamesImages.isEmpty ? BoxDecoration() : BoxDecoration(
                       color: Colors.black.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(14.0),
                       //  color: Colors.black.withOpacity(.1),

@@ -29,7 +29,7 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
               backgroundColor: Colors.transparent,
               body: SafeArea(
                 child: Container(
-                  padding: EdgeInsets.only(top: 20),
+                  padding: EdgeInsets.only(top: 30),
                   height: MediaQuery.of(context).size.height * 0.8,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

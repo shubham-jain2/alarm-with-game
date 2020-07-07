@@ -47,6 +47,14 @@ class AppFont {
         color: color ?? AppColor.appBlackColor);
   }
 
+  static TextStyle getCircular14Style({Color color, bool isBold = false}) {
+    return TextStyle(
+        fontFamily: "Circular",
+        fontSize: 14.0,
+        color: color ?? AppColor.appBlackColor,
+        fontWeight: isBold ? FontWeight.bold : FontWeight.normal);
+  }
+
   static TextStyle getRoboto14Style({Color color, bool isBold = false}) {
     return TextStyle(
         fontFamily: "Roboto",
