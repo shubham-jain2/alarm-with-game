@@ -165,6 +165,6 @@ class AlarmEntity {
   }
 
   ValueKey getKey() {
-    return ValueKey(id);
+    return ValueKey(id.toString() + title);
   }
 }

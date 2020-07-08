@@ -1,11 +1,11 @@
 class AppStrings {
   // tool-tip messages
   static const String configureAlarmMessage =
-      'Hello!! In this section you can\nconfigure your alarms...';
+      ' Hola!! en esta seccion podras\nconfigurar tus alarmas...';
   static const String removeAlarmMessage =
-      'You can remove an alarm by sliding it to\nthe left...';
-  static const String statsMessage = 'Here you can see\nyour statistics...';
+      'Puedes eliminar una alarma deslizandola a\nla izquerda...';
+  static const String statsMessage = 'Aqui podras ver tus\nestadisticas...';
   static const String settingMessage =
-      'Here you can see the options\nand configure what you just\nwant!!';
-  static const String goodLuckMessage = 'Good luck!! ';
+      'Aqui podras ver las\nopciones y configurar lo que\nquieras!!';
+  static const String goodLuckMessage = 'Suerte!!';
 }

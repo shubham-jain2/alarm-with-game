@@ -1,7 +1,5 @@
 import 'dart:math';
 
-import 'package:behend/entity/game_result.dart';
-import 'package:behend/game_helper.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
 import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +15,7 @@ class KnownColorProvider extends ChangeNotifier with GameMixins {
     KnowColor("Rojo", Colors.red, true),
     KnowColor("Negro", Colors.black, true),
     KnowColor("Morado", Colors.indigo, false),
-    KnowColor("Orange", Colors.blue, true),
+    KnowColor("Anaranjado", Colors.blue, true),
     KnowColor("Amarillo", Colors.yellow, true),
     KnowColor("Azul", Colors.blue, true),
     KnowColor("Rojo", Colors.green, false),
@@ -25,7 +23,7 @@ class KnownColorProvider extends ChangeNotifier with GameMixins {
     KnowColor("Amarillo", Colors.teal, false),
     KnowColor("Azul", Colors.grey, false),
     KnowColor("Verde", Colors.green, true),
-    KnowColor("Orange", Colors.deepOrangeAccent, true),
+    KnowColor("Anaranjado", Colors.deepOrangeAccent, true),
     KnowColor("Amarillo", Colors.teal, false),
     KnowColor("Índigo", Colors.purple, false),
     KnowColor("Morado", Colors.purple, true),
@@ -38,9 +36,8 @@ class KnownColorProvider extends ChangeNotifier with GameMixins {
     KnowColor("Amarillo", Colors.teal, false),
     KnowColor("Azul", Colors.grey, false),
     KnowColor("Verde", Colors.green, true),
-    KnowColor("Orange", Colors.deepOrangeAccent, true),
+    KnowColor("Anaranjado", Colors.deepOrangeAccent, true),
     KnowColor("Amarillo", Colors.teal, false),
-
   ];
 
   void initGame() {
@@ -75,8 +72,6 @@ class KnownColorProvider extends ChangeNotifier with GameMixins {
       } else {
         _currentScore += 1;
         _addedCard += 1;
-
-
       }
     }
     print("This is added card $_addedCard");
