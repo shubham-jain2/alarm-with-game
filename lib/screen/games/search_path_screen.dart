@@ -219,7 +219,8 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
                       children: <Widget>[
                         Text(
                           "Memory Path",
-                          style: AppFont.getCircular20Style(color: Colors.white),
+                          style:
+                              AppFont.getCircular20Style(color: Colors.white),
                         ),
                         SizedBox(
                           height: 10,
@@ -228,7 +229,8 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
                           child: Text(
                             "Memoriza el camino correcto",
                             textAlign: TextAlign.center,
-                            style: AppFont.getRoboto14Style(color: Colors.white),
+                            style:
+                                AppFont.getRoboto14Style(color: Colors.white),
                           ),
                         ),
                       ],
@@ -296,7 +298,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
             : item == 2
                 ? Image.asset(AppImages.memoryTrue)
                 : Container(
-                    margin: EdgeInsets.all(2.0),
+                    margin: EdgeInsets.all(0.0),
                     decoration: BoxDecoration(
                       color: Colors.black.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(10.0),
