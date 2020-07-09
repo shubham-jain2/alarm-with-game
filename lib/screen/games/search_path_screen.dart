@@ -282,28 +282,31 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
       mainAxisAlignment: MainAxisAlignment.center,
       children: items
           .asMap()
-          .map((i, e) => MapEntry(i, _getTileWidget(rowIndex, i, e)))
+          .map((i, e) => MapEntry(i, _getTileWidget(e)))
           .values
           .toList(),
     );
   }
 
-  Widget _getTileWidget(int columnPosition, int rowPosition, int item) {
+  Widget _getTileWidget(int item) {
     return Container(
         height: MediaQuery.of(context).size.width * 0.2,
         width: MediaQuery.of(context).size.width * 0.2,
         margin: EdgeInsets.all(2.0),
-        child: item == 3
-            ? Image.asset(AppImages.memoryFalse)
-            : item == 2
-                ? Image.asset(AppImages.memoryTrue)
-                : Container(
-                    margin: EdgeInsets.all(0.0),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(10.0),
-                      //  color: Colors.black.withOpacity(.1),
-                    )));
+        child: Stack(
+          children: <Widget>[
+            (item == 3
+                ? Image.asset(AppImages.memoryFalse)
+                : item == 2 ? Image.asset(AppImages.memoryTrue) : Container()),
+            Container(
+                margin: EdgeInsets.all(0.0),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(10.0),
+                  //  color: Colors.black.withOpacity(.1),
+                ))
+          ],
+        ));
   }
 
   void _panGestureOnBoard(Offset localPosition) {

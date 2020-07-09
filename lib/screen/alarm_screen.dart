@@ -559,14 +559,7 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
                 )
               : Container(),
           Container(
-            decoration: BoxDecoration(
-//          boxShadow: [
-//             BoxShadow(
-//              color: AppColor.switchTrackColor,
-//              blurRadius: 10.0,
-//            ),
-//          ],
-                ),
+            decoration: BoxDecoration(),
             child: Card(
               elevation: 10.0, //entity.active ? 6.0 : 1.0,
               clipBehavior: Clip.hardEdge,
