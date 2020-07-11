@@ -3,11 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-const int ALARM_ID = 99;
-
+const int ALARM_ID = 99; 
+const CHANNEL_NAME = "com.crinoid.behend.intentargs";
+const PlatformChannel = const MethodChannel(CHANNEL_NAME);
 class AlarmManager extends ChangeNotifier {
-  static const CHANNEL = "com.crinoid.behend.intentargs";
-  static const platform = const MethodChannel(CHANNEL);
   var currentArgs = {};
   BuildContext navContext;
   Map<String, dynamic> _ringtones;
@@ -20,16 +19,16 @@ class AlarmManager extends ChangeNotifier {
   get currentAlarmId => ((currentArgs["alarmId"] as int) ?? -1);
 
   Future<Map> _getIntentArgs() async =>
-      await platform.invokeMethod('getIntentArgs');
+      await PlatformChannel.invokeMethod('getIntentArgs');
 
   Future<Map> getRingtoneList() async =>
-      await platform.invokeMethod('getRingtoneList');
+      await PlatformChannel.invokeMethod('getRingtoneList');
 
   //Don't call this
   static playRingtone(String ringtoneUri) async =>
-      await platform.invokeMethod('playRingtone', ringtoneUri);
+      await PlatformChannel.invokeMethod('playRingtone', ringtoneUri);
 
-  static stopRingtone() async => await platform.invokeMethod('stopRingtone');
+  static stopRingtone() async => await PlatformChannel.invokeMethod('stopRingtone');
 
   void init(BuildContext context) {
     navContext = context;
@@ -40,7 +39,7 @@ class AlarmManager extends ChangeNotifier {
       _handleIntent();
       notifyListeners();
     });
-    platform.setMethodCallHandler((call) {
+    PlatformChannel.setMethodCallHandler((call) {
       if (call.method == "onNewIntent") {
         currentArgs = call.arguments;
         _handleIntent();

@@ -1,3 +1,4 @@
+import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
@@ -13,7 +14,12 @@ class SettingProvider extends ChangeNotifier {
   String version = "";
 
   SettingProvider() {
-    checkSystemDnd();
+    checkSystemDnd(resetPreference: true);
+    checkOverlayPermission(resetPreference: true);
+  }
+  // Check the application has access to change the overlay settings
+  static Future<bool> get isOverlayPolicyAccessGranted async {
+    return await PlatformChannel.invokeMethod('isOverlayPolicyAccessGranted');
   }
 
   static bool get isOverlay =>
@@ -22,15 +28,14 @@ class SettingProvider extends ChangeNotifier {
   bool get isDndOn => AppPreferenceUtil().readBool(PreferenceKeys.offDND);
 
   void setDnd(bool value) {
-    AppPreferenceUtil().writeBool(PreferenceKeys.offDND, value);
-    checkSystemDnd(attemptPermission: true);
-    notifyListeners();
+    AppPreferenceUtil().writeBool(PreferenceKeys.offDND, value).then((value) {
+      checkSystemDnd(attemptPermission: true);
+      notifyListeners();
+    });
   }
 
   Future<void> checkSystemDnd(
       {bool attemptPermission = false, bool resetPreference = false}) async {
-    //TODO remove this return
-    return;
     if (isDndOn) {
       if (await FlutterDnd.isNotificationPolicyAccessGranted) {
         await FlutterDnd.setInterruptionFilter(
@@ -38,22 +43,41 @@ class SettingProvider extends ChangeNotifier {
       } else {
         if (resetPreference) {
           AppPreferenceUtil().writeBool(PreferenceKeys.offDND, false);
-//          notifyListeners();
         }
         //TODO should show a dialog explaining how to enable
         if (attemptPermission) FlutterDnd.gotoPolicySettings();
       }
     } else {}
   }
+  Future<void> checkOverlayPermission(
+      {bool attemptPermission = false, bool resetPreference = false}) async {
+    if (isOverlay) {
+      if (await isOverlayPolicyAccessGranted) {
+      } else {
+        if (resetPreference) {
+          AppPreferenceUtil().writeBool(PreferenceKeys.overlay, false);
+        }
+        //TODO should show a dialog explaining how to enable
+        if (attemptPermission) gotoPolicySettings();
+      }
+    } else {}
+  }
+  // Takes to overlay system settings.
+  // Where the application gains access to change the overlay settings.
+  static void gotoPolicySettings() {
+    PlatformChannel.invokeMethod('gotoOverlaySettings');
+  }
+
 
 //  bool get isOverlay => _isOverlay;
 
   void setOverlay(bool value) {
     AppPreferenceUtil().writeBool(PreferenceKeys.overlay, value).then((val) {
       print("${PreferenceKeys.overlay} '$value' ${val ? "" : "not"} saved");
+      checkOverlayPermission(attemptPermission: true);
+      notifyListeners();
     });
 //    _isOverlay = value;
-    notifyListeners();
   }
 
   bool get weekendStreakActivated => _weekendStreakActivated;

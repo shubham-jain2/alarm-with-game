@@ -9,6 +9,8 @@ import android.media.AudioAttributes.USAGE_ALARM
 import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import android.util.Log
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -69,6 +71,11 @@ class MainActivity : FlutterActivity() {
             } else if (call.method!!.contentEquals("stopRingtone")) {
                 Log.d("Asdf", "stop ringoten")
                 currentRingtone?.stop()
+            } else if (call.method!!.contentEquals("isOverlayPolicyAccessGranted")) {
+                result.success(isOverlayPermissionEnabled())
+            } else if (call.method!!.contentEquals("gotoOverlaySettings")) {
+                showOverlaySetting()
+                result.success(true)
             }
         }
     }
@@ -88,5 +95,23 @@ class MainActivity : FlutterActivity() {
             mNotificationManager.cancel(currentAlarm)
         }
         sharedData["alarmId"] = currentAlarm
+    }
+
+    private fun isOverlayPermissionEnabled(): Boolean {
+        if (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    !Settings.canDrawOverlays(this)
+                } else {
+                    return true;
+                }) {
+            return false
+        }
+        return true
+    }
+
+    private fun showOverlaySetting() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val settingIntent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+            startActivityForResult(settingIntent, 0)
+        }
     }
 }

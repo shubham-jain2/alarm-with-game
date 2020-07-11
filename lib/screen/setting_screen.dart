@@ -18,7 +18,8 @@ class SettingScreen extends StatelessWidget {
     return Consumer<SettingProvider>(
       builder: (context, model, child) {
         model.getappInfo();
-        model.checkSystemDnd(resetPreference: true);
+        model.checkSystemDnd();
+        model.checkOverlayPermission();
         return Scaffold(
           backgroundColor: Colors.transparent,
           body: Stack(
