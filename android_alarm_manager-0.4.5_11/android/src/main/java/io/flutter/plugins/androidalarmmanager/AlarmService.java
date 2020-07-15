@@ -5,44 +5,26 @@
 package io.flutter.plugins.androidalarmmanager;
 
 import android.app.AlarmManager;
-import android.app.Notification;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.BitmapFactory;
-import android.media.AudioAttributes;
-import android.media.AudioManager;
-import android.media.RingtoneManager;
-import android.net.Uri;
-import android.os.Build;
 import android.os.Handler;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import android.text.TextUtils;
 import android.util.Log;
 
-import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.core.app.AlarmManagerCompat;
 import androidx.core.app.JobIntentService;
-import androidx.core.app.NotificationCompat;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 
@@ -50,8 +32,6 @@ import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback;
 
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
-import static androidx.core.app.NotificationCompat.CATEGORY_ALARM;
-import static androidx.core.app.NotificationCompat.PRIORITY_HIGH;
 
 public class AlarmService extends JobIntentService {
     private static final String TAG = "AlarmService";
@@ -66,9 +46,7 @@ public class AlarmService extends JobIntentService {
     /**
      * Background Dart execution context.
      */
-    private static FlutterBackgroundExecutor flutterBackgroundExecutor;
-
-    private static MethodChannel bgChannel;
+    public static FlutterBackgroundExecutor flutterBackgroundExecutor;
 
     /**
      * Schedule the alarm to be handled by the {@link AlarmService}.
@@ -86,7 +64,6 @@ public class AlarmService extends JobIntentService {
      *   <li>The given {@code callbackHandle} must correspond to a registered Dart callback. If the
      *       handle does not resolve to a Dart callback then this method does nothing.
      *   <li>A static {pluginRegistrantCallback} must exist, otherwise a {@link
-     *       PluginRegistrantException} will be thrown.
      * </ul>
      */
     public static void startBackgroundIsolate(Context context, long callbackHandle) {
@@ -100,8 +77,7 @@ public class AlarmService extends JobIntentService {
 
     /**
      * Called once the Dart isolate ({@code flutterBackgroundExecutor}) has finished initializing.
-     *
-     * <p>Invoked by {@link AndroidAlarmManagerPlugin} when it receives the {@code
+     * <p>
      * AlarmService.initialized} message. Processes all alarm events that came in while the isolate
      * was starting.
      */
@@ -237,28 +213,6 @@ public class AlarmService extends JobIntentService {
         return result;
     }
 
-    private Intent getActivityIntent(Context context, int requestCode, String sound) {
-        Intent launchIntent = null;
-        try {
-            launchIntent = new Intent(context,
-                    Class.forName("com.crinoid.behend.AlarmShowActivity"));
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-//        Intent launchIntent = context.getPackageManager().getLaunchIntentForPackage("com.crinoid.behend");
-        assert launchIntent != null;
-        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        launchIntent.putExtra("alarmId", requestCode);
-        launchIntent.putExtra("sound", sound);
-
-        return launchIntent;
-    }
-
-    private Intent getServiceIntent(Context context, int requestCode) {
-        Intent launchIntent = new Intent(this, AlarmService.class);
-        launchIntent.putExtra("alarmId", requestCode);
-        return launchIntent;
-    }
 
     /**
      * Schedules a one-shot alarm to be executed once in the future.
@@ -432,17 +386,17 @@ public class AlarmService extends JobIntentService {
         }
     }
 
-    @Override
-    public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
-        int cancelAlarmId = intent.getIntExtra("alarmId", -1);
-        if (cancelAlarmId > 0) {
-            bgChannel.invokeMethod("alarmCancelled", cancelAlarmId);
-            NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            mNotificationManager.cancel(cancelAlarmId);
-        }
-        new AsyncRingtonePlayer(this).stop();
-        return super.onStartCommand(intent, flags, startId);
-    }
+//    @Override
+//    public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
+//        int cancelAlarmId = intent.getIntExtra("alarmId", -1);
+//        if (cancelAlarmId > 0) {
+//            bgChannel.invokeMethod("alarmCancelled", cancelAlarmId);
+//            NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+//            mNotificationManager.cancel(cancelAlarmId);
+//        }
+//        new AsyncRingtonePlayer(this).stop();
+//        return super.onStartCommand(intent, flags, startId);
+//    }
 
     @Override
     public void onCreate() {
@@ -453,118 +407,21 @@ public class AlarmService extends JobIntentService {
         Context context = getApplicationContext();
         flutterBackgroundExecutor.startBackgroundIsolate(context);
 //      Log.d(TAG, "onCreate() called starting main activity");
-        bgChannel = new MethodChannel(flutterBackgroundExecutor.getBackgroundFlutterEngine().getDartExecutor().getBinaryMessenger()
+        MethodChannel bgChannel = new MethodChannel(flutterBackgroundExecutor.getBackgroundFlutterEngine().getDartExecutor().getBinaryMessenger()
                 , "myBackgroundChannel");
 
         bgChannel.setMethodCallHandler((call, result) -> {
             if (call.method.equals("playAlarmFullScreen")) {
-                Log.d(TAG, "playAlarmFullScreen called from dart with args " + call.arguments);
-                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) {
-                    Log.d(TAG, "overriding for android p+");
-                    //TODO overriding full screen alarm to minmal alarm for 29 and above android. need to find a way around this
-                    showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"), true);
-                } else {
-                    try {
-//                    JSONObject alarmData = new JSONObject(call.arguments.toString());
-                        startActivity(getActivityIntent(context, call.<Integer>argument("id"), call.argument("soundType")));
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                }
+                int alarmId = call.<Integer>argument("id");
+                BackgroundAlarmService.Companion.startWithAction(this, call.<String>argument("title"), call.<String>argument("soundType"), alarmId, Utils.ACTION_ALARM_SHOW_FULL);
             } else if (call.method.equals("playAlarmMin")) {
-                Log.d(TAG, "playAlarmMin called from dart with args " + call.arguments);
-                showAlarmNotification(call.<Integer>argument("id"), call.argument("title"), call.argument("soundType"), false);
+                int alarmId = call.<Integer>argument("id");
+                BackgroundAlarmService.Companion.startWithAction(this, call.<String>argument("title"), call.<String>argument("soundType"), alarmId, Utils.ACTION_ALARM_SHOW_MIN);
             }
             result.success("ok");
         });
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    private void setNotificationChannelAudio(NotificationChannel notificationChannel, Uri ringtoneUri) {
-        AudioAttributes audioAttributes = new AudioAttributes.Builder()
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .setUsage(AudioAttributes.USAGE_ALARM)
-                .build();
-        notificationChannel.setSound(ringtoneUri, audioAttributes);
-        notificationChannel.enableVibration(true);
-        notificationChannel.setVibrationPattern(getVibrationPattern());
-    }
-
-    private void showAlarmNotification(int alarmId, String title, String sound, boolean withFullScreen) {
-        Log.d("asdf", "showAlarmNotification " + alarmId + " " + title + " " + sound + " " + withFullScreen);
-        String channelId = alarmId + "";
-        //RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-        Uri ringtoneUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
-        if (!TextUtils.isEmpty(sound)) {
-            ringtoneUri = Uri.parse(sound);
-        }
-        NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel currentChannel = mNotificationManager.getNotificationChannel(channelId);
-            if (currentChannel == null) {
-                currentChannel = new NotificationChannel(channelId, title, NotificationManager.IMPORTANCE_HIGH);
-                setNotificationChannelAudio(currentChannel, ringtoneUri);
-                mNotificationManager.createNotificationChannel(currentChannel);
-            } else {
-                setNotificationChannelAudio(currentChannel, ringtoneUri);
-            }
-        }
-        PendingIntent continueIntent = PendingIntent.getActivity(this
-                , alarmId, getActivityIntent(this, alarmId, sound)
-                , FLAG_UPDATE_CURRENT);
-        PendingIntent cancelIntent = PendingIntent.getService(this
-                , alarmId, getServiceIntent(this, alarmId), FLAG_UPDATE_CURRENT);
-
-        NotificationCompat.Builder mBuilder =
-                new NotificationCompat.Builder(this, channelId)
-                        .setSmallIcon(R.drawable.ic_stat_icon)
-                        .setVibrate(getVibrationPattern())
-                        .setLargeIcon(BitmapFactory.decodeResource(getResources(),
-                                R.drawable.ic_launcher))
-                        .setContentTitle(title)
-                        .setContentText(new SimpleDateFormat("EEE hh:mm aa", new Locale("es", "ES")).format(new Date()));
-        mBuilder.setContentIntent(continueIntent);
-        mBuilder.setPriority(PRIORITY_HIGH);
-        mBuilder.setCategory(CATEGORY_ALARM);
-
-//        new AsyncRingtonePlayer(this).play(ringtoneUri, 0);
-        mBuilder.setSound(ringtoneUri, AudioManager.STREAM_ALARM);
-        if (withFullScreen) {
-            mBuilder.setFullScreenIntent(continueIntent, true);
-        }
-
-        mBuilder.setAutoCancel(true);
-
-        mBuilder.addAction(new NotificationCompat.Action(-1, "Cancel", cancelIntent));
-        mBuilder.addAction(new NotificationCompat.Action(-1, "Continue", continueIntent));
-        Notification notifiation = mBuilder.build();
-        notifiation.flags |= Notification.FLAG_INSISTENT;
-        mNotificationManager.notify(alarmId, notifiation);
-        setVibration();
-    }
-
-    public static long[] getVibrationPattern() {
-        return new long[]{0, 500, 1000};
-    }
-
-    private void setVibration() {
-        Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-        // Vibrate for 500 milliseconds
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            v.vibrate(VibrationEffect.createOneShot(500, VibrationEffect.DEFAULT_AMPLITUDE));
-        } else {
-            //deprecated in API 26
-            v.vibrate(500);
-        }
-    }
-
-    private void readPreferences() {
-
-    }
-
-    private boolean isOverlayEnabled() {
-        return false;
-    }
 
     /**
      * Executes a Dart callback, as specified within the incoming {@code intent}.
