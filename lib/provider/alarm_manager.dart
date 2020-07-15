@@ -28,7 +28,7 @@ class AlarmManager extends ChangeNotifier {
   static playRingtone(String ringtoneUri) async =>
       await PlatformChannel.invokeMethod('playRingtone', ringtoneUri);
 
-  static stopRingtone() async => await PlatformChannel.invokeMethod('stopRingtone');
+  static stopRingtone() async => print("nothing here --- ");
 
   void init(BuildContext context) {
     navContext = context;

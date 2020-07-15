@@ -30,6 +30,7 @@ import java.util.concurrent.CountDownLatch;
 
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback;
+import io.flutter.view.FlutterView;
 
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
 
@@ -162,7 +163,7 @@ public class AlarmService extends JobIntentService {
 
         // Schedule the alarm.
         AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-
+        alarmClock = true;
         if (alarmClock) {
             AlarmManagerCompat.setAlarmClock(manager, startMillis, pendingIntent, pendingIntent);
             return;
@@ -409,7 +410,6 @@ public class AlarmService extends JobIntentService {
 //      Log.d(TAG, "onCreate() called starting main activity");
         MethodChannel bgChannel = new MethodChannel(flutterBackgroundExecutor.getBackgroundFlutterEngine().getDartExecutor().getBinaryMessenger()
                 , "myBackgroundChannel");
-
         bgChannel.setMethodCallHandler((call, result) -> {
             if (call.method.equals("playAlarmFullScreen")) {
                 int alarmId = call.<Integer>argument("id");

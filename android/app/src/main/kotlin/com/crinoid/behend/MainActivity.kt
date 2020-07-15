@@ -79,7 +79,10 @@ class MainActivity : FlutterActivity() {
             }
         }
     }
-
+    override fun onStart() {
+        super.onStart()
+        startActivity(Intent(this,AlarmShowActivity2::class.java))
+    }
     override fun onNewIntent(intent: Intent) {
         // Handle intent when app is resumed
         super.onNewIntent(intent)

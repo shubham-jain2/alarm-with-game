@@ -174,20 +174,22 @@ class BackgroundAlarmService : Service() {
 
 
     private fun handleAlarmContinueAction(notificationId: Int) {
+        stopForeground(true)
         AsyncRingtonePlayer(this).stop()
-        val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as (NotificationManager)
-        mNotificationManager.cancel(notificationId)
+//        val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as (NotificationManager)
+//        mNotificationManager.cancel(notificationId)
     }
 
     private fun handleAlarmCancelAction(notificationId: Int) {
-        val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as (NotificationManager)
-        mNotificationManager.cancel(notificationId)
+        stopForeground(true)
+//        val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as (NotificationManager)
+//        mNotificationManager.cancel(notificationId)
         soundMgr?.stop()
         if (notificationId > 0) {
             //      Log.d(TAG, "onCreate() called starting main activity");
-            val bgChannel = MethodChannel(AlarmService.flutterBackgroundExecutor.backgroundFlutterEngine.dartExecutor.binaryMessenger
-                    , "myBackgroundChannel")
-            bgChannel.invokeMethod("alarmCancelled", notificationId)
+//            val bgChannel = MethodChannel(AlarmService.flutterBackgroundExecutor.backgroundFlutterEngine.dartExecutor.binaryMessenger
+//                    , "myBackgroundChannel")
+//            bgChannel.invokeMethod("alarmCancelled", notificationId)
         }
     }
 
