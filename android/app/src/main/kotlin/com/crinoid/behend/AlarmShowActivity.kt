@@ -4,15 +4,14 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.database.Cursor
-import android.media.AudioAttributes
-import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
-import android.os.PersistableBundle
 import android.util.AttributeSet
 import android.util.Log
 import android.view.View
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -25,6 +24,13 @@ class AlarmShowActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            this.window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+        }
         val currentAlarmSound = intent.getStringExtra("sound")
 //        Log.d("asdf", "AlarmShowActivity with alarmId = " + intent.getIntExtra("alarmId",-1))
 //        Log.d("asdf", "AlarmShowActivity with alarmId2 = " + savedInstanceState?.get("alarmId"))
@@ -33,7 +39,7 @@ class AlarmShowActivity : FlutterActivity() {
     }
 
     override fun onCreateView(name: String?, context: Context?, attrs: AttributeSet?): View? {
-        Log.d("asdf", "AlarmShowActivity with alarmId3 = " + intent.getIntExtra("alarmId",-1))
+        Log.d("asdf", "AlarmShowActivity with alarmId3 = " + intent.getIntExtra("alarmId", -1))
         return super.onCreateView(name, context, attrs)
     }
 
