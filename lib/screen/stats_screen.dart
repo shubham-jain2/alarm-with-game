@@ -135,12 +135,13 @@ class _StatsScreenState extends State<StatsScreen> {
   }
 
   Widget _getGraph(BuildContext context, StatsProvider provider) {
+    var _height = max(MediaQuery.of(context).size.height * 0.5, 366.0);
+    _height = min(_height, 450.0);
     return SingleChildScrollView(
       child: Container(
         margin: EdgeInsets.only(bottom: 10.0),
         padding: EdgeInsets.only(left: 20, right: 20.0, bottom: 10.0),
-        width: MediaQuery.of(context).size.height * 0.7,
-        height: MediaQuery.of(context).size.height * 0.5,
+        height: _height,
         child: Card(
           elevation: 8.0,
           clipBehavior: Clip.hardEdge,
