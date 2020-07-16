@@ -75,11 +75,11 @@ flutter:
   assets:
     - assets/
     - assets/images/
-    - assets/images/2x/
-    - assets/images/3x/
+    - assets/images/2.0x/
+    - assets/images/3.0x/
     - assets/icons/
-    - assets/icons/2x/
-    - assets/icons/3x/
+    - assets/icons/2.0x/
+    - assets/icons/3.0x/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
