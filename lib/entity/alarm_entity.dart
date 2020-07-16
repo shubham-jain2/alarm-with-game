@@ -119,6 +119,9 @@ class AlarmEntity {
   DateTime nextTriggerTimestamp() {
     if (repeatDays.isEmpty) return null;
 
+    final repeateDaysTemp = [];
+    repeateDaysTemp.addAll(repeatDays);
+    repeateDaysTemp.sort();
     final nowDateTime = new DateTime.now();
     final triggerDateTime = DateFormat('hh:mm a').parse(time);
     var triggerTodayTime = DateTime(nowDateTime.year, nowDateTime.month,
@@ -134,9 +137,9 @@ class AlarmEntity {
       includeToday = true;
     }
     final today = nowDateTime.weekday;
-    final nextWeekday = repeatDays.firstWhere((element) {
+    final nextWeekday = repeateDaysTemp.firstWhere((element) {
           return includeToday ? (element + 1) >= today : (element + 1) > today;
-        }, orElse: () => repeatDays[0]) +
+        }, orElse: () => repeateDaysTemp[0]) +
         1;
 
 //    var resultStamp = new DateTime(nowDateTime.year, nowDateTime.month,
