@@ -6,6 +6,7 @@ import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'entity/alarm_entity.dart';
@@ -30,7 +31,7 @@ void onAlarmTriggered(int alarmId) {
       }
       return Future.value("ok");
     });
-    if (entity?.active??false) {
+    if (entity?.active ?? false) {
       bgChannel
           .invokeMethod(
               SettingProvider.isOverlay
@@ -48,13 +49,12 @@ void onAlarmTriggered(int alarmId) {
 void onAlarmActionCancel(int alarmId) {
   print("user cancel action for an alarm with id $alarmId");
   updateScoreCard(hasAdd: false);
-  //TODO update crown count here and other stuff
 }
 
-Future<bool> setAlarmWithSystem(AlarmEntity alarm) async {
+Future<bool> setAlarmWithSystem(AlarmEntity alarm, {showToast = false}) async {
   if (alarm != null) {
     if (alarm.active) {
-      return _scheduleAlarm(alarm);
+      return _scheduleAlarm(alarm, showToast: showToast);
     } else {
       return _cancelAlarm(alarm.id);
     }
@@ -63,7 +63,37 @@ Future<bool> setAlarmWithSystem(AlarmEntity alarm) async {
   }
 }
 
-Future<bool> _scheduleAlarm(AlarmEntity alarm) async {
+String _convertSectoDay(int n) {
+  int day = (n / (24 * 3600)).floor();
+
+  n = n % (24 * 3600);
+  int hour = (n / 3600).floor();
+
+  n %= 3600;
+  int minutes = (n / 60).floor();
+
+  n %= 60;
+  int seconds = n;
+
+  var durationMsg = "";
+
+  if (day > 0) {
+    durationMsg += "${day} days ";
+  }
+  if (hour > 0) {
+    durationMsg += "$hour hours ";
+  }
+  if (minutes > 0) {
+    durationMsg += "$minutes minutes ";
+  }
+  if (seconds > 0) {
+    durationMsg += "$seconds seconds ";
+  }
+
+  return durationMsg;
+}
+
+Future<bool> _scheduleAlarm(AlarmEntity alarm, {showToast = false}) async {
   if (alarm == null) return Future.error("alarm should not be null");
   final scheduleTimestamp = alarm.nextTriggerTimestamp();
   print("scheduling at $scheduleTimestamp $alarm");
@@ -71,6 +101,20 @@ Future<bool> _scheduleAlarm(AlarmEntity alarm) async {
       scheduleTimestamp, alarm.id, onAlarmTriggered,
       wakeup: true, exact: true, allowWhileIdle: true);
 
+  if (result) {
+    if (showToast ?? false) {
+      final difference = scheduleTimestamp.difference(DateTime.now());
+      var durationMsg =
+          _convertSectoDay((difference.inMilliseconds / 1000).floor());
+
+      Fluttertoast.showToast(
+        msg: 'Alarm set for ${durationMsg}from now',
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        timeInSecForIos: 1,
+      );
+    }
+  }
 //      await AndroidAlarmManager.oneShot(
 //          Duration(seconds: 10), alarm.id, onAlarmTriggered);
   print(

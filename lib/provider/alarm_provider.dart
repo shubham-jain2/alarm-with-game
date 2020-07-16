@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:behend/background_alarm_helper.dart';
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/utils/app_preference_util.dart';
@@ -180,7 +179,7 @@ class AlarmProvider extends ChangeNotifier {
 
   Future<void> setAlarmActivation(int index, bool active) async {
     this._savedAlarms[index].active = active;
-    setAlarmWithSystem(this._savedAlarms[index]);
+    setAlarmWithSystem(this._savedAlarms[index], showToast: true);
     _saveAlarmModification();
     notifyListeners();
   }
@@ -236,7 +235,7 @@ class AlarmProvider extends ChangeNotifier {
 
   _refreshAlarmSchedule(AlarmEntity alarm) {
     //TODO should wait for cancel and schedule alarm future callback to make sure its fail safe
-    setAlarmWithSystem(alarm);
+    setAlarmWithSystem(alarm, showToast: true);
   }
 
   void updateAlarms(List<AlarmEntity> alarms) {
