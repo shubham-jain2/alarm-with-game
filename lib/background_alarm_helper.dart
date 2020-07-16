@@ -33,10 +33,7 @@ void onAlarmTriggered(int alarmId) {
     });
     if (entity?.active ?? false) {
       bgChannel
-          .invokeMethod(
-              SettingProvider.isOverlay
-                  ? "playAlarmFullScreen"
-                  : "playAlarmMin",
+          .invokeMethod("playAlarmFullScreen",
               entity.toJson())
           .then((value) => print(value))
           .catchError((e) => print(e.toString()));

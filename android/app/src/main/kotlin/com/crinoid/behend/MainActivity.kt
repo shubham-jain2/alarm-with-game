@@ -46,13 +46,55 @@ class MainActivity : FlutterActivity() {
             } else if (call.method!!.contentEquals("isOverlayPolicyAccessGranted")) {
                 result.success(isOverlayPermissionEnabled())
             } else if (call.method!!.contentEquals("gotoOverlaySettings")) {
-                showOverlaySetting()
-                result.success(true)
+                result.success(showOverlaySetting())
             } else if (call.method!!.contentEquals("isNotificationsAllowed")) {
                 result.success(checkNotificationsEnabled())
             } else if (call.method!!.contentEquals("navigateToNotificationSettings")) {
                 result.success(navigateToNotificationSettings())
+            } else if (call.method!!.contentEquals("isNotificationPolicyAccessGranted")) {
+                result.success(isNotificationPolicyAccessGranted())
+            } else if (call.method!!.contentEquals("gotoDndPolicySettings")) {
+                result.success(gotoDndPolicySettings())
+            } else if (call.method!!.contentEquals("setDndInterruptionFilter")) {
+                val interruptionFilter = call.arguments<Int>()
+                result.success(setDndInterruptionFilter(interruptionFilter))
             }
+        }
+    }
+
+    private fun setDndInterruptionFilter(interruptionFilter: Int): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (isNotificationPolicyAccessGranted()) {
+                val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                mNotificationManager.setInterruptionFilter(interruptionFilter)
+                return true
+            }
+        }
+        return false
+    }
+
+    private fun gotoDndPolicySettings(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val intentP = Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+            intentP.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                startActivity(intentP)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                return false
+            }
+            return true
+        } else {
+            true
+        }
+    }
+
+    private fun isNotificationPolicyAccessGranted(): Boolean {
+        val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            mNotificationManager.isNotificationPolicyAccessGranted
+        } else {
+            true
         }
     }
 
@@ -115,11 +157,18 @@ class MainActivity : FlutterActivity() {
         return true
     }
 
-    private fun showOverlaySetting() {
+    private fun showOverlaySetting(): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             val settingIntent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
-            startActivityForResult(settingIntent, 0)
+            try {
+                startActivityForResult(settingIntent, 0)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                return false
+            }
+            return true
         }
+        return false
     }
 
     override fun onStart() {

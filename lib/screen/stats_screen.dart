@@ -8,7 +8,6 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
@@ -35,17 +34,6 @@ class StatsScreen extends StatefulWidget {
 }
 
 class _StatsScreenState extends State<StatsScreen> {
-  @override
-  void initState() {
-    super.initState();
-    //https://stackoverflow.com/questions/49869873/flutter-update-widgets-on-resume
-    SystemChannels.lifecycle.setMessageHandler((msg) {
-      debugPrint('SystemChannels> $msg');
-      if (msg == AppLifecycleState.resumed.toString()) setState(() {});
-      return Future.value("ok");
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Consumer<StatsProvider>(

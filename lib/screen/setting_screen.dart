@@ -7,19 +7,38 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+const SupportEmail = "behendapp@gmail.com";
+class SettingScreen extends StatefulWidget {
+  @override
+  _SettingScreenState createState() => _SettingScreenState();
+}
 
-class SettingScreen extends StatelessWidget {
-  final _supportEmail = "behendapp@gmail.com";
-
+class _SettingScreenState extends State<SettingScreen> {
+  @override
+  void dispose() {
+    super.dispose();
+    SystemChannels.lifecycle.setMessageHandler(null);
+  }
+  @override
+  void initState() {
+    super.initState();
+    SystemChannels.lifecycle.setMessageHandler((msg) {
+      debugPrint('SystemChannels> $msg');
+      if (msg == AppLifecycleState.resumed.toString())
+        Provider.of<SettingProvider>(context, listen: false)
+            .checkPermissions();
+      return Future.value("Ok");
+    });
+    Provider.of<SettingProvider>(context, listen: false)
+        .checkPermissions();
+  }
   @override
   Widget build(BuildContext context) {
     return Consumer<SettingProvider>(
       builder: (context, model, child) {
-        model.getappInfo();
-        model.checkSystemDnd();
-        model.checkOverlayPermission();
         return Scaffold(
           backgroundColor: Colors.transparent,
           body: Stack(
@@ -52,7 +71,7 @@ class SettingScreen extends StatelessWidget {
                           style: AppFont.getCircular18Style()),
                       trailing: Checkbox(
                         activeColor: AppColor.primaryColor,
-                        value: SettingProvider.isOverlay,
+                        value: model.isOverlayEnabled,
                         onChanged: model.setOverlay,
                       ),
                     ),
@@ -106,11 +125,11 @@ class SettingScreen extends StatelessWidget {
                         "Contactanos",
                         style: AppFont.getCircular18Style(),
                       ),
-                      subtitle: Text(_supportEmail,
+                      subtitle: Text(SupportEmail,
                           style: AppFont.getRoboto14Style(
                               color: AppColor.appGreyColor)),
                       onTap: () async {
-                        final url = "mailto:$_supportEmail";
+                        final url = "mailto:$SupportEmail";
                         if (await canLaunch(url) == null) {
                           throw 'Could not launch $url';
                         } else {

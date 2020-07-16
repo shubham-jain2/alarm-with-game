@@ -2,7 +2,6 @@ import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_dnd/flutter_dnd.dart';
 import 'package:package_info/package_info.dart';
 
 class SettingProvider extends ChangeNotifier {
@@ -10,74 +9,42 @@ class SettingProvider extends ChangeNotifier {
       AppPreferenceUtil().readBool(PreferenceKeys.weekendStreak);
   bool _activateColorfulTheme =
       !AppPreferenceUtil().readBool(PreferenceKeys.colorFulTheme);
-  String appName = "";
-  String version = "";
+  PackageInfo _packageInfo;
 
-  SettingProvider() {
-    checkSystemDnd(resetPreference: true);
-    checkOverlayPermission(resetPreference: true);
+  String get appName => _packageInfo?.appName ?? "Behend Despertador";
+
+  String get version => _packageInfo?.version ?? "1.0.0";
+
+  var isOverlayEnabled = false;
+  var isDndOn = false;
+
+  void checkPermissions() async {
+    isOverlayEnabled = await isOverlayPolicyAccessGranted;
+    isDndOn = await isDndAccessGranted;
+    if (_packageInfo == null) getAppInfo();
+    notifyListeners();
+    if (isDndOn) {
+      await PlatformChannel.invokeMethod('setInterruptionFilter', 4);
+    }
   }
+
+  get isDndAccessGranted async {
+    return await PlatformChannel.invokeMethod(
+        'isNotificationPolicyAccessGranted');
+  }
+
   // Check the application has access to change the overlay settings
   static Future<bool> get isOverlayPolicyAccessGranted async {
     return await PlatformChannel.invokeMethod('isOverlayPolicyAccessGranted');
   }
 
-  static bool get isOverlay =>
-      AppPreferenceUtil().readBool(PreferenceKeys.overlay);
-
-  bool get isDndOn => AppPreferenceUtil().readBool(PreferenceKeys.offDND);
-
-  void setDnd(bool value) {
-    AppPreferenceUtil().writeBool(PreferenceKeys.offDND, value).then((value) {
-      checkSystemDnd(attemptPermission: true);
-      notifyListeners();
-    });
+  void setDnd(bool value) async {
+    final result = await PlatformChannel.invokeMethod('gotoDndPolicySettings');
+    print("going to dnd settings $result");
   }
-
-  Future<void> checkSystemDnd(
-      {bool attemptPermission = false, bool resetPreference = false}) async {
-    if (isDndOn) {
-      if (await FlutterDnd.isNotificationPolicyAccessGranted) {
-        await FlutterDnd.setInterruptionFilter(
-            FlutterDnd.INTERRUPTION_FILTER_ALARMS);
-      } else {
-        if (resetPreference) {
-          AppPreferenceUtil().writeBool(PreferenceKeys.offDND, false);
-        }
-        //TODO should show a dialog explaining how to enable
-        if (attemptPermission) FlutterDnd.gotoPolicySettings();
-      }
-    } else {}
-  }
-  Future<void> checkOverlayPermission(
-      {bool attemptPermission = false, bool resetPreference = false}) async {
-    if (isOverlay) {
-      if (await isOverlayPolicyAccessGranted) {
-      } else {
-        if (resetPreference) {
-          AppPreferenceUtil().writeBool(PreferenceKeys.overlay, false);
-        }
-        //TODO should show a dialog explaining how to enable
-        if (attemptPermission) gotoPolicySettings();
-      }
-    } else {}
-  }
-  // Takes to overlay system settings.
-  // Where the application gains access to change the overlay settings.
-  static void gotoPolicySettings() {
-    PlatformChannel.invokeMethod('gotoOverlaySettings');
-  }
-
-
-//  bool get isOverlay => _isOverlay;
 
   void setOverlay(bool value) {
-    AppPreferenceUtil().writeBool(PreferenceKeys.overlay, value).then((val) {
-      print("${PreferenceKeys.overlay} '$value' ${val ? "" : "not"} saved");
-      checkOverlayPermission(attemptPermission: true);
-      notifyListeners();
-    });
-//    _isOverlay = value;
+    PlatformChannel.invokeMethod('gotoOverlaySettings');
   }
 
   bool get weekendStreakActivated => _weekendStreakActivated;
@@ -96,13 +63,7 @@ class SettingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void getappInfo() {
-    if (version == "") {
-      PackageInfo.fromPlatform().then((PackageInfo packageInfo) {
-        appName = packageInfo.appName;
-        version = packageInfo.version;
-        notifyListeners();
-      });
-    }
+  void getAppInfo() async {
+    _packageInfo = await PackageInfo.fromPlatform();
   }
 }

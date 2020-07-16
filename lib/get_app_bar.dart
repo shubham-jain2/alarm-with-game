@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 Widget getAppBarWidget(
     BuildContext context, SettingProvider provider, Widget child,
     {forSetting = false}) {
-  var isColorTheme = provider.activateColorfulTheme;
+  var isColorTheme = provider?.activateColorfulTheme??false;
   if (forSetting) {
     isColorTheme = false;
   }

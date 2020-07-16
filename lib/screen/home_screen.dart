@@ -35,21 +35,6 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
   GlobalKey<SettingIconState> settingScreenKey = GlobalKey();
 
   @override
-  void initState() {
-    super.initState();
-    //https://stackoverflow.com/questions/49869873/flutter-update-widgets-on-resume
-    SystemChannels.lifecycle.setMessageHandler((msg) {
-      debugPrint('SystemChannels> $msg');
-      if (msg == AppLifecycleState.resumed.toString())
-        setState(() {
-          Provider.of<AlarmProvider>(context, listen: false)
-              .checkSavedAlarmStatus();
-        });
-      return Future.value("Ok");
-    });
-  }
-
-  @override
   void onShowcaseEnd(bool result) {
     if (result != null && result) {}
   }
