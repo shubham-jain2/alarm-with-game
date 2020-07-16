@@ -30,7 +30,6 @@ import java.util.concurrent.CountDownLatch;
 
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback;
-import io.flutter.view.FlutterView;
 
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
 
@@ -165,7 +164,14 @@ public class AlarmService extends JobIntentService {
         AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         alarmClock = true;
         if (alarmClock) {
-            AlarmManagerCompat.setAlarmClock(manager, startMillis, pendingIntent, pendingIntent);
+            Intent showIntent = null;
+            try {
+                showIntent = new Intent(context, Class.forName("com.crinoid.behend.MainActivity"));
+            } catch (ClassNotFoundException e) {
+                e.printStackTrace();
+            }
+            PendingIntent showPIntent = PendingIntent.getActivity(context, 999, showIntent, FLAG_UPDATE_CURRENT);
+            AlarmManagerCompat.setAlarmClock(manager, startMillis, showPIntent, pendingIntent);
             return;
         }
 

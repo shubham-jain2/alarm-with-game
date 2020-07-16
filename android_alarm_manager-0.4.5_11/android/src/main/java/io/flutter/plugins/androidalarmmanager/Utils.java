@@ -76,6 +76,7 @@ public class Utils {
     public static final String ACTION_ALARM_SHOW_MIN = "ACTION_ALARM_SHOW_MIN";
     public static final String ACTION_ALARM_CANCEL = "ACTION_ALARM_CANCEL";
     public static final String ACTION_ALARM_CONTINUE = "ACTION_ALARM_CONTINUE";
+    public static final String ACTION_ALARM_UPCOMING = "ACTION_ALARM_UPCOMING";
     public static final String ACTIVE_ALARM_NOTIFICATION_ID = "ACTIVE_ALARM_NOTIFICATION_ID";
 
     /**
@@ -611,4 +612,5 @@ public class Utils {
                     AccessibilityActionCompat.ACTION_CLICK.getId(), mLabel));
         }
     }
+
 }

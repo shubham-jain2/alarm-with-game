@@ -15,22 +15,23 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
-import io.flutter.plugin.common.MethodChannel
-import io.flutter.plugins.androidalarmmanager.Utils.ACTION_ALARM_CANCEL
-import io.flutter.plugins.androidalarmmanager.Utils.ACTIVE_ALARM_NOTIFICATION_ID
+import io.flutter.plugins.androidalarmmanager.Utils.*
 import java.text.SimpleDateFormat
 import java.util.*
 
 class BackgroundAlarmService : Service() {
-
     private val TAG: String = "BackgroundAlarmService"
 
     companion object {
-        fun startWithAction(context: Context, title: String, sound: String?, notificationId: Int, action: String) {
+        fun startWithAction(context: Context, title: String?, sound: String?, notificationId: Int, action: String) {
             val intent = getServiceIntent(context, notificationId, action)
             sound.let { intent.putExtra("SOUND", it) }
-            intent.putExtra("TITLE", title)
-            context.startService(intent)
+            title.let { intent.putExtra("TITLE", it) }
+            if (action != ACTION_ALARM_CANCEL && action != ACTION_ALARM_CONTINUE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(intent)
+            } else {
+                context.startService(intent)
+            }
         }
 
         fun getServiceIntent(context: Context, requestCode: Int, action: String): Intent {
@@ -47,12 +48,13 @@ class BackgroundAlarmService : Service() {
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         val action = intent.action
         if (action != null) {
-            val notificationId = intent.getIntExtra(Utils.ACTIVE_ALARM_NOTIFICATION_ID, 0)
+            val notificationId = intent.getIntExtra(ACTIVE_ALARM_NOTIFICATION_ID, 0)
             when (action) {
                 ACTION_ALARM_CANCEL -> handleAlarmCancelAction(notificationId)
                 Utils.ACTION_ALARM_CONTINUE -> handleAlarmContinueAction(notificationId)
                 Utils.ACTION_ALARM_SHOW_FULL -> handleAlarmShowAction(intent, notificationId, true)
                 Utils.ACTION_ALARM_SHOW_MIN -> handleAlarmShowAction(intent, notificationId, false)
+                Utils.ACTION_ALARM_UPCOMING -> handleUpcomingAlarmAction(intent, notificationId)
                 else -> {
                 }
             }
@@ -60,20 +62,25 @@ class BackgroundAlarmService : Service() {
         return START_NOT_STICKY
     }
 
+    private fun handleUpcomingAlarmAction(intent: Intent, notificationId: Int) {
+
+    }
+
     private fun handleAlarmShowAction(intent: Intent, notificationId: Int, showFull: Boolean) {
         soundMgr = AsyncRingtonePlayer(this)
         val title = intent.getStringExtra("TITLE")
         val sound = intent.getStringExtra("SOUND")
         Log.d(TAG, "handleAlarmShowAction called from dart with args ")
-        if (showFull) {
+//        if (showFull) {
             var activityShown = startFullScreenActivity(notificationId, sound)
             activityShown = activityShown || isAppVisible()
+            Log.d(TAG, "__---__activity is $activityShown shown-----")
             startForeground(notificationId, showAlarmNotification(notificationId, title, sound, true
                     , if (activityShown) NotificationCompat.PRIORITY_LOW else NotificationCompat.PRIORITY_MAX))
-        } else {
-            startForeground(notificationId, showAlarmNotification(notificationId, title, sound, false
-                    , NotificationCompat.PRIORITY_MAX))
-        }
+//        } else {
+//            startForeground(notificationId, showAlarmNotification(notificationId, title, sound, false
+//                    , NotificationCompat.PRIORITY_MAX))
+//        }
         startSound(sound)
     }
 
@@ -86,16 +93,13 @@ class BackgroundAlarmService : Service() {
     }
 
     private fun startFullScreenActivity(notificationId: Int, sound: String?): Boolean {
-        if (Build.VERSION.SDK_INT < 29 || isAppVisible()) {
-            try {
-                startActivity(getActivityIntent(this, notificationId, sound))
-            } catch (e: Exception) {
-                e.printStackTrace()
-                return false
-            }
-            return true
+        try {
+            startActivity(getActivityIntent(this, notificationId, sound))
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return false
         }
-        return false
+        return true
     }
 
     private fun showAlarmNotification(alarmId: Int, title: String, sound: String, withFullScreen: Boolean, priority: Int): Notification? {
@@ -132,9 +136,9 @@ class BackgroundAlarmService : Service() {
             mBuilder.setFullScreenIntent(continueIntent, true)
         }
         mBuilder.setAutoCancel(true)
-        mBuilder.addAction(NotificationCompat.Action(-1, "Cancel", cancelIntent))
+//        mBuilder.addAction(NotificationCompat.Action(-1, "Cancel", cancelIntent))
         mBuilder.setDeleteIntent(cancelIntent)
-        mBuilder.addAction(NotificationCompat.Action(-1, "Continue", continueIntent))
+//        mBuilder.addAction(NotificationCompat.Action(-1, "Continue", continueIntent))
         val notifiation = mBuilder.build()
         notifiation.flags = notifiation.flags or Notification.FLAG_INSISTENT
         mNotificationManager.notify(alarmId, notifiation)
@@ -161,11 +165,10 @@ class BackgroundAlarmService : Service() {
         var launchIntent: Intent? = null
         try {
             launchIntent = Intent(context,
-                    Class.forName("com.crinoid.behend.AlarmShowActivity"))
-        } catch (e: ClassNotFoundException) {
+                    Class.forName("com.crinoid.behend.AlarmShowActivity2"))
+        } catch (e: Exception) {
             e.printStackTrace()
         }
-        assert(launchIntent != null)
         launchIntent!!.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         launchIntent.putExtra("alarmId", requestCode)
         launchIntent.putExtra("sound", sound)
@@ -175,7 +178,7 @@ class BackgroundAlarmService : Service() {
 
     private fun handleAlarmContinueAction(notificationId: Int) {
         stopForeground(true)
-        AsyncRingtonePlayer(this).stop()
+        soundMgr?.stop()
 //        val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as (NotificationManager)
 //        mNotificationManager.cancel(notificationId)
     }
@@ -185,12 +188,12 @@ class BackgroundAlarmService : Service() {
 //        val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as (NotificationManager)
 //        mNotificationManager.cancel(notificationId)
         soundMgr?.stop()
-        if (notificationId > 0) {
-            //      Log.d(TAG, "onCreate() called starting main activity");
+//        if (notificationId > 0) {
+        //      Log.d(TAG, "onCreate() called starting main activity");
 //            val bgChannel = MethodChannel(AlarmService.flutterBackgroundExecutor.backgroundFlutterEngine.dartExecutor.binaryMessenger
 //                    , "myBackgroundChannel")
 //            bgChannel.invokeMethod("alarmCancelled", notificationId)
-        }
+//        }
     }
 
     override fun onBind(intent: Intent?): IBinder? {

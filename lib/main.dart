@@ -45,6 +45,7 @@ Future<void> alarm() async {
   print("launching alarm entry point____----___");
   WidgetsFlutterBinding.ensureInitialized();
   await AndroidAlarmManager.initialize();
+//  FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId);
 
   SharedPreferences.getInstance().then((value) {
     AppPreferenceUtil(pref: value);
@@ -67,7 +68,7 @@ class MyApp2 extends StatefulWidget {
 class _MyApp2State extends State<MyApp2> {
   @override
   void initState() {
-//    Provider.of<AlarmManager>(context, listen: false).init(context);
+    Provider.of<AlarmManager>(context, listen: false).init(context);
     super.initState();
   }
 
@@ -98,7 +99,11 @@ class _MyApp2State extends State<MyApp2> {
           // closer together (more dense) than on mobile platforms.
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        home:  AlarmAppearScreen(1),
+        home: Consumer<AlarmManager>(
+          builder: (context, provider, child) {
+            return AlarmAppearScreen(provider.currentAlarmId);
+          },
+        ),
       ),
     );
   }

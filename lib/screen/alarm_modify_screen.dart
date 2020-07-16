@@ -28,7 +28,6 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _alarmTitleController.text = _currentAlarm.title;
   }
@@ -143,7 +142,8 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
       onTap: () async {
         showTimePicker(
           context: context,
-          initialTime: TimeOfDay.now(),
+          initialTime: TimeOfDay(
+              hour: TimeOfDay.now().hour, minute: TimeOfDay.now().minute + 1),
           builder: (BuildContext context, Widget child) {
             return Theme(
               data: ThemeData(

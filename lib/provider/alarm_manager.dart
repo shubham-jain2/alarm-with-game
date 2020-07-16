@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-const int ALARM_ID = 99; 
 const CHANNEL_NAME = "com.crinoid.behend.intentargs";
 const PlatformChannel = const MethodChannel(CHANNEL_NAME);
 class AlarmManager extends ChangeNotifier {
@@ -23,12 +22,6 @@ class AlarmManager extends ChangeNotifier {
 
   Future<Map> getRingtoneList() async =>
       await PlatformChannel.invokeMethod('getRingtoneList');
-
-  //Don't call this
-  static playRingtone(String ringtoneUri) async =>
-      await PlatformChannel.invokeMethod('playRingtone', ringtoneUri);
-
-  static stopRingtone() async => print("nothing here --- ");
 
   void init(BuildContext context) {
     navContext = context;

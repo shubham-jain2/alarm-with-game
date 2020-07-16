@@ -25,7 +25,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///   AppPreferenceUtil().writeBool(AppPreferenceUtil.firstTimeAppOpen, false);
 ///
 class AppPreferenceUtil extends PreferenceUtil {
-  /// TODO: Add unique keys(integer) here
+  /// Add unique keys(integer) here
   static const int firstTimeAppOpen = 1;
 
 //  static const int userId = 2;

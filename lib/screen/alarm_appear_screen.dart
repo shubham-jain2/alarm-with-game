@@ -14,11 +14,14 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
-import 'package:firebase_admob/firebase_admob.dart';
+//import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+
+const AlarmShowChannel = PlatformChannel;//MethodChannel("com.crinoid.behend.alarmappear");
 
 class AlarmAppearScreen extends StatefulWidget {
   final int _currentAlarmId;
@@ -32,45 +35,65 @@ class AlarmAppearScreen extends StatefulWidget {
 }
 
 class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
-  static const String testDevice = 'TEST_EMULATOR';
-  static const MobileAdTargetingInfo targetingInfo = MobileAdTargetingInfo(
-    testDevices: testDevice != null ? <String>[testDevice] : null,
-    keywords: <String>['demoapp', 'nice apps'],
-    contentUrl: "http:///www.google.com",
-    childDirected: true,
-    nonPersonalizedAds: true,
-  );
+  static Future cancelClicked(id) async =>
+      await AlarmShowChannel.invokeMethod("cancelClicked", <dynamic>[id]);
 
-  BannerAd myBanner;
+  static Future continueClicked(id) async =>
+      await AlarmShowChannel.invokeMethod("continueClicked", <dynamic>[id]);
 
-  BannerAd buildBannerAd() {
-    return BannerAd(
-        adUnitId: BannerAd.testAdUnitId,
-        size: AdSize.banner,
-        listener: (MobileAdEvent event) {
-          if (event == MobileAdEvent.loaded) {
-            myBanner
-              ..show(
-                  anchorOffset: 0.0,
-                  anchorType: AnchorType.bottom,
-                  horizontalCenterOffset: 0.0);
-          }
-        });
+//  static const String testDevice = 'TEST_EMULATOR';
+//  static const MobileAdTargetingInfo targetingInfo = MobileAdTargetingInfo(
+//    testDevices: testDevice != null ? <String>[testDevice] : null,
+//    keywords: <String>['demoapp', 'nice apps'],
+//    contentUrl: "http:///www.google.com",
+//    childDirected: true,
+//    nonPersonalizedAds: true,
+//  );
+//TODO enable ads
+
+//  BannerAd myBanner;
+//
+//  BannerAd buildBannerAd() {
+//    return BannerAd(
+//        adUnitId: BannerAd.testAdUnitId,
+//        size: AdSize.banner,
+//        listener: (MobileAdEvent event) {
+//          if (event == MobileAdEvent.loaded) {
+//            myBanner
+//              ..show(
+//                  anchorOffset: 0.0,
+//                  anchorType: AnchorType.bottom,
+//                  horizontalCenterOffset: 0.0);
+//          }
+//        });
+//  }
+
+//  BannerAd buildLargeBannerAd() {
+//    return BannerAd(
+//        adUnitId: BannerAd.testAdUnitId,
+//        size: AdSize.largeBanner,
+//        listener: (MobileAdEvent event) {
+//          if (event == MobileAdEvent.loaded) {
+//            myBanner
+//              ..show(
+//                  anchorType: AnchorType.top,
+//                  anchorOffset: MediaQuery.of(context).size.height * 0.15);
+//          }
+//        });
+//  }
+
+  @override
+  void initState() {
+    super.initState();
+//    myBanner = buildBannerAd()..load();
   }
 
-  BannerAd buildLargeBannerAd() {
-    return BannerAd(
-        adUnitId: BannerAd.testAdUnitId,
-        size: AdSize.largeBanner,
-        listener: (MobileAdEvent event) {
-          if (event == MobileAdEvent.loaded) {
-            myBanner
-              ..show(
-                  anchorType: AnchorType.top,
-                  anchorOffset: MediaQuery.of(context).size.height * 0.15);
-          }
-        });
+  @override
+  void dispose() {
+//    myBanner.dispose();
+    super.dispose();
   }
+
 
   final weekDays = [
     "Lunes",
@@ -99,18 +122,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     AppImages.background12,
   ];
 
-  @override
-  void initState() {
-    super.initState();
-    FirebaseAdMob.instance.initialize(appId: FirebaseAdMob.testAppId);
-    myBanner = buildBannerAd()..load();
-  }
-
-  @override
-  void dispose() {
-    myBanner.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -254,18 +265,17 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
   }
 
   void _cancelAction() {
-    AlarmManager.stopRingtone();
+    cancelClicked(widget._currentAlarmId);
     updateScoreCard(hasAdd: false);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-      return AlarmEndScreen();
+      return AlarmEndScreen(currentAlarmId: widget._currentAlarmId,);
     }));
 //    Navigator.pop(context);
   }
 
   void _continue(AlarmProvider provider) {
-    AlarmManager.stopRingtone();
-
+    continueClicked(widget._currentAlarmId);
     final games = [
       SearchPathScreen(),
       EasySortScreen(),
@@ -284,7 +294,9 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
       if (entity.isReminder) {
-        return AlarmEndScreen();
+        return AlarmEndScreen(
+          currentAlarmId: widget._currentAlarmId,
+        );
       }
       if (entity.gameType != 4) {
         return games[entity.gameType];
@@ -293,6 +305,5 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
       return games[Random().nextInt(4)];
     }));
 
-//    Navigator.pop(context);
   }
 }

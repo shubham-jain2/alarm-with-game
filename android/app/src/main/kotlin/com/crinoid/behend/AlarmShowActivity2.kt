@@ -1,32 +1,45 @@
 package com.crinoid.behend
 
+import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
-import android.graphics.PixelFormat
 import android.os.Build
+import android.os.Build.VERSION
 import android.os.Bundle
-import android.view.Gravity
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.Toast
-import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AppCompatActivity
 import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugins.androidalarmmanager.BackgroundAlarmService
+import io.flutter.plugins.androidalarmmanager.Utils
 import io.flutter.view.FlutterMain
 
 
 class AlarmShowActivity2 : AppCompatActivity() {
     var rootView: View? = null
-
-    companion object {
-        private var flutterEngine: FlutterEngine? = null
-    }
-
     private var flutterView: FlutterView? = null
+
+    private var methodChannel: MethodChannel? = null
+    private val CHANNEL = "com.crinoid.behend.intentargs"
+    private var flutterEngine: FlutterEngine? = null
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+//        window.statusBarColor = 0
+        updateStatusBarTransparency(false, true, false)
+        setupFlutterEngine(getArgsFromIntent(intent))
+        if (!setupOverlay()) {
+            setContentView(R.layout.view_alarm_show)
+            flutterView = findViewById(R.id.flutter_view)
+            flutterView?.attachToFlutterEngine(flutterEngine!!)
+        }
+    }
 
     // to get and check returned intent
     private fun getArgsFromIntent(intent: Intent): Array<String>? {
@@ -49,12 +62,12 @@ class AlarmShowActivity2 : AppCompatActivity() {
         return null
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        val args = getArgsFromIntent(intent)
+    private fun setupFlutterEngine(args: Array<String>?) {
         // check if flutterEngine is null
         if (flutterEngine == null) {
-            println(args)
+//            Log.d("Asdf", "added args $args")
+//            println(args)
+//            args?.
             flutterEngine = FlutterEngine(this, args)
             flutterEngine!!.dartExecutor.executeDartEntrypoint(
                     // set which of dart methode will be used here
@@ -63,65 +76,150 @@ class AlarmShowActivity2 : AppCompatActivity() {
                     // inteade of DartEntrypoint(FlutterMain.findAppBundlePath(),"myMainDartMethod")
                     // write this mdethode DartEntrypoint.createDefault()
             )
+//            flutterEngine!!.plugins.add(FirebaseAdMobPlugin())
+//            flutterEngine!!.plugins.add(FirebaseCorePlugin())
         }
-
-//        setContentView(R.layout.flutter_view_layout) // <- the layout that i use to show the flutterActivity inside it
-        rootView = setupOverlay(R.layout.flutter_view_layout)
-
+        methodChannel = MethodChannel(flutterEngine!!.dartExecutor.binaryMessenger, CHANNEL)
+        methodChannel?.setMethodCallHandler { call, result ->
+            when {
+                call.method!!.contentEquals("cancelClicked") -> {
+                    val requestCode = (call.arguments as ArrayList<Int>)[0]
+                    handleCancel(requestCode)
+                    result.success(true)
+                }
+                call.method!!.contentEquals("continueClicked") -> {
+                    val requestCode = (call.arguments as ArrayList<Int>)[0]
+                    handleContinue(requestCode)
+                    result.success(true)
+                }
+                call.method!!.contentEquals("closeClicked") -> {
+                    val requestCode = (call.arguments as ArrayList<Int>)[0]
+                    handleClose(requestCode)
+                    result.success(true)
+                }
+                call.method!!.contentEquals("alarmEnd") -> {
+                    val requestCode = (call.arguments as ArrayList<Int>)[0]
+                    handleAlarmEnd(requestCode)
+                    result.success(true)
+                }
+                call.method!!.contentEquals("getIntentArgs") -> {
+                    val currentAlarm = intent.getIntExtra("alarmId", -1)
+                    val sharedData: HashMap<String, Int> = HashMap()
+                    sharedData["alarmId"] = currentAlarm
+                    result.success(sharedData)
+                }
+            }
+        }
+//        val currentAlarm = intent.getIntExtra("alarmId", -1)
+//        val sharedData: HashMap<String, Int> = HashMap()
+//        sharedData["alarmId"] = currentAlarm
+//        methodChannel?.invokeMethod("onNewIntent", sharedData)
     }
 
-    private fun setupOverlay(@LayoutRes layoutToInflate: Int): View {
-        var _type = 0
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            _type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-        } else {
-            _type = WindowManager.LayoutParams.TYPE_SYSTEM_OVERLAY
-        }
-        val params = WindowManager.LayoutParams(
-                WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.MATCH_PARENT,
-                _type,
-                0,  //              WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                //                      | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
-                PixelFormat.TRANSLUCENT)
-        params.gravity = Gravity.CENTER or Gravity.TOP
-        params.title = "Load Average"
-        val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-        val mView: View = inflater.inflate(if (layoutToInflate == 0) R.layout.view_alarm_show else layoutToInflate, null)
-//        mView.findViewById<Button>(R.id.btn_cancel).setOnClickListener { Toast.makeText(this, "cancel clicked", Toast.LENGTH_SHORT).show() }
-//        mView.findViewById<Button>(R.id.btn_continue).setOnClickListener { Toast.makeText(this, "continue clicked", Toast.LENGTH_SHORT).show() }
-        flutterView = mView.findViewById(R.id.flutter_view)
-        flutterView!!.attachToFlutterEngine(flutterEngine!!)
-        wm.addView(mView, params)
 
-        return mView;
+    private fun updateStatusBarTransparency(
+            showStatusBar: Boolean,
+            showStatusBarIcons: Boolean,
+            iconsDark: Boolean
+    ) {
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+        if (!showStatusBar) {
+            if (showStatusBarIcons) {
+                window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            } else {
+                window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN
+            }
+        }
+        if (iconsDark) {
+            if (VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+            }
+        }
+    }
+
+    private fun handleAlarmEnd(requestCode: Int) {
+        //TODO show big ad here
+    }
+
+    private fun handleCancel(alarmId: Int) {
+        BackgroundAlarmService.startWithAction(this, null, null, alarmId, Utils.ACTION_ALARM_CANCEL)
+    }
+
+    private fun handleContinue(alarmId: Int) {
+        BackgroundAlarmService.startWithAction(this, null, null, alarmId, Utils.ACTION_ALARM_CONTINUE)
+    }
+
+    private fun handleClose(alarmId: Int) {
+        removeView()
+        finish()
+    }
+
+    private fun setupOverlay(): Boolean {
+        try {
+            if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                setShowWhenLocked(true)
+                setTurnScreenOn(true)
+            } else {
+                this.window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+                        WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+            }
+            var _flags = (WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                    or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+            if (VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val kg = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+                if (kg.isKeyguardLocked) {
+                    kg.requestDismissKeyguard(this, null)
+                }
+            } else {
+                _flags = _flags or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
+            }
+
+            val params = WindowManager.LayoutParams(2038, _flags or 128 or 262176 or (if (VERSION.SDK_INT >= 27) 16844137 else 524288) or (if (VERSION.SDK_INT >= 27) 16844138 else 2097152) or 1 or 4194304, -3)
+            params.systemUiVisibility = 1280
+            val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+            val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val mView: View = inflater.inflate(R.layout.flutter_view_layout, null)
+            wm.addView(mView, params)
+            flutterView = mView.findViewById(R.id.flutter_view)
+            flutterView!!.attachToFlutterEngine(flutterEngine!!)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return false
+        }
+        return true;
     }
 
     // hire will be tested if the channel lifecycle is resumed
     override fun onResume() {
         super.onResume()
-        flutterEngine!!.lifecycleChannel.appIsResumed()
+        flutterEngine?.lifecycleChannel?.appIsResumed()
     }
 
     // hire will be tested if the channel lifecycle is paused
     override fun onPause() {
         super.onPause()
-//        flutterEngine!!.lifecycleChannel.appIsInactive()
+//        flutterEngine?.lifecycleChannel?.appIsInactive()
     }
 
     // hire will be tested if the channel lifecycle is stoped
     override fun onStop() {
         super.onStop()
-        flutterEngine!!.lifecycleChannel.appIsPaused()
+//        flutterEngine?.lifecycleChannel?.appIsPaused()
     }
+
 
     // hire will be tested if the channel lifecycle is destroied
     override fun onDestroy() {
-        flutterView!!.detachFromFlutterEngine()
-        rootView?.let {
-            ( getSystemService (WINDOW_SERVICE) as (WindowManager)).removeView(it)
-        }
+        removeView()
         super.onDestroy()
+    }
+
+    private fun removeView() {
+        flutterView?.detachFromFlutterEngine()
+        flutterView = null
+        rootView?.let {
+            (getSystemService(WINDOW_SERVICE) as (WindowManager)).removeView(it)
+        }
+        rootView = null
     }
 }

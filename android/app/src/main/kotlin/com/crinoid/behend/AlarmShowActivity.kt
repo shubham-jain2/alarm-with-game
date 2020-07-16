@@ -22,7 +22,7 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-
+@Deprecated(message = "use AlarmShowActivity2")
 class AlarmShowActivity : FlutterActivity() {
     private val CHANNEL = "com.crinoid.behend.intentargs"
 
@@ -39,11 +39,10 @@ class AlarmShowActivity : FlutterActivity() {
                     WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         }
 //        setupOverlay()
-        val currentAlarmSound = intent.getStringExtra("sound")
+//        val currentAlarmSound = intent.getStringExtra("sound")
 //        Log.d("asdf", "AlarmShowActivity with alarmId = " + intent.getIntExtra("alarmId",-1))
 //        Log.d("asdf", "AlarmShowActivity with alarmId2 = " + savedInstanceState?.get("alarmId"))
-        //TODO replace uri with the sound saved in alarm
-        val alarmSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+//        val alarmSound: Uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
     }
 
 
