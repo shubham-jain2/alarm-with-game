@@ -14,14 +14,13 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
-//import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-const AlarmShowChannel = PlatformChannel;//MethodChannel("com.crinoid.behend.alarmappear");
+const AlarmShowChannel =
+    PlatformChannel; //MethodChannel("com.crinoid.behend.alarmappear");
 
 class AlarmAppearScreen extends StatefulWidget {
   final int _currentAlarmId;
@@ -94,7 +93,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     super.dispose();
   }
 
-
   final weekDays = [
     "Lunes",
     "Martes",
@@ -122,7 +120,6 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     AppImages.background12,
   ];
 
-
   @override
   Widget build(BuildContext context) {
     AppPreferenceUtil().writeString(
@@ -134,6 +131,7 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
         return Future.value(false);
       },
       child: Material(
+        color: Colors.black12,
         child: Stack(
           children: <Widget>[
             ShaderMask(
@@ -269,7 +267,9 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
     updateScoreCard(hasAdd: false);
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-      return AlarmEndScreen(currentAlarmId: widget._currentAlarmId,);
+      return AlarmEndScreen(
+        currentAlarmId: widget._currentAlarmId,
+      );
     }));
 //    Navigator.pop(context);
   }
@@ -304,6 +304,5 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 
       return games[Random().nextInt(4)];
     }));
-
   }
 }

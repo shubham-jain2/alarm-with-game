@@ -4,10 +4,8 @@ import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
-//import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 class AlarmEndScreen extends StatefulWidget {
@@ -30,11 +28,13 @@ class AlarmEndScreen extends StatefulWidget {
 class _AlarmEndScreenState extends State<AlarmEndScreen> {
   static Future closeClicked(id) async =>
       await AlarmShowChannel.invokeMethod("closeClicked", <dynamic>[id]);
+
   static Future onDisplay(id) async =>
       await AlarmShowChannel.invokeMethod("alarmEnd", <dynamic>[id]);
   Color gradientStart = Color.fromARGB(51, 0, 0, 0);
 
   Color gradientEnd = Colors.transparent;
+
 //TODO enable ads
 //  BannerAd myBanner;
 //  BannerAd bigbanner;
@@ -75,6 +75,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
   @override
   Widget build(BuildContext context) {
     return Material(
+      color: Colors.black12,
       child: Stack(
         children: <Widget>[
           ShaderMask(
@@ -174,6 +175,7 @@ class _AlarmEndScreenState extends State<AlarmEndScreen> {
     closeClicked(widget.currentAlarmId ?? 0);
 //    SystemNavigator.pop(animated: true);
   }
+
   @override
   void dispose() {
     super.dispose();
