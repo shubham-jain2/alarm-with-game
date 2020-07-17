@@ -4,6 +4,7 @@ import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/alarm_modify_screen.dart';
 import 'package:behend/screen/base/app_screen_state.dart';
+import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -86,69 +87,71 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
           builder: (BuildContext context, SettingProvider value, Widget child) {
             return Scaffold(
               backgroundColor: Colors.transparent,
-              body: Stack(
-                alignment: Alignment.topCenter,
+              body: Column(
+//                alignment: Alignment.topCenter,
                 children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 100.0),
-                    child: ReorderableList(
-                        onReorder: this._reorderCallback,
-                        onReorderDone: this._reorderDone,
-                        decoratePlaceholder: (Widget item, double opacity) {
-                          return DecoratedPlaceholder(widget: item, offset: 0);
-                        },
-                        child: ListView.builder(
-                          padding: EdgeInsets.only(top: 40),
-                          itemBuilder: (BuildContext context, int position) {
-                            return GestureDetector(
-                              key: /*ValueKey(*/ /*alarms[position].title*/ /*
-                                  position)*/
-                                  alarms[position].getKey(),
-                              onTap: () {
-                                provider.forEdit = true;
-                                pushAlarmViewScreen(context,
-                                    alarmEntity: alarms[position]);
-                              },
-                              child: Dismissible(
-                                  direction: DismissDirection.endToStart,
-                                  key: UniqueKey(),
-                                  onDismissed: (value) {
-                                    provider.onDeleteAt(position, context);
-                                  },
-                                  child: ShowCaseWidget(
-                                    builder: Builder(
-                                      builder: (context) => AlarmRowWidget(
-                                          data: alarms[position],
-                                          isFirst: position == 0,
-                                          isLast: position == alarms.length - 1,
-                                          context: context,
-                                          provider: provider,
-                                          position: position,
-                                          globalKey: position == 1
-                                              ? alarmRowKey
-                                              : null,
-                                          removeAlarmSCKey: position == 1
-                                              ? removeAlarmSCKey
-                                              : null),
-                                    ),
-                                    onFinish: () {
-                                      AppPreferenceUtil().writeBool(
-                                          PreferenceKeys.removeMessageShown,
-                                          true);
-                                      widget.callback();
-                                    },
-                                  )),
-                            );
-                          },
-                          itemCount: alarms.length,
-                        )),
-                  ),
                   ShowCaseWidget(
                     builder: Builder(
                       builder: (context) =>
                           AlarmScreenAppBar(value: value, key: alarmAppBarKey),
                     ),
                     onFinish: showRemoveAlarmShowCase,
+                  ),
+                  Expanded(
+                    child: getFadingEdgeParent(
+                        ReorderableList(
+                            onReorder: this._reorderCallback,
+                            onReorderDone: this._reorderDone,
+                            decoratePlaceholder: (Widget item, double opacity) {
+                              return DecoratedPlaceholder(
+                                  widget: item, offset: 0);
+                            },
+                            child: ListView.builder(
+                              padding: EdgeInsets.symmetric(),
+                              itemBuilder:
+                                  (BuildContext context, int position) {
+                                return GestureDetector(
+                                  key: alarms[position].getKey(),
+                                  onTap: () {
+                                    provider.forEdit = true;
+                                    pushAlarmViewScreen(context,
+                                        alarmEntity: alarms[position]);
+                                  },
+                                  child: Dismissible(
+                                      direction: DismissDirection.endToStart,
+                                      key: UniqueKey(),
+                                      onDismissed: (value) {
+                                        provider.onDeleteAt(position, context);
+                                      },
+                                      child: ShowCaseWidget(
+                                        builder: Builder(
+                                          builder: (context) => AlarmRowWidget(
+                                              data: alarms[position],
+                                              isFirst: position == 0,
+                                              isLast:
+                                                  position == alarms.length - 1,
+                                              context: context,
+                                              provider: provider,
+                                              position: position,
+                                              globalKey: position == 1
+                                                  ? alarmRowKey
+                                                  : null,
+                                              removeAlarmSCKey: position == 1
+                                                  ? removeAlarmSCKey
+                                                  : null),
+                                        ),
+                                        onFinish: () {
+                                          AppPreferenceUtil().writeBool(
+                                              PreferenceKeys.removeMessageShown,
+                                              true);
+                                          widget.callback();
+                                        },
+                                      )),
+                                );
+                              },
+                              itemCount: alarms.length,
+                            )),
+                        context),
                   ),
                 ],
               ),
@@ -348,16 +351,8 @@ class AlarmScreenAppBarState extends AppScreenState<AlarmScreenAppBar> {
                 ),
               ],
             ),
-            /*shapeBorder: ,
-                        showcaseBackgroundColor:,
-                        descTextStyle: ,*/
-            //   description: AppStrings.configureAlarmMessage,
-            child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 0.0, vertical: 0.0),
-              child: getAppBarWidget(
-                  context, widget.value, Image.asset(AppImages.logo)),
-            ));
+            child: getAppBarWidget(
+                context, Image.asset(AppImages.logo)));
       },
     );
   }
@@ -461,13 +456,10 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
           );
     }
 
-    Widget content = SafeArea(
-        top: false,
-        bottom: false,
-        child: Opacity(
-          opacity: state == ReorderableItemState.placeholder ? 0.0 : 1.0,
-          child: getWidget(context, widget.provider, widget.position),
-        ));
+    Widget content = Opacity(
+      opacity: state == ReorderableItemState.placeholder ? 0.0 : 1.0,
+      child: getWidget(context, widget.provider, widget.position),
+    );
 
     // For android dragging mode, wrap the entire content in DelayedReorderableListener
     content = DelayedReorderableListener(

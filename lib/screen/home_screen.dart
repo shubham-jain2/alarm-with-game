@@ -75,7 +75,7 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
           // new
           bottomNavigationBar: SizedBox(
             height: 54.0,
-            child: BottomNavigationBar(
+            child: BottomNavigationBar(backgroundColor: AppColor.appBackgroundColor,
               elevation: 0.0,
               onTap: (index) {
                 _controller.animateToPage(index,
@@ -334,11 +334,34 @@ class StatsIconState extends AppScreenState<StatsIcon> {
   }
 }
 
-LinearGradient getLinerGradient(SettingProvider model) {
+Widget getFadingEdgeParent(Widget child, BuildContext context) {
+  return ShaderMask(
+      shaderCallback: (rect) {
+        return LinearGradient(
+          begin: Alignment(0.0, -1.0),
+          end: Alignment(0.0, -0.90),
+          colors: [Colors.transparent, Colors.black],
+        ).createShader(Rect.fromLTRB(0, 0, rect.width, rect.height));
+      },
+      blendMode: BlendMode.dstIn,
+      child: ShaderMask(
+          shaderCallback: (rect) {
+            return LinearGradient(
+              begin: Alignment(0.0, 1.0),
+              end: Alignment(0.0, 0.9),
+              colors: [Colors.transparent, Colors.black],
+            ).createShader(Rect.fromLTRB(0, 0, rect.width, rect.height));
+          },
+          blendMode: BlendMode.dstIn,
+          child: child));
+}
+
+LinearGradient getLinerGradient(SettingProvider model,
+    {stops = const [0.0, 1.0]}) {
   return LinearGradient(
       begin: Alignment.topCenter,
-      end: Alignment(0.0,-0.3055),
-      stops: [0.0,1.0],
+      end: Alignment(0.0, -0.3055), //2 * (250/720) - 1
+      stops: stops,
       colors: [
         model.activateColorfulTheme
             ? AppColor.appBackgroundGradientStartColor

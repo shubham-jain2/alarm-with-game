@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:behend/get_app_bar.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/provider/stats_provider.dart';
+import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -48,26 +49,22 @@ class _StatsScreenState extends State<StatsScreen> {
               Widget child) {
             return Scaffold(
               backgroundColor: Colors.transparent,
-              body: Stack(
+              body: Column(
                 children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 100.0),
-                    child: ListView(
-                      padding: const EdgeInsets.only(top: 40.0),
+                  getAppBarWidget(
+                      context, Image.asset(AppImages.logo)),
+                  Expanded(
+                    child: getFadingEdgeParent(ListView(
+                      padding: const EdgeInsets.only(top: 0.0),
                       children: <Widget>[
-                        SizedBox(
-                          height: 10.0,
-                        ),
                         _getCrown(context, value),
                         SizedBox(
                           height: 10.0,
                         ),
                         _getGraph(context, value)
                       ],
-                    ),
+                    ), context),
                   ),
-                  getAppBarWidget(
-                      context, settingProvider, Image.asset(AppImages.logo))
                 ],
               ),
             );

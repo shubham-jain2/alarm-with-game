@@ -1,4 +1,5 @@
 import 'package:behend/entity/alarm_entity.dart';
+import 'package:behend/get_app_bar.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/game_selector_screen.dart';
@@ -41,61 +42,11 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
             decoration: BoxDecoration(gradient: getLinerGradient(model)),
             child: Consumer<AlarmProvider>(
               builder: (context, provider, child) {
-                return Stack(
+                return Column(
                   children: <Widget>[
-                    Padding(
-                      padding: EdgeInsets.only(left: 20, right: 20.0, top: 60),
-                      child: ListView(
-                        shrinkWrap: true,
-                        children: <Widget>[
-                          _getAlarmWidget(context, provider),
-                          SizedBox(
-                            height: 16.0,
-                          ),
-                          _getTitle(context, provider),
-                          SizedBox(
-                            height: 16.0,
-                          ),
-                          _getAlarmType(context, provider),
-                          SizedBox(
-                            height: 20.0,
-                          ),
-                          _getRepeatType(context, provider),
-                          SizedBox(
-                            height: 20.0,
-                          ),
-                          _soundSelection(context, provider),
-                          SizedBox(
-                            height: 20.0,
-                          ),
-                          if (!_currentAlarm.isReminder)
-                            _gameSelection(context, provider),
-                          SizedBox(
-                            height: 100,
-                          )
-                        ],
-                      ),
-                    ),
-                    Container(
-                        height: 100,
-                        width: MediaQuery.of(context).size.width,
-                        decoration: BoxDecoration(
-                            // borderRadius: BorderRadius.only(bottomLeft: Radius.circular(20.0), bottomRight: Radius.circular(20.0)),
-                            gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                stops: [0.7, 1.0],
-                                colors: model.activateColorfulTheme
-                                    ? [
-                                        AppColor.primaryColor,
-                                        AppColor.primaryColor.withOpacity(0.0)
-                                      ]
-                                    : [
-                                        AppColor.appBackgroundColor,
-                                        AppColor.appBackgroundColor
-                                            .withOpacity(0.3)
-                                      ])),
-                        child: Row(
+                    getAppBarWidget(
+                        context,
+                        Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             IconButton(
@@ -107,8 +58,8 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                                   Navigator.of(context).pop();
                                 }),
                             Padding(
-                              padding: const EdgeInsets.only(
-                                  top: 10.0, right: 10.0, bottom: 10.0),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10.0),
                               child: SizedBox(
                                 width: 100,
                                 child: RaisedButton(
@@ -126,7 +77,46 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                               ),
                             )
                           ],
-                        )),
+                        ),
+                        height: 56.0),
+                    Expanded(
+                      child: getFadingEdgeParent(
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 20.0),
+                            child: ListView(
+                              padding: EdgeInsets.symmetric(vertical: 0.0),
+                              shrinkWrap: true,
+                              children: <Widget>[
+                                _getAlarmWidget(context, provider),
+                                SizedBox(
+                                  height: 16.0,
+                                ),
+                                _getTitle(context, provider),
+                                SizedBox(
+                                  height: 16.0,
+                                ),
+                                _getAlarmType(context, provider),
+                                SizedBox(
+                                  height: 20.0,
+                                ),
+                                _getRepeatType(context, provider),
+                                SizedBox(
+                                  height: 20.0,
+                                ),
+                                _soundSelection(context, provider),
+                                SizedBox(
+                                  height: 20.0,
+                                ),
+                                if (!_currentAlarm.isReminder)
+                                  _gameSelection(context, provider),
+                                SizedBox(
+                                  height: 100,
+                                )
+                              ],
+                            ),
+                          ),
+                          context),
+                    ),
                   ],
                 );
               },
