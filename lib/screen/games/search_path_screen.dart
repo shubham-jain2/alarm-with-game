@@ -198,6 +198,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: EdgeInsets.symmetric(horizontal: 20.0),
       decoration: BoxDecoration(
           image: DecorationImage(
               image: AssetImage(AppImages.pathBg), fit: BoxFit.fill)),
@@ -207,35 +208,26 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
           child: Container(
             padding: EdgeInsets.only(top: 30),
             alignment: Alignment.center,
-//            height: MediaQuery.of(context).size.height * 0.7,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 Expanded(
                   flex: 2,
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      Column(
-                        children: <Widget>[
-                          Text(
-                            "Memory Path",
-                            style:
-                                AppFont.getCircular20Style(color: Colors.white),
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Center(
-                            child: Text(
-                              "Memoriza el camino correcto",
-                              textAlign: TextAlign.center,
-                              style:
-                                  AppFont.getRoboto14Style(color: Colors.white),
-                            ),
-                          ),
-                        ],
+                      Text(
+                        "Memory Path",
+                        style: AppFont.getCircular20Style(color: Colors.white),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      Center(
+                        child: Text(
+                          "Memoriza el camino correcto",
+                          style: AppFont.getRoboto14Style(color: Colors.white),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     ],
                   ),
@@ -250,7 +242,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
                 Expanded(
                   flex: 9,
                   child: Container(
-                    decoration: BoxDecoration(border: Border.all()),
+//                    decoration: BoxDecoration(border: Border.all()),
                     child: GestureDetector(
                       onPanStart: (c) {
                         _panGestureOnBoard(c.localPosition);
@@ -262,7 +254,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
                         duration: Duration(milliseconds: _roundStartDelay),
                         opacity: _gameState == 5 ? 0 : 1.0,
                         child: Container(
-                          decoration: BoxDecoration(border: Border.all()),
+//                          decoration: BoxDecoration(border: Border.all()),
                           key: _gameBoardKey,
                           child: Column(
                             mainAxisSize: MainAxisSize.min,

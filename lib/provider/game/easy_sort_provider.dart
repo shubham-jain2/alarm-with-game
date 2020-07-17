@@ -7,43 +7,31 @@ import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
 
 class EasySortProvider extends ChangeNotifier {
-
   List<int> card = [];
-int _currentScore = 10;
-
-
+  int _currentScore = 10;
 
   int get currentScore => _currentScore;
 
   void initGame() {
-    for(int i = 0; i < 10; i++){
+    for (int i = 0; i < 10; i++) {
       card.add(Random().nextInt(2));
-      
     }
   }
 
   void isSelected(bool right) {
-    if (!( right && card.first.isOdd) && (!right && card.first.isEven)) {
+    if (!(right && card.first.isOdd) && (!right && card.first.isEven)) {
       card.add(Random().nextInt(2));
       card.shuffle();
-
     }
 
-    if (card.length == 0){
-
-    }else{
+    if (card.length == 0) {
+    } else {
       notifyListeners();
     }
-
-
-
   }
 
-  void setCurrentScore(int index){
+  void setCurrentScore(int index) {
     _currentScore = card.length - index;
     //notifyListeners();
   }
-
-
-
 }
