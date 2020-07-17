@@ -33,9 +33,11 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
   int _gameState = 0; //0 waitingForInput, 1 transitioning
 
   void createFaces({bool byAdd}) {
-    if (byAdd != null) {
+    if(_gameState==1)
+      return;
+//    if (byAdd != null) {
       _gameState = 1;
-    }
+//    }
 
     Future.delayed(Duration(milliseconds: 1000)).then((value) {
       setState(() {
