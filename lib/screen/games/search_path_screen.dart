@@ -297,7 +297,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
           children: <Widget>[
             (item == 3
                 ? Image.asset(AppImages.memoryFalse)
-                : item == 2 ? Image.asset(AppImages.memoryTrue) : Container()),
+                : item == 2 ? Image.asset(AppImages.memoryTrue,fit: BoxFit.fill,) : Container()),
             Container(
                 margin: EdgeInsets.all(0.0),
                 decoration: BoxDecoration(
