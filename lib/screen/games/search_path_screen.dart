@@ -207,62 +207,73 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
           child: Container(
             padding: EdgeInsets.only(top: 30),
             alignment: Alignment.center,
-            height: MediaQuery.of(context).size.height * 0.7,
+//            height: MediaQuery.of(context).size.height * 0.7,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               //crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Column(
-                      children: <Widget>[
-                        Text(
-                          "Memory Path",
-                          style:
-                              AppFont.getCircular20Style(color: Colors.white),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Center(
-                          child: Text(
-                            "Memoriza el camino correcto",
-                            textAlign: TextAlign.center,
+                Expanded(
+                  flex: 2,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Column(
+                        children: <Widget>[
+                          Text(
+                            "Memory Path",
                             style:
-                                AppFont.getRoboto14Style(color: Colors.white),
+                                AppFont.getCircular20Style(color: Colors.white),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Center(
+                            child: Text(
+                              "Memoriza el camino correcto",
+                              textAlign: TextAlign.center,
+                              style:
+                                  AppFont.getRoboto14Style(color: Colors.white),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-                Text(
-                  _currentScore.toString(),
-                  style: AppFont.getCircular26Style(color: Colors.white),
+                Expanded(
+                  flex: 1,
+                  child: Text(
+                    _currentScore.toString(),
+                    style: AppFont.getCircular26Style(color: Colors.white),
+                  ),
                 ),
-                Center(
-                  child: GestureDetector(
-                    onPanStart: (c) {
-                      _panGestureOnBoard(c.localPosition);
-                    },
-                    onPanUpdate: (c) {
-                      _panGestureOnBoard(c.localPosition);
-                    },
-                    child: AnimatedOpacity(
-                      duration: Duration(milliseconds: _roundStartDelay),
-                      opacity: _gameState == 5 ? 0 : 1.0,
-                      child: Container(
-                        key: _gameBoardKey,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: this
-                              .items
-                              .asMap()
-                              .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
-                              .values
-                              .toList(),
+                Expanded(
+                  flex: 9,
+                  child: Container(
+                    decoration: BoxDecoration(border: Border.all()),
+                    child: GestureDetector(
+                      onPanStart: (c) {
+                        _panGestureOnBoard(c.localPosition);
+                      },
+                      onPanUpdate: (c) {
+                        _panGestureOnBoard(c.localPosition);
+                      },
+                      child: AnimatedOpacity(
+                        duration: Duration(milliseconds: _roundStartDelay),
+                        opacity: _gameState == 5 ? 0 : 1.0,
+                        child: Container(
+                          decoration: BoxDecoration(border: Border.all()),
+                          key: _gameBoardKey,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: this
+                                .items
+                                .asMap()
+                                .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
+                                .values
+                                .toList(),
+                          ),
                         ),
                       ),
                     ),
@@ -296,8 +307,14 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
         child: Stack(
           children: <Widget>[
             (item == 3
-                ? Image.asset(AppImages.memoryFalse)
-                : item == 2 ? Image.asset(AppImages.memoryTrue,fit: BoxFit.fill,) : Container()),
+                ? Image.asset(AppImages.memoryFalse,
+                    height: MediaQuery.of(context).size.width * 0.2,
+                    fit: BoxFit.fill)
+                : item == 2
+                    ? Image.asset(AppImages.memoryTrue,
+                        height: MediaQuery.of(context).size.width * 0.2,
+                        fit: BoxFit.fill)
+                    : Container()),
             Container(
                 margin: EdgeInsets.all(0.0),
                 decoration: BoxDecoration(
