@@ -50,14 +50,6 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
       builder: (context, s, child) {
         return Scaffold(
           backgroundColor: AppColor.appBackgroundColor,
-//               appBar: PreferredSize(
-//                 preferredSize: Size.fromHeight(50),
-//                 child:  Center(
-//                     child: Padding(
-//                       padding: const EdgeInsets.only(top: 50.0, bottom: 20.0),
-//                       child: Image.asset(AppImages.logo),
-//                     )),
-//               ),
           body: Container(
             decoration: _currentIndex == 2
                 ? BoxDecoration()
@@ -345,12 +337,13 @@ class StatsIconState extends AppScreenState<StatsIcon> {
 LinearGradient getLinerGradient(SettingProvider model) {
   return LinearGradient(
       begin: Alignment.topCenter,
-      end: Alignment.center,
+      end: Alignment(0.0,-0.3055),
+      stops: [0.0,1.0],
       colors: [
         model.activateColorfulTheme
-            ? AppColor.primaryColor
+            ? AppColor.appBackgroundGradientStartColor
             : AppColor.appBackgroundColor,
-        AppColor.appBackgroundColor
+        AppColor.appBackgroundGradientEndColor
       ]);
 }
 

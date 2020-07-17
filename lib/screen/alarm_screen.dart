@@ -299,10 +299,7 @@ class AlarmScreenAppBarState extends AppScreenState<AlarmScreenAppBar> {
             disableAnimation: true,
             key: configureAlarmSCKey,
             height: 100,
-            width:
-                /*MediaQuery.of(context).size.width / 2 -
-                        defaultToolAdjustValue*/
-                constraints.maxWidth / 2 - defaultToolAdjustValue,
+            width: constraints.maxWidth / 2 - defaultToolAdjustValue,
             overlayColor: Colors.transparent,
             overlayOpacity: 0.0,
             container: Column(
@@ -357,7 +354,7 @@ class AlarmScreenAppBarState extends AppScreenState<AlarmScreenAppBar> {
             //   description: AppStrings.configureAlarmMessage,
             child: Padding(
               padding:
-                  const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
+                  const EdgeInsets.symmetric(horizontal: 0.0, vertical: 0.0),
               child: getAppBarWidget(
                   context, widget.value, Image.asset(AppImages.logo)),
             ));

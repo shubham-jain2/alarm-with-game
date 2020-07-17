@@ -19,4 +19,8 @@ class AppColor {
   static const Color switchTrackColor = Color(0xffDCDEE0);
   static const Color showCaseBackgroundColor = Color(0xff00DFC5);
   static const Color showTextColor = Colors.white;
+
+  static const Color appBackgroundGradientStartColor = Color(0xFF7ADFD4);
+  static const Color appBackgroundGradientEndColor = Color(0xFFF5F7FA);
+
 }
