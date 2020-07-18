@@ -4,12 +4,10 @@ import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
-import android.media.RingtoneManager
-import android.net.Uri
 import android.os.Build
 import android.os.IBinder
-import android.os.VibrationEffect
-import android.os.Vibrator
+import android.telephony.PhoneStateListener
+import android.telephony.TelephonyManager
 import android.text.TextUtils
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -24,6 +22,19 @@ abstract class BackgroundAlarmService : Service() {
     private val TAG: String = "BackgroundAlarmService"
 
     companion object {
+        open fun getActivityIntent(context: Context, requestCode: Int, sound: String?): Intent {
+            var launchIntent: Intent? = null
+            try {
+                launchIntent = Intent(context,
+                        Class.forName("com.crinoid.behend.AlarmShowActivity2"))
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            launchIntent!!.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
+            launchIntent.putExtra("alarmId", requestCode)
+            launchIntent.putExtra("sound", sound)
+            return launchIntent
+        }
         fun startWithAction(context: Context, title: String?, sound: String?, notificationId: Int, action: String) {
             val intent = getServiceIntent(context, notificationId, action)
             sound.let { intent.putExtra("SOUND", it) }
@@ -44,7 +55,6 @@ abstract class BackgroundAlarmService : Service() {
 
     }
 
-    private var soundMgr: AsyncRingtonePlayer? = null
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         val action = intent.action
@@ -66,10 +76,20 @@ abstract class BackgroundAlarmService : Service() {
 
     }
 
+    override fun onCreate() {
+        super.onCreate()
+        mTelephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+
+    }
+    private var mTelephonyManager: TelephonyManager? = null
+
+    /** Listener for changes in phone state.  */
+    private val mPhoneStateListener = PhoneStateChangeListener()
     protected fun handleAlarmShowAction(intent: Intent, notificationId: Int) {
-        soundMgr = AsyncRingtonePlayer(this)
+        AlarmAlertWakeLock.acquireCpuWakeLock(this)
+        mTelephonyManager?.listen(mPhoneStateListener.init(), PhoneStateListener.LISTEN_CALL_STATE)
         setUpExecuter(notificationId)
-        flutterBackgroundExecutor.executeDartCallbackInBackgroundIsolate(intent, null);
+        flutterBackgroundExecutor.executeDartCallbackInBackgroundIsolate(intent, null)
     }
 
     private fun setUpExecuter(notificationId: Int) {
@@ -111,12 +131,13 @@ abstract class BackgroundAlarmService : Service() {
         }
     }
 
-    private fun startSound(sound: String?) {
-        var ringtoneUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-        if (!TextUtils.isEmpty(sound)) {
-            ringtoneUri = Uri.parse(sound)
-        }
-        soundMgr?.play(ringtoneUri, 0);
+    private fun startSound(sound: String) {
+//        var ringtoneUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+//        if (!TextUtils.isEmpty(sound)) {
+//            ringtoneUri = Uri.parse(sound)
+//        }
+        AlarmKlaxon.start(this, sound)
+//        soundMgr?.play(ringtoneUri, 0);
     }
 
     private fun startFullScreenActivity(notificationId: Int, sound: String?): Boolean {
@@ -148,7 +169,6 @@ abstract class BackgroundAlarmService : Service() {
                 , alarmId, getServiceIntent(this, alarmId, ACTION_ALARM_CANCEL), PendingIntent.FLAG_UPDATE_CURRENT)
         val mBuilder = NotificationCompat.Builder(this, channelId)
                 .setSmallIcon(R.drawable.ic_stat_icon)
-                .setVibrate(getVibrationPattern())
                 .setLargeIcon(BitmapFactory.decodeResource(resources,
                         R.drawable.ic_launcher))
                 .setContentTitle(title)
@@ -169,50 +189,26 @@ abstract class BackgroundAlarmService : Service() {
         val notifiation = mBuilder.build()
         notifiation.flags = notifiation.flags or Notification.FLAG_INSISTENT
         mNotificationManager.notify(alarmId, notifiation)
-        setVibration()
+//        setVibration()
         return notifiation
     }
 
-    fun getVibrationPattern(): LongArray? {
-        return longArrayOf(0, 500, 1000)
-    }
+   
 
-    private fun setVibration() {
-        val v = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        // Vibrate for 500 milliseconds
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            v.vibrate(VibrationEffect.createOneShot(500, VibrationEffect.DEFAULT_AMPLITUDE))
-        } else {
-            //deprecated in API 26
-            v.vibrate(500)
-        }
-    }
+    private fun stopAlarm() {
+        mTelephonyManager!!.listen(mPhoneStateListener, PhoneStateListener.LISTEN_NONE)
+        stopForeground(true)
+        AlarmKlaxon.stop(this)
+        AlarmAlertWakeLock.releaseCpuLock()
 
-    private fun getActivityIntent(context: Context, requestCode: Int, sound: String?): Intent {
-        var launchIntent: Intent? = null
-        try {
-            launchIntent = Intent(context,
-                    Class.forName("com.crinoid.behend.AlarmShowActivity2"))
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-        launchIntent!!.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        launchIntent.putExtra("alarmId", requestCode)
-        launchIntent.putExtra("sound", sound)
-        return launchIntent
     }
-
 
     private fun handleAlarmContinueAction(notificationId: Int) {
-        stopForeground(true)
-        soundMgr?.stop()
-//        val mNotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as (NotificationManager)
-//        mNotificationManager.cancel(notificationId)
+        stopAlarm()
     }
 
     private fun handleAlarmCancelAction(notificationId: Int) {
-        stopForeground(true)
-        soundMgr?.stop()
+        stopAlarm()
     }
 
     override fun onBind(intent: Intent?): IBinder? {
@@ -221,6 +217,25 @@ abstract class BackgroundAlarmService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
-        soundMgr?.stop()
+        AlarmKlaxon.stop(this)
+//        soundMgr?.stop()
     }
+    private class PhoneStateChangeListener : PhoneStateListener() {
+        private var mPhoneCallState = 0
+        fun init(): PhoneStateChangeListener {
+            mPhoneCallState = -1
+            return this
+        }
+
+        override fun onCallStateChanged(state: Int, ignored: String) {
+            if (mPhoneCallState == -1) {
+                mPhoneCallState = state
+            }
+            if (state != TelephonyManager.CALL_STATE_IDLE && state != mPhoneCallState) {
+//                startService(AlarmStateManager.createStateChangeIntent(this@AlarmService,
+//                        "AlarmService", mCurrentAlarm, AlarmInstance.MISSED_STATE))
+            }
+        }
+    }
+
 }

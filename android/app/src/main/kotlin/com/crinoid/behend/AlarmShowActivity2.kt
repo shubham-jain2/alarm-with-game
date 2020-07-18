@@ -150,7 +150,8 @@ class AlarmShowActivity2 : AppCompatActivity() {
     }
 
     private fun handleClose(alarmId: Int) {
-        removeView()
+//        removeView()
+        isStopping = true
         finish()
     }
 
@@ -180,6 +181,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
             val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val mView: View = inflater.inflate(R.layout.flutter_view_layout, null)
             wm.addView(mView, params)
+            rootView = mView
             flutterView = mView.findViewById(R.id.flutter_view)
             flutterView!!.attachToFlutterEngine(flutterEngine!!)
         } catch (e: Exception) {
@@ -198,28 +200,37 @@ class AlarmShowActivity2 : AppCompatActivity() {
     // hire will be tested if the channel lifecycle is paused
     override fun onPause() {
         super.onPause()
-//        flutterEngine?.lifecycleChannel?.appIsInactive()
+        if (isStopping)
+            flutterEngine?.lifecycleChannel?.appIsInactive()
     }
 
     // hire will be tested if the channel lifecycle is stoped
     override fun onStop() {
         super.onStop()
-//        flutterEngine?.lifecycleChannel?.appIsPaused()
+        if (isStopping)
+            flutterEngine?.lifecycleChannel?.appIsPaused()
     }
 
+    var isStopping = false;
 
     // hire will be tested if the channel lifecycle is destroied
     override fun onDestroy() {
+//        flutterEngine?.lifecycleChannel?.appIsInactive()
+//        flutterEngine?.lifecycleChannel?.appIsPaused()
         removeView()
+        flutterEngine?.lifecycleChannel?.appIsDetached()
         super.onDestroy()
     }
 
     private fun removeView() {
-        flutterView?.detachFromFlutterEngine()
-        flutterView = null
         rootView?.let {
             (getSystemService(WINDOW_SERVICE) as (WindowManager)).removeView(it)
         }
         rootView = null
+        flutterView?.let {
+            flutterEngine?.lifecycleChannel?.appIsPaused()
+            it.detachFromFlutterEngine()
+        }
+        flutterView = null
     }
 }
