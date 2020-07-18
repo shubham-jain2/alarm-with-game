@@ -81,7 +81,7 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
               elevation: 0.0,
               onTap: (index) {
                 FlutterStatusbarcolor.setStatusBarWhiteForeground(
-                    index != 2 && SettingProvider.activateColorfulTheme);
+                    index != 2 && s.activateColorfulTheme);
                 _controller.animateToPage(index,
                     duration: Duration(milliseconds: 200), curve: Curves.ease);
               },
