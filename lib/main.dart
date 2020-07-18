@@ -8,7 +8,6 @@ import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_preference_util.dart';
-import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_statusbarcolor/flutter_statusbarcolor.dart';
@@ -48,8 +47,6 @@ Future<void> main() async {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
         statusBarIconBrightness: Brightness.dark));
     await AndroidAlarmManager.initialize();
-    FirebaseAdMob.instance
-        .initialize(appId: "ca-app-pub-3940256099942544~3347511713");
     SharedPreferences.getInstance().then((value) {
       AppPreferenceUtil(pref: value);
       runApp(MultiProvider(

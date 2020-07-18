@@ -21,7 +21,8 @@ import io.flutter.plugins.androidalarmmanager.BackgroundAlarmService
 import io.flutter.plugins.androidalarmmanager.Utils
 import io.flutter.view.FlutterMain
 
-
+//Why we are not inheriting from flutter activity is because.. it makes our flutter view (attached to a floating window view)
+// non-responsive when the activity is in pause state (after pressing the home button)
 class AlarmShowActivity2 : AppCompatActivity() {
     var rootView: View? = null
     private var flutterView: FlutterView? = null
