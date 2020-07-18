@@ -439,13 +439,13 @@ public class AlarmService extends BackgroundAlarmService {
     public int onStartCommand(@NotNull Intent intent, int flags, int startId) {
         // If we're in the middle of processing queued alarms, add the incoming
         // intent to the queue and return.
-        synchronized (alarmQueue) {
-            if (!flutterBackgroundExecutor.isRunning()) {
-                Log.i(TAG, "AlarmService has not yet started.");
-                alarmQueue.add(intent);
-                return START_NOT_STICKY;
-            }
-        }
+//        synchronized (alarmQueue) {
+//            if (!flutterBackgroundExecutor.isRunning()) {
+//                Log.i(TAG, "AlarmService has not yet started.");
+//                alarmQueue.add(intent);
+//                return START_NOT_STICKY;
+//            }
+//        }
 
         // There were no pre-existing callback requests. Execute the callback
         // specified by the incoming intent.
