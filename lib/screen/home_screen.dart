@@ -38,7 +38,18 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
   void onShowcaseEnd(bool result) {
     if (result != null && result) {}
   }
-
+@override
+  void initState() {
+    super.initState();
+    SystemChannels.lifecycle.setMessageHandler((msg) {
+      debugPrint('_HomeScreenState SystemChannels> $msg');
+      if (msg == AppLifecycleState.resumed.toString()){
+        FlutterStatusbarcolor.setStatusBarWhiteForeground(
+            SettingProvider.activateColorfulTheme);
+      }
+      return Future.value("Ok");
+    });
+  }
   @override
   Widget build(BuildContext context) {
     if (!AppPreferenceUtil().readBool(PreferenceKeys.isFreshPreviously)) {
