@@ -11,6 +11,7 @@ import 'package:behend/utils/app_strings.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_statusbarcolor/flutter_statusbarcolor.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 
@@ -75,9 +76,12 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
           // new
           bottomNavigationBar: SizedBox(
             height: 54.0,
-            child: BottomNavigationBar(backgroundColor: AppColor.appBackgroundColor,
+            child: BottomNavigationBar(
+              backgroundColor: AppColor.appBackgroundColor,
               elevation: 0.0,
               onTap: (index) {
+                FlutterStatusbarcolor.setStatusBarWhiteForeground(
+                    index != 2 && SettingProvider.activateColorfulTheme);
                 _controller.animateToPage(index,
                     duration: Duration(milliseconds: 200), curve: Curves.ease);
               },
