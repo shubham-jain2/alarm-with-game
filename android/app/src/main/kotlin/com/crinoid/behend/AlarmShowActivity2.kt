@@ -6,11 +6,13 @@ import android.content.Intent
 import android.os.Build
 import android.os.Build.VERSION
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
 import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
@@ -31,6 +33,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MobileAds.initialize(applicationContext, getString(R.string.admob_app_id))
 //        window.statusBarColor = 0
         updateStatusBarTransparency(false, true, false)
         setupFlutterEngine(getArgsFromIntent(intent))
@@ -39,6 +42,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
             flutterView = findViewById(R.id.flutter_view)
             flutterView?.attachToFlutterEngine(flutterEngine!!)
         }
+        setUpBannerAds()
     }
 
     // to get and check returned intent
@@ -138,7 +142,8 @@ class AlarmShowActivity2 : AppCompatActivity() {
     }
 
     private fun handleAlarmEnd(requestCode: Int) {
-        //TODO show big ad here
+        mBannerAdMid?.visibility = View.VISIBLE
+        mBannerAd?.visibility = View.VISIBLE
     }
 
     private fun handleCancel(alarmId: Int) {
@@ -147,6 +152,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
 
     private fun handleContinue(alarmId: Int) {
         BackgroundAlarmService.startWithAction(this, null, null, alarmId, Utils.ACTION_ALARM_CONTINUE)
+        mBannerAd?.visibility = View.GONE
     }
 
     private fun handleClose(alarmId: Int) {
@@ -232,5 +238,31 @@ class AlarmShowActivity2 : AppCompatActivity() {
             it.detachFromFlutterEngine()
         }
         flutterView = null
+    }
+
+    var mBannerAd: AdView? = null
+    var mBannerAdMid: AdView? = null
+    private fun setUpBannerAds() {
+        mBannerAd = if (rootView != null) rootView?.findViewById(R.id.adView) else findViewById(R.id.adView)
+        mBannerAdMid = if (rootView != null) rootView?.findViewById(R.id.adViewMid) else findViewById(R.id.adViewMid)
+        if (mBannerAd != null) {
+            mBannerAd?.visibility = View.VISIBLE
+            val adRequest = AdRequest.Builder().build()
+//            mBannerAd?.adListener = object : AdListener() {
+//                override fun onAdFailedToLoad(p0: Int) {
+//                    super.onAdFailedToLoad(p0)
+//                }
+//            }
+            mBannerAd?.loadAd(adRequest)
+        }
+        if (mBannerAdMid != null) {
+            val adRequest = AdRequest.Builder().build()
+//            mBannerAdMid?.adListener = object : AdListener() {
+//                override fun onAdFailedToLoad(p0: Int) {
+//                    super.onAdFailedToLoad(p0)
+//                }
+//            }
+            mBannerAdMid?.loadAd(adRequest)
+        }
     }
 }
