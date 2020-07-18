@@ -29,77 +29,76 @@ class _SoundSelectorScreenState extends State<SoundSelectorScreen> {
   Widget build(BuildContext context) {
     return Container(
       child: Scaffold(
-        body: Consumer<SettingProvider>(builder: (context, model, child) {
-          return Consumer<AlarmManager>(
-            builder: (BuildContext context, AlarmManager value, Widget child) {
-              value.getRingtones();
-              return Container(
-                decoration: BoxDecoration(gradient: getLinerGradient(model)),
-                child: Column(children: [
-                  AppBar(
-                    title: Text("Sonido", style: AppFont.getCircular20Style()),
-                    centerTitle: true,
-                    backgroundColor: Colors.transparent,
-                    elevation: 0.0,
-                    iconTheme: IconThemeData(color: AppColor.appGreyColor),
-                  ),
-                  Expanded(
-                    child: Container(
-                      margin: EdgeInsets.symmetric(horizontal: 20.0),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14.0),
-                          color: AppColor.appBackgroundColor),
-                      child: getFadingEdgeParent(Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20.0),
-                        child: ListView.builder(
-                            itemBuilder: (context, index) {
-                              if (index == 0) {
-                                return Text(
-                                  "Sonido Elegido",
-                                  style: AppFont.getRoboto14Style(
-                                      color: AppColor.primaryColor,
-                                      isBold: true),
+        body: Consumer<AlarmManager>(
+          builder: (BuildContext context, AlarmManager value, Widget child) {
+            value.getRingtones();
+            return Container(
+              decoration: BoxDecoration(gradient: getLinerGradient()),
+              child: Column(children: [
+                AppBar(
+                  title: Text("Sonido", style: AppFont.getCircular20Style()),
+                  centerTitle: true,
+                  backgroundColor: Colors.transparent,
+                  elevation: 0.0,
+                  iconTheme: IconThemeData(color: AppColor.appGreyColor),
+                ),
+                Expanded(
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 20.0),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14.0),
+                        color: AppColor.appBackgroundColor),
+                    child: getFadingEdgeParent(
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 20.0),
+                          child: ListView.builder(
+                              itemBuilder: (context, index) {
+                                if (index == 0) {
+                                  return Text(
+                                    "Sonido Elegido",
+                                    style: AppFont.getRoboto14Style(
+                                        color: AppColor.primaryColor,
+                                        isBold: true),
+                                  );
+                                }
+                                return ListTile(
+                                  title: Text(
+                                    value.ringtones.keys.toList()[index],
+                                    style: AppFont.getCircular18Style(),
+                                  ),
+                                  leading: Image.asset(AppIcons.music),
+                                  onTap: () {
+                                    setState(() {
+                                      _selectedSoundValue = value
+                                          .ringtones.values
+                                          .toList()[index];
+                                      _selectedSoundName =
+                                          value.ringtones.keys.toList()[index];
+                                    });
+                                    Navigator.of(context).pop([
+                                      _selectedSoundValue,
+                                      _selectedSoundName
+                                    ]);
+                                  },
+                                  trailing: _selectedSoundName ==
+                                          value.ringtones.keys.toList()[index]
+                                      ? Icon(Icons.check)
+                                      : Container(
+                                          width: 1,
+                                        ),
                                 );
-                              }
-                              return ListTile(
-                                title: Text(
-                                  value.ringtones.keys.toList()[index],
-                                  style: AppFont.getCircular18Style(),
-                                ),
-                                leading: Image.asset(AppIcons.music),
-                                onTap: () {
-                                  setState(() {
-                                    _selectedSoundValue = value
-                                        .ringtones.values
-                                        .toList()[index];
-                                    _selectedSoundName = value
-                                        .ringtones.keys
-                                        .toList()[index];
-                                  });
-                                  Navigator.of(context).pop([
-                                    _selectedSoundValue,
-                                    _selectedSoundName
-                                  ]);
-                                },
-                                trailing: _selectedSoundName ==
-                                    value.ringtones.keys.toList()[index]
-                                    ? Icon(Icons.check)
-                                    : Container(
-                                  width: 1,
-                                ),
-                              );
-                            },
-                            itemCount: value.ringtones == null
-                                ? 0
-                                : value.ringtones.keys.toList().length),
-                      ), context),
-                    ),
+                              },
+                              itemCount: value.ringtones == null
+                                  ? 0
+                                  : value.ringtones.keys.toList().length),
+                        ),
+                        context),
                   ),
-                ]),
-              );
-            },
-          );
-        }),
+                ),
+              ]),
+            );
+          },
+        ),
       ),
     );
   }

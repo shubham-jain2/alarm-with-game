@@ -11,6 +11,7 @@ import 'package:behend/utils/app_preference_util.dart';
 import 'package:firebase_admob/firebase_admob.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_statusbarcolor/flutter_statusbarcolor.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry/io_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -170,6 +171,7 @@ class MyApp2 extends StatefulWidget {
 class _MyApp2State extends State<MyApp2> {
   @override
   void initState() {
+    FlutterStatusbarcolor.setStatusBarWhiteForeground(true);
     Provider.of<AlarmManager>(context, listen: false).init(context);
     super.initState();
   }

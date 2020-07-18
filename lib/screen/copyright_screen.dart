@@ -11,46 +11,44 @@ import 'home_screen.dart';
 class CopyrightScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Consumer<SettingProvider>(
-      builder: (BuildContext context, SettingProvider model, Widget child) {
-        return Container(
-          decoration: BoxDecoration(
-              gradient: getLinerGradient(model), color: Colors.black),
-          child: Scaffold(
-            backgroundColor: Colors.transparent,
-            body: Column(
-              children: <Widget>[
-                getAppBarWidget(
-                    context,
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: Icon(
-                            Icons.keyboard_backspace,
-                            color: AppColor.appGreyColor,
-                          ),
-                        ),
-                        Text("Licencia de Copyright",
-                            style: AppFont.getCircular20Style()),
-                        Container(
-                          width: 20,
-                        )
-                      ],
+    return Container(
+      decoration: BoxDecoration(
+          gradient: getLinerGradient(), color: Colors.black),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: Column(
+          children: <Widget>[
+            getAppBarWidget(
+                context,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    IconButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: Icon(
+                        Icons.keyboard_backspace,
+                        color: AppColor.appGreyColor,
+                      ),
                     ),
-                    height: 56.0),
-                Expanded(
+                    Text("Licencia de Copyright",
+                        style: AppFont.getCircular20Style()),
+                    Container(
+                      width: 20,
+                    )
+                  ],
+                ),
+                height: 56.0),
+            Expanded(
 //                  padding: const EdgeInsets.only(top: 0.0),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                    child: Container(
-                      margin: EdgeInsets.only(top: 10),
-                      padding: EdgeInsets.only(right: 10.0, left: 10, top: 10.0),
-                      decoration: BoxDecoration(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: Container(
+                  margin: EdgeInsets.only(top: 10),
+                  padding: EdgeInsets.only(right: 10.0, left: 10, top: 10.0),
+                  decoration: BoxDecoration(
                       color: AppColor.appBackgroundColor,
                       borderRadius: BorderRadius.all(Radius.circular(14))),
-                      child: getFadingEdgeParent(
+                  child: getFadingEdgeParent(
                       SingleChildScrollView(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,14 +73,12 @@ class CopyrightScreen extends StatelessWidget {
                         ),
                       ),
                       context),
-                    ),
-                  ),
                 ),
-              ],
+              ),
             ),
-          ),
-        );
-      },
+          ],
+        ),
+      ),
     );
   }
 

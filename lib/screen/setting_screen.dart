@@ -9,6 +9,7 @@ import 'package:behend/utils/app_images.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_statusbarcolor/flutter_statusbarcolor.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,8 +32,10 @@ class _SettingScreenState extends State<SettingScreen> {
     super.initState();
     SystemChannels.lifecycle.setMessageHandler((msg) {
       debugPrint('SystemChannels> $msg');
-      if (msg == AppLifecycleState.resumed.toString())
+      if (msg == AppLifecycleState.resumed.toString()) {
+        FlutterStatusbarcolor.setStatusBarWhiteForeground(false);
         Provider.of<SettingProvider>(context, listen: false).checkPermissions();
+      }
       return Future.value("Ok");
     });
     Provider.of<SettingProvider>(context, listen: false).checkPermissions();
@@ -42,7 +45,6 @@ class _SettingScreenState extends State<SettingScreen> {
   Widget build(BuildContext context) {
     return Consumer<SettingProvider>(
       builder: (context, model, child) {
-
         return Scaffold(
           backgroundColor: Colors.transparent,
           body: Column(
@@ -101,7 +103,7 @@ class _SettingScreenState extends State<SettingScreen> {
                             ),
                             trailing: Checkbox(
                               activeColor: AppColor.primaryColor,
-                              value: model.activateColorfulTheme,
+                              value: SettingProvider.activateColorfulTheme,
                               onChanged: model.activeColorfulTheme,
                             ),
                           ),

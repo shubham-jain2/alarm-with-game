@@ -7,8 +7,7 @@ import 'package:package_info/package_info.dart';
 class SettingProvider extends ChangeNotifier {
   bool _weekendStreakActivated =
       AppPreferenceUtil().readBool(PreferenceKeys.weekendStreak);
-  bool _activateColorfulTheme =
-      !AppPreferenceUtil().readBool(PreferenceKeys.colorFulTheme);
+
   PackageInfo _packageInfo;
 
   String get appName => _packageInfo?.appName ?? "Behend Despertador";
@@ -55,11 +54,10 @@ class SettingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get activateColorfulTheme => _activateColorfulTheme;
+  static bool get activateColorfulTheme => AppPreferenceUtil().readBool(PreferenceKeys.colorFulTheme);
 
   void activeColorfulTheme(bool value) {
-    AppPreferenceUtil().writeBool(PreferenceKeys.colorFulTheme, !value);
-    _activateColorfulTheme = value;
+    AppPreferenceUtil().writeBool(PreferenceKeys.colorFulTheme, value);
     notifyListeners();
   }
 

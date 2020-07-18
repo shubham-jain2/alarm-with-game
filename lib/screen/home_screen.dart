@@ -11,6 +11,7 @@ import 'package:behend/utils/app_strings.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_statusbarcolor/flutter_statusbarcolor.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
@@ -47,83 +48,89 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
       AppPreferenceUtil().writeInt(PreferenceKeys.unigueId, 3);
     }
 
-    return Consumer<SettingProvider>(
-      builder: (context, s, child) {
-        return Scaffold(
+    return  Scaffold(
+      backgroundColor: AppColor.appBackgroundColor,
+      body: Container(
+        decoration: _currentIndex == 2
+            ? BoxDecoration()
+            : BoxDecoration(gradient: getLinerGradient()),
+        child: PageView(
+          physics: NeverScrollableScrollPhysics(),
+          onPageChanged: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          controller: _controller,
+          children: [
+            AlarmScreen(() {
+              // process stats
+              showStatsToolTip();
+            }, alarmScreenKey),
+            StatsScreen(),
+            SettingScreen()
+          ],
+        ),
+      ),
+      // new
+      bottomNavigationBar: SizedBox(
+        height: 54.0,
+        child: BottomNavigationBar(
           backgroundColor: AppColor.appBackgroundColor,
-          body: Container(
-            decoration: _currentIndex == 2
-                ? BoxDecoration()
-                : BoxDecoration(gradient: getLinerGradient(s)),
-            child: PageView(
-              physics: NeverScrollableScrollPhysics(),
-              onPageChanged: (index) {
-                setState(() {
-                  _currentIndex = index;
-                });
-              },
-              controller: _controller,
-              children: [
-                AlarmScreen(() {
-                  // process stats
-                  showStatsToolTip();
-                }, alarmScreenKey),
-                StatsScreen(),
-                SettingScreen()
-              ],
-            ),
-          ),
-          // new
-          bottomNavigationBar: SizedBox(
-            height: 54.0,
-            child: BottomNavigationBar(
-              backgroundColor: AppColor.appBackgroundColor,
-              elevation: 0.0,
-              onTap: (index) {
-                FlutterStatusbarcolor.setStatusBarWhiteForeground(
-                    index != 2 && s.activateColorfulTheme);
-                _controller.animateToPage(index,
-                    duration: Duration(milliseconds: 200), curve: Curves.ease);
-              },
-              currentIndex: _currentIndex,
-              items: [
-                BottomNavigationBarItem(
-                    icon: Image.asset(AppIcons.alarmInactive),
-                    activeIcon: Image.asset(AppIcons.alarmActive),
-                    title: SizedBox(
-                      height: 0,
-                    )),
-                BottomNavigationBarItem(
-                    icon: ShowCaseWidget(
-                      builder: Builder(
-                        builder: (context) => StatsIcon(statsScreenKey),
-                      ),
-                      onFinish: () {
-                        showStatsToolTip();
-                      },
-                    ),
-                    activeIcon: Image.asset(AppIcons.statsActive),
-                    title: SizedBox(
-                      height: 0,
-                    )),
-                BottomNavigationBarItem(
-                    icon: ShowCaseWidget(
-                      builder: Builder(
-                        builder: (context) => SettingIcon(settingScreenKey),
-                      ),
-                      onFinish: () {
-                        alarmScreenKey.currentState.showGoodLuckShowCase();
-                      },
-                    ),
-                    activeIcon: Image.asset(AppIcons.settingActive),
-                    title: SizedBox(
-                      height: 0,
-                    ))
-              ],
-            ),
-          ),
-        );
-      },
+          elevation: 0.0,
+          onTap: (index) {
+            FlutterStatusbarcolor.setStatusBarWhiteForeground(
+                index != 2 && SettingProvider.activateColorfulTheme);
+            if(index!=2){
+              SystemChannels.lifecycle.setMessageHandler((msg) {
+                debugPrint('_HomeScreenState SystemChannels> $msg');
+                if (msg == AppLifecycleState.resumed.toString()){
+                  FlutterStatusbarcolor.setStatusBarWhiteForeground(
+                      SettingProvider.activateColorfulTheme);
+                }
+                return Future.value("Ok");
+              });
+            }
+            _controller.animateToPage(index,
+                duration: Duration(milliseconds: 200), curve: Curves.ease);
+          },
+          currentIndex: _currentIndex,
+          items: [
+            BottomNavigationBarItem(
+                icon: Image.asset(AppIcons.alarmInactive),
+                activeIcon: Image.asset(AppIcons.alarmActive),
+                title: SizedBox(
+                  height: 0,
+                )),
+            BottomNavigationBarItem(
+                icon: ShowCaseWidget(
+                  builder: Builder(
+                    builder: (context) => StatsIcon(statsScreenKey),
+                  ),
+                  onFinish: () {
+                    showStatsToolTip();
+                  },
+                ),
+                activeIcon: Image.asset(AppIcons.statsActive),
+                title: SizedBox(
+                  height: 0,
+                )),
+            BottomNavigationBarItem(
+                icon: ShowCaseWidget(
+                  builder: Builder(
+                    builder: (context) => SettingIcon(settingScreenKey),
+                  ),
+                  onFinish: () {
+                    alarmScreenKey.currentState.showGoodLuckShowCase();
+                  },
+                ),
+                activeIcon: Image.asset(AppIcons.settingActive),
+                title: SizedBox(
+                  height: 0,
+                ))
+          ],
+        ),
+      ),
     );
   }
 
@@ -360,14 +367,13 @@ Widget getFadingEdgeParent(Widget child, BuildContext context) {
           child: child));
 }
 
-LinearGradient getLinerGradient(SettingProvider model,
-    {stops = const [0.0, 1.0]}) {
+LinearGradient getLinerGradient() {
   return LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment(0.0, -0.3055), //2 * (250/720) - 1
-      stops: stops,
+      stops: [0.0, 1.0],
       colors: [
-        model.activateColorfulTheme
+        SettingProvider.activateColorfulTheme
             ? AppColor.appBackgroundGradientStartColor
             : AppColor.appBackgroundColor,
         AppColor.appBackgroundGradientEndColor

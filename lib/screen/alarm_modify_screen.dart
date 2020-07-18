@@ -36,93 +36,87 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
   @override
   Widget build(BuildContext context) {
     return Material(
-      child: Consumer<SettingProvider>(
-        builder: (context, model, child) {
-          return Container(
-            decoration: BoxDecoration(gradient: getLinerGradient(model)),
-            child: Consumer<AlarmProvider>(
-              builder: (context, provider, child) {
-                return Column(
-                  children: <Widget>[
-                    getAppBarWidget(
-                        context,
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: <Widget>[
-                            IconButton(
-                                icon: Icon(
-                                  Icons.arrow_back,
-                                  color: AppColor.appGreyColor,
-                                ),
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                }),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 10.0),
-                              child: SizedBox(
-                                width: 100,
-                                child: RaisedButton(
-                                  elevation: 0.0,
-                                  onPressed: () => save(provider, context),
-                                  color: AppColor.primaryColor,
-                                  child: Text(
-                                    "Guardar",
-                                    style: TextStyle(color: Colors.white),
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(30.0)),
-                                ),
+      child: Container(
+        decoration: BoxDecoration(gradient: getLinerGradient()),
+        child: Consumer<AlarmProvider>(
+          builder: (context, provider, child) {
+            return Column(
+              children: <Widget>[
+                getAppBarWidget(
+                    context,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        IconButton(
+                            icon: Icon(
+                              Icons.arrow_back,
+                              color: AppColor.appGreyColor,
+                            ),
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            }),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                          child: SizedBox(
+                            width: 100,
+                            child: RaisedButton(
+                              elevation: 0.0,
+                              onPressed: () => save(provider, context),
+                              color: AppColor.primaryColor,
+                              child: Text(
+                                "Guardar",
+                                style: TextStyle(color: Colors.white),
                               ),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(30.0)),
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                    height: 56.0),
+                Expanded(
+                  child: getFadingEdgeParent(
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 20.0),
+                        child: ListView(
+                          padding: EdgeInsets.symmetric(vertical: 0.0),
+                          shrinkWrap: true,
+                          children: <Widget>[
+                            _getAlarmWidget(context, provider),
+                            SizedBox(
+                              height: 16.0,
+                            ),
+                            _getTitle(context, provider),
+                            SizedBox(
+                              height: 16.0,
+                            ),
+                            _getAlarmType(context, provider),
+                            SizedBox(
+                              height: 20.0,
+                            ),
+                            _getRepeatType(context, provider),
+                            SizedBox(
+                              height: 20.0,
+                            ),
+                            _soundSelection(context, provider),
+                            SizedBox(
+                              height: 20.0,
+                            ),
+                            if (!_currentAlarm.isReminder)
+                              _gameSelection(context, provider),
+                            SizedBox(
+                              height: 100,
                             )
                           ],
                         ),
-                        height: 56.0),
-                    Expanded(
-                      child: getFadingEdgeParent(
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 20.0),
-                            child: ListView(
-                              padding: EdgeInsets.symmetric(vertical: 0.0),
-                              shrinkWrap: true,
-                              children: <Widget>[
-                                _getAlarmWidget(context, provider),
-                                SizedBox(
-                                  height: 16.0,
-                                ),
-                                _getTitle(context, provider),
-                                SizedBox(
-                                  height: 16.0,
-                                ),
-                                _getAlarmType(context, provider),
-                                SizedBox(
-                                  height: 20.0,
-                                ),
-                                _getRepeatType(context, provider),
-                                SizedBox(
-                                  height: 20.0,
-                                ),
-                                _soundSelection(context, provider),
-                                SizedBox(
-                                  height: 20.0,
-                                ),
-                                if (!_currentAlarm.isReminder)
-                                  _gameSelection(context, provider),
-                                SizedBox(
-                                  height: 100,
-                                )
-                              ],
-                            ),
-                          ),
-                          context),
-                    ),
-                  ],
-                );
-              },
-            ),
-          );
-        },
+                      ),
+                      context),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
