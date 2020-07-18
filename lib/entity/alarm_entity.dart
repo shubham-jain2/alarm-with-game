@@ -129,8 +129,8 @@ class AlarmEntity {
     var includeToday = false;
 
     //Checking if trigger time is more than current time
-    if (triggerTodayTime.difference(nowDateTime).inSeconds > 20) {
-      //Fail safe check : trigger time should be at least 20 seconds more then the current time to make sure
+    if (triggerTodayTime.difference(nowDateTime).inSeconds > 5) {
+      //Fail safe check : trigger time should be at least 5 seconds more then the current time to make sure
       // , alarm doesn't ring immediately when set for today
 
       //when trigger time is more then current time, next trigger day can be == today, otherwise next trigger day must be > today

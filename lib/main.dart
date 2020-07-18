@@ -44,6 +44,8 @@ Future<void> main() async {
   // - https://www.dartlang.org/articles/libraries/zones
   runZonedGuarded<Future<Null>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarIconBrightness: Brightness.dark));
     await AndroidAlarmManager.initialize();
     FirebaseAdMob.instance
         .initialize(appId: "ca-app-pub-3940256099942544~3347511713");

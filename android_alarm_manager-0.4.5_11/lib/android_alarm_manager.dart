@@ -312,11 +312,11 @@ class AndroidAlarmManager {
   ///
   /// Returns a [Future] that resolves to `true` on success and `false` on
   /// failure.
-  static Future<bool> isAlarmScheduled(int id) async {
-    final bool r =
-        await _channel.invokeMethod<bool>('Alarm.is.scheduled', <dynamic>[id]);
-    return (r == null) ? false : r;
-  }
+//  static Future<bool> isAlarmScheduled(int id) async {
+//    final bool r =
+//        await _channel.invokeMethod<bool>('Alarm.is.scheduled', <dynamic>[id]);
+//    return (r == null) ? false : r;
+//  }
 
   /// Checks if timer exists for a list of ids.
   ///
@@ -324,14 +324,14 @@ class AndroidAlarmManager {
   ///
   /// Returns a [Future] that resolves to `true` on success and `false` on
   /// failure.
-  static Future<List<bool>> areAlarmsScheduled(List<int> ids) async {
-    final List<bool> r =
-        await _channel.invokeListMethod<bool>('Alarms.are.scheduled', ids);
-    return r;
-  }
-  static Future<Map<int, bool>> areAlarmsScheduled2(List<int> ids) async {
-    final Map<int, bool> r =
-    await _channel.invokeMapMethod<int, bool>('Alarms.are.scheduled2', ids);
-    return r;
-  }
+//  static Future<List<bool>> areAlarmsScheduled(List<int> ids) async {
+//    final List<bool> r =
+//        await _channel.invokeListMethod<bool>('Alarms.are.scheduled', ids);
+//    return r;
+//  }
+//  static Future<Map<int, bool>> areAlarmsScheduled2(List<int> ids) async {
+//    final Map<int, bool> r =
+//    await _channel.invokeMapMethod<int, bool>('Alarms.are.scheduled2', ids);
+//    return r;
+//  }
 }

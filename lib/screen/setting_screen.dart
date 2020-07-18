@@ -42,6 +42,7 @@ class _SettingScreenState extends State<SettingScreen> {
   Widget build(BuildContext context) {
     return Consumer<SettingProvider>(
       builder: (context, model, child) {
+
         return Scaffold(
           backgroundColor: Colors.transparent,
           body: Column(

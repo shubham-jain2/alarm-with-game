@@ -147,7 +147,7 @@ public class AndroidAlarmManagerPlugin implements FlutterPlugin, MethodCallHandl
                 // This message indicates that the Flutter app would like to cancel a previously
                 // scheduled task.
                 int requestCode = ((JSONArray) arguments).getInt(0);
-                result.success(AlarmService.isAlarmScheduled(context, requestCode));
+//                result.success(AlarmService.isAlarmScheduled(context, requestCode));
             } else if (method.equals("Alarms.are.scheduled")) {
                 // This message indicates that the Flutter app would like to cancel a previously
                 // scheduled task.
@@ -156,7 +156,7 @@ public class AndroidAlarmManagerPlugin implements FlutterPlugin, MethodCallHandl
                 for (int i = 0; i < params.length(); i++) {
                     requestCodes.add(params.getInt(i));
                 }
-                result.success(AlarmService.areAlarmsScheduled(context, requestCodes));
+//                result.success(AlarmService.areAlarmsScheduled(context, requestCodes));
             } else {
                 result.notImplemented();
             }

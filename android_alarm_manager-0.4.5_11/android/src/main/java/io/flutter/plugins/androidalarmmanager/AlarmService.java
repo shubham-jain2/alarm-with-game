@@ -9,16 +9,17 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Handler;
 import android.util.Log;
 
 import androidx.core.app.AlarmManagerCompat;
 import androidx.core.app.JobIntentService;
 
+import org.jetbrains.annotations.NotNull;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -33,7 +34,7 @@ import io.flutter.plugin.common.PluginRegistry.PluginRegistrantCallback;
 
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
 
-public class AlarmService extends JobIntentService {
+public class AlarmService extends BackgroundAlarmService {
     private static final String TAG = "AlarmService";
     private static final String PERSISTENT_ALARMS_SET_KEY = "persistent_alarm_ids";
     protected static final String SHARED_PREFERENCES_KEY = "io.flutter.android_alarm_manager_plugin";
@@ -51,9 +52,9 @@ public class AlarmService extends JobIntentService {
     /**
      * Schedule the alarm to be handled by the {@link AlarmService}.
      */
-    public static void enqueueAlarmProcessing(Context context, Intent alarmContext) {
-        enqueueWork(context, AlarmService.class, JOB_ID, alarmContext);
-    }
+//    public static void enqueueAlarmProcessing(Context context, Intent alarmContext) {
+//        enqueueWork(context, AlarmService.class, JOB_ID, alarmContext);
+//    }
 
     /**
      * Starts the background isolate for the {@link AlarmService}.
@@ -148,11 +149,15 @@ public class AlarmService extends JobIntentService {
 //        new AsyncRingtonePlayer(context).play(ringtoneUri,0);
 
         // Create an Intent for the alarm and set the desired Dart callback handle.
-        Intent alarm = new Intent(context, AlarmBroadcastReceiver.class);
+        Intent alarm =  BackgroundAlarmService.Companion.getServiceIntent(context,requestCode,Utils.ACTION_ALARM_SHOW_FULL);// new Intent(context, AlarmService.class);
         alarm.putExtra("id", requestCode);
         alarm.putExtra("callbackHandle", callbackHandle);
-        PendingIntent pendingIntent = //PendingIntent.getActivity(context, requestCode, launchIntent, FLAG_UPDATE_CURRENT);
-                PendingIntent.getBroadcast(context, requestCode, alarm, FLAG_UPDATE_CURRENT);
+        PendingIntent pendingIntent;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            pendingIntent = PendingIntent.getForegroundService(context, requestCode, alarm, FLAG_UPDATE_CURRENT);
+        } else {
+            pendingIntent = PendingIntent.getService(context, requestCode, alarm, FLAG_UPDATE_CURRENT);
+        }
 
         // Use the appropriate clock.
         int clock = AlarmManager.RTC;
@@ -170,7 +175,7 @@ public class AlarmService extends JobIntentService {
             } catch (ClassNotFoundException e) {
                 e.printStackTrace();
             }
-            PendingIntent showPIntent = PendingIntent.getActivity(context, 999, showIntent, FLAG_UPDATE_CURRENT);
+            PendingIntent showPIntent = PendingIntent.getActivity(context, requestCode, showIntent, FLAG_UPDATE_CURRENT);
             AlarmManagerCompat.setAlarmClock(manager, startMillis, showPIntent, pendingIntent);
             return;
         }
@@ -198,27 +203,27 @@ public class AlarmService extends JobIntentService {
         }
     }
 
-    public static boolean isAlarmScheduled(Context context, int requestCode) {
-        // Check the alarm with the system alarm service.
-        Intent alarm = new Intent(context, AlarmBroadcastReceiver.class);
-        PendingIntent existingIntent =
-                PendingIntent.getBroadcast(context, requestCode, alarm, PendingIntent.FLAG_NO_CREATE);
-        if (existingIntent == null) {
-//            Log.i(TAG, "Alarm not found");
-            return false;
-        }
-        return true;
-    }
-
-    public static ArrayList<Boolean> areAlarmsScheduled(Context context, ArrayList<Integer> requestCodes) {
-        ArrayList<Boolean> result = new ArrayList<>();
-        for (int i = 0; i < requestCodes.size(); i++) {
-            result.add(isAlarmScheduled(context, requestCodes.get(i)));
-        }
-        Log.i(TAG, "scheduled check: " + requestCodes + " status: " + result);
-
-        return result;
-    }
+//    public static boolean isAlarmScheduled(Context context, int requestCode) {
+//        // Check the alarm with the system alarm service.
+//        Intent alarm = new Intent(context, AlarmBroadcastReceiver.class);
+//        PendingIntent existingIntent =
+//                PendingIntent.getBroadcast(context, requestCode, alarm, PendingIntent.FLAG_NO_CREATE);
+//        if (existingIntent == null) {
+////            Log.i(TAG, "Alarm not found");
+//            return false;
+//        }
+//        return true;
+//    }
+//
+//    public static ArrayList<Boolean> areAlarmsScheduled(Context context, ArrayList<Integer> requestCodes) {
+//        ArrayList<Boolean> result = new ArrayList<>();
+//        for (int i = 0; i < requestCodes.size(); i++) {
+//            result.add(isAlarmScheduled(context, requestCodes.get(i)));
+//        }
+//        Log.i(TAG, "scheduled check: " + requestCodes + " status: " + result);
+//
+//        return result;
+//    }
 
 
     /**
@@ -270,9 +275,15 @@ public class AlarmService extends JobIntentService {
         clearPersistentAlarm(context, requestCode);
 
         // Cancel the alarm with the system alarm service.
-        Intent alarm = new Intent(context, AlarmBroadcastReceiver.class);
-        PendingIntent existingIntent =
-                PendingIntent.getBroadcast(context, requestCode, alarm, PendingIntent.FLAG_NO_CREATE);
+        // Create an Intent for the alarm and set the desired Dart callback handle.
+        Intent alarm = new Intent(context, AlarmService.class);
+        alarm.putExtra("id", requestCode);
+        PendingIntent existingIntent;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            existingIntent = PendingIntent.getForegroundService(context, requestCode, alarm, FLAG_UPDATE_CURRENT);
+        } else {
+            existingIntent = PendingIntent.getService(context, requestCode, alarm, FLAG_UPDATE_CURRENT);
+        }
         if (existingIntent == null) {
             Log.i(TAG, "cancel: failed, not found for id " + requestCode);
             return;
@@ -408,26 +419,8 @@ public class AlarmService extends JobIntentService {
     @Override
     public void onCreate() {
         super.onCreate();
-        if (flutterBackgroundExecutor == null) {
-            flutterBackgroundExecutor = new FlutterBackgroundExecutor();
-        }
-        Context context = getApplicationContext();
-        flutterBackgroundExecutor.startBackgroundIsolate(context);
-//      Log.d(TAG, "onCreate() called starting main activity");
-        MethodChannel bgChannel = new MethodChannel(flutterBackgroundExecutor.getBackgroundFlutterEngine().getDartExecutor().getBinaryMessenger()
-                , "myBackgroundChannel");
-        bgChannel.setMethodCallHandler((call, result) -> {
-            if (call.method.equals("playAlarmFullScreen")) {
-                int alarmId = call.<Integer>argument("id");
-                BackgroundAlarmService.Companion.startWithAction(this, call.<String>argument("title"), call.<String>argument("soundType"), alarmId, Utils.ACTION_ALARM_SHOW_FULL);
-            } else if (call.method.equals("playAlarmMin")) {
-                int alarmId = call.<Integer>argument("id");
-                BackgroundAlarmService.Companion.startWithAction(this, call.<String>argument("title"), call.<String>argument("soundType"), alarmId, Utils.ACTION_ALARM_SHOW_MIN);
-            }
-            result.success("ok");
-        });
-    }
 
+    }
 
     /**
      * Executes a Dart callback, as specified within the incoming {@code intent}.
@@ -443,33 +436,37 @@ public class AlarmService extends JobIntentService {
      * callbacks have been executed.
      */
     @Override
-    protected void onHandleWork(final Intent intent) {
+    public int onStartCommand(@NotNull Intent intent, int flags, int startId) {
         // If we're in the middle of processing queued alarms, add the incoming
         // intent to the queue and return.
         synchronized (alarmQueue) {
             if (!flutterBackgroundExecutor.isRunning()) {
                 Log.i(TAG, "AlarmService has not yet started.");
                 alarmQueue.add(intent);
-                return;
+                return START_NOT_STICKY;
             }
         }
 
         // There were no pre-existing callback requests. Execute the callback
         // specified by the incoming intent.
-        final CountDownLatch latch = new CountDownLatch(1);
-        new Handler(getMainLooper())
-                .post(
-                        new Runnable() {
-                            @Override
-                            public void run() {
-                                flutterBackgroundExecutor.executeDartCallbackInBackgroundIsolate(intent, latch);
-                            }
-                        });
-
-        try {
-            latch.await();
-        } catch (InterruptedException ex) {
-            Log.i(TAG, "Exception waiting to execute Dart callback", ex);
-        }
+//        final CountDownLatch latch = new CountDownLatch(1);
+//        new Handler(getMainLooper())
+//                .post(
+//                        new Runnable() {
+//                            @Override
+//                            public void run() {
+//                                flutterBackgroundExecutor.executeDartCallbackInBackgroundIsolate(intent, latch);
+//                            }
+//                        });
+//
+//        try {
+//            latch.await();
+//        } catch (InterruptedException ex) {
+//            Log.i(TAG, "Exception waiting to execute Dart callback", ex);
+//        }
+//        flutterBackgroundExecutor.executeDartCallbackInBackgroundIsolate(intent, null);
+        return super.onStartCommand(intent, flags, startId);
     }
+
+
 }
