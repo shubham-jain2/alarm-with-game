@@ -1,3 +1,4 @@
+import 'package:behend/get_app_bar.dart';
 import 'package:behend/main.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/games/BaseGameScreen.dart';
@@ -67,13 +68,27 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
             ),
             child: Column(
               children: <Widget>[
-                AppBar(
-                  title: Text("Juego", style: AppFont.getCircular20Style()),
-                  centerTitle: true,
-                  backgroundColor: Colors.transparent,
-                  elevation: 0.0,
-                  iconTheme: IconThemeData(color: AppColor.appGreyColor),
-                ),
+                getAppBarWidget(
+                    context,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        IconButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          icon: Icon(
+                            Icons.keyboard_backspace,
+                            color: AppColor.appGreyColor,
+                          ),
+                        ),
+                        Text("Juego", style: AppFont.getCircular20Style()),
+                        Container(
+                          width: 20,
+                        )
+                      ],
+                    ),
+                    height: 56.0),
                 Expanded(
                   child: Container(
                     height: MediaQuery.of(context).size.height,
@@ -118,7 +133,8 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                                 _selectedGameName
                               ]);
                             },
-                            trailing: Row(mainAxisSize: MainAxisSize.min,
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
                                 (_selectedGameType == position &&
                                         (_selectedGameName ?? "").isNotEmpty
@@ -134,7 +150,7 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                                         icon: Icon(Icons.play_circle_filled),
                                       )
                                     : Container(
-                                      width: 1,
+                                        width: 1,
                                       )
                               ],
                             ),
@@ -154,7 +170,9 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
     if (position > 3) return;
     Navigator.of(context)
         .push(MaterialPageRoute(builder: (BuildContext context) {
-      return BaseGameScreen(gameId: position,);
+      return BaseGameScreen(
+        gameId: position,
+      );
     }));
   }
 }
