@@ -172,6 +172,7 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
         .push(MaterialPageRoute(builder: (BuildContext context) {
       return BaseGameScreen(
         gameId: position,
+        isTestPlay: true,
       );
     }));
   }
