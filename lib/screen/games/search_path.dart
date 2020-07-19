@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:behend/screen/games/BaseGameScreen.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/game_mixins.dart';
@@ -7,12 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../alarm_end_screen.dart';
 
-class SearchPathScreen extends StatefulWidget {
-  @override
-  _SearchPathScreenState createState() => _SearchPathScreenState();
-}
-
-class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
+class SearchPathScreenState extends BaseGameScreenState {
   final _startRandom = Random(DateTime.now().millisecondsSinceEpoch);
   final _directionRandom = Random(DateTime.now().millisecondsSinceEpoch);
   static final int _maxRounds = 20, _minRounds = 3;
@@ -168,8 +164,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
 
   void _gameEnd() {
     _gameState = 6; //game finished
-    Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (BuildContext context) => AlarmEndScreen()));
+    gameEnd(context);
   }
 
   _showIncorrectTilesForDuration(Duration duration) async {
@@ -196,7 +191,7 @@ class _SearchPathScreenState extends State<SearchPathScreen> with GameMixins {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget getGameView(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.0),
       decoration: BoxDecoration(

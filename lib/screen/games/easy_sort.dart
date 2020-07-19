@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/BaseGameScreen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -8,13 +9,7 @@ import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tindercard/flutter_tindercard.dart';
-
-class EasySortScreen extends StatefulWidget {
-  @override
-  _EasySortScreenState createState() => _EasySortScreenState();
-}
-
-class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
+class EasySortScreenState extends BaseGameScreenState {
   CardController _controller = CardController();
   int _currentScore = 10;
   int _allTimeScore = 10;
@@ -22,7 +17,7 @@ class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
   int _currentIndex = 0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget getGameView(BuildContext context) {
     if (_game.isEmpty) {
       for (int i = 0; i < 99; i++) {
         _game.add(Random().nextBool());
@@ -158,17 +153,11 @@ class _EasySortScreenState extends State<EasySortScreen> with GameMixins {
         orientation == CardSwipeOrientation.RIGHT && !_game[index]) {
       _currentScore -= 1;
       if (_currentScore == 0) {
-        Navigator.of(context)
-            .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-          return AlarmEndScreen();
-        }));
+        gameEnd(context);
       }
     } else {
       if (_allTimeScore == 30) {
-        Navigator.of(context)
-            .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-          return AlarmEndScreen();
-        }));
+        gameEnd(context);
       }
 
       _allTimeScore += 1;

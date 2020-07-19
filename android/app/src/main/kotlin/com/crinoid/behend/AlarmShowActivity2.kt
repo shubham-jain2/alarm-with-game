@@ -31,6 +31,8 @@ class AlarmShowActivity2 : AppCompatActivity() {
     private val CHANNEL = "com.crinoid.behend.intentargs"
     private var flutterEngine: FlutterEngine? = null
 
+    override fun onBackPressed() {
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

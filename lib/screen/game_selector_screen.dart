@@ -1,9 +1,7 @@
+import 'package:behend/get_app_bar.dart';
+import 'package:behend/main.dart';
 import 'package:behend/provider/alarm_provider.dart';
-import 'package:behend/provider/setting_provider.dart';
-import 'package:behend/screen/games/easy_sort.dart';
-import 'package:behend/screen/games/known_color.dart';
-import 'package:behend/screen/games/search_path_screen.dart';
-import 'package:behend/screen/games/smiles_for_miles.dart';
+import 'package:behend/screen/games/BaseGameScreen.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
@@ -40,12 +38,6 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
     "El color escrito es el color pintado?",
     "Juega al azar todos los días"
   ];
-  final games = [
-    SearchPathScreen(),
-    EasySortScreen(),
-    SmilesForMiles(),
-    KnownColorScreen()
-  ];
 
   final List<String> _images = [
     AppIcons.memory_path,
@@ -76,13 +68,27 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
             ),
             child: Column(
               children: <Widget>[
-                AppBar(
-                  title: Text("Juego", style: AppFont.getCircular20Style()),
-                  centerTitle: true,
-                  backgroundColor: Colors.transparent,
-                  elevation: 0.0,
-                  iconTheme: IconThemeData(color: AppColor.appGreyColor),
-                ),
+                getAppBarWidget(
+                    context,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        IconButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          icon: Icon(
+                            Icons.keyboard_backspace,
+                            color: AppColor.appGreyColor,
+                          ),
+                        ),
+                        Text("Juego", style: AppFont.getCircular20Style()),
+                        Container(
+                          width: 20,
+                        )
+                      ],
+                    ),
+                    height: 56.0),
                 Expanded(
                   child: Container(
                     height: MediaQuery.of(context).size.height,
@@ -127,12 +133,27 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                                 _selectedGameName
                               ]);
                             },
-                            trailing: _selectedGameType == position &&
-                                    (_selectedGameName ?? "").isNotEmpty
-                                ? Icon(Icons.check)
-                                : Container(
-                                    width: 1,
-                                  ),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                (_selectedGameType == position &&
+                                        (_selectedGameName ?? "").isNotEmpty
+                                    ? Icon(Icons.check)
+                                    : Container(
+                                        width: 1,
+                                      )),
+                                isInDebugMode
+                                    ? IconButton(
+                                        onPressed: () {
+                                          _startGame(position);
+                                        },
+                                        icon: Icon(Icons.play_circle_filled),
+                                      )
+                                    : Container(
+                                        width: 1,
+                                      )
+                              ],
+                            ),
                           );
                         }),
                   ),
@@ -143,5 +164,16 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
         },
       ),
     );
+  }
+
+  void _startGame(int position) {
+    if (position > 3) return;
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (BuildContext context) {
+      return BaseGameScreen(
+        gameId: position,
+        isTestPlay: true,
+      );
+    }));
   }
 }
