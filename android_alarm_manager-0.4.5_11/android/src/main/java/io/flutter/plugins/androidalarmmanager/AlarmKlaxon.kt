@@ -22,6 +22,7 @@ import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
+import android.os.VibrationEffect
 import android.os.Vibrator
 import android.text.TextUtils
 
@@ -48,7 +49,7 @@ internal object AlarmKlaxon {
     }
 
     @JvmStatic
-    fun start(context: Context, sound:String) {
+    fun start(context: Context, sound: String) {
         // Make sure we are stopped before starting
         stop(context)
 //        LogUtils.v("AlarmKlaxon.start()")
@@ -75,10 +76,15 @@ internal object AlarmKlaxon {
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     private fun vibrateLOrLater(vibrator: Vibrator) {
-        vibrator.vibrate(VIBRATE_PATTERN, 0, AudioAttributes.Builder()
+        val audioAttr = AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ALARM)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build())
+                .build()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator.vibrate(VibrationEffect.createWaveform(VIBRATE_PATTERN, 0), audioAttr)
+        } else {
+            vibrator.vibrate(VIBRATE_PATTERN, 0, audioAttr)
+        }
     }
 
     private fun getVibrator(context: Context): Vibrator {

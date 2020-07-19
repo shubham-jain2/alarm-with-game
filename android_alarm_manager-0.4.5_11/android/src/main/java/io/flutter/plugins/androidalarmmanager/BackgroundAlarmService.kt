@@ -35,6 +35,7 @@ abstract class BackgroundAlarmService : Service() {
             launchIntent.putExtra("sound", sound)
             return launchIntent
         }
+
         fun startWithAction(context: Context, title: String?, sound: String?, notificationId: Int, action: String) {
             val intent = getServiceIntent(context, notificationId, action)
             sound.let { intent.putExtra("SOUND", it) }
@@ -81,6 +82,7 @@ abstract class BackgroundAlarmService : Service() {
         mTelephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
 
     }
+
     private var mTelephonyManager: TelephonyManager? = null
 
     /** Listener for changes in phone state.  */
@@ -92,6 +94,7 @@ abstract class BackgroundAlarmService : Service() {
         flutterBackgroundExecutor.executeDartCallbackInBackgroundIsolate(intent, null)
     }
 
+    var bgChannel: MethodChannel? = null
     private fun setUpExecuter(notificationId: Int) {
         if (AlarmService.flutterBackgroundExecutor == null) {
             AlarmService.flutterBackgroundExecutor = FlutterBackgroundExecutor()
@@ -100,9 +103,10 @@ abstract class BackgroundAlarmService : Service() {
         AlarmService.flutterBackgroundExecutor.startBackgroundIsolate(context)
 //      Log.d(TAG, "onCreate() called starting main activity");
         //      Log.d(TAG, "onCreate() called starting main activity");
-        val bgChannel = MethodChannel(AlarmService.flutterBackgroundExecutor.backgroundFlutterEngine.dartExecutor.binaryMessenger
-                , "myBackgroundChannel")
-        bgChannel.setMethodCallHandler { call: MethodCall, result: MethodChannel.Result ->
+        if (bgChannel == null)
+            bgChannel = MethodChannel(AlarmService.flutterBackgroundExecutor.backgroundFlutterEngine.dartExecutor.binaryMessenger
+                    , "myBackgroundChannel")
+        bgChannel?.setMethodCallHandler { call: MethodCall, result: MethodChannel.Result ->
             if (call.method == "playAlarmFullScreen" || call.method == "playAlarmMin") {
                 //        val title = intent.getStringExtra("TITLE")
                 val sound = call.argument<String>("soundType")!!
@@ -193,14 +197,12 @@ abstract class BackgroundAlarmService : Service() {
         return notifiation
     }
 
-   
 
     private fun stopAlarm() {
         mTelephonyManager!!.listen(mPhoneStateListener, PhoneStateListener.LISTEN_NONE)
         stopForeground(true)
         AlarmKlaxon.stop(this)
         AlarmAlertWakeLock.releaseCpuLock()
-
     }
 
     private fun handleAlarmContinueAction(notificationId: Int) {
@@ -208,6 +210,7 @@ abstract class BackgroundAlarmService : Service() {
     }
 
     private fun handleAlarmCancelAction(notificationId: Int) {
+        bgChannel?.invokeMethod("alarmCancelled", notificationId);
         stopAlarm()
     }
 
@@ -220,6 +223,7 @@ abstract class BackgroundAlarmService : Service() {
         AlarmKlaxon.stop(this)
 //        soundMgr?.stop()
     }
+
     private class PhoneStateChangeListener : PhoneStateListener() {
         private var mPhoneCallState = 0
         fun init(): PhoneStateChangeListener {
