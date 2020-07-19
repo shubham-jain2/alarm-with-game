@@ -1,4 +1,5 @@
 import 'package:behend/provider/game/known_color_provider.dart';
+import 'package:behend/screen/games/BaseGameScreen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
@@ -7,16 +8,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tindercard/flutter_tindercard.dart';
 import 'package:provider/provider.dart';
 
-class KnownColorScreen extends StatelessWidget with GameMixins {
+class KnownColorScreenState extends BaseGameScreenState {
   CardController _controller = CardController();
 
   @override
-  Widget build(BuildContext context) {
+  Widget getGameView(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => KnownColorProvider(),
       child: Consumer<KnownColorProvider>(
         builder:
             (BuildContext context, KnownColorProvider value, Widget child) {
+          if (value.gameShouldEnd) {
+            gameEnd(context);
+//            return Container();
+          }
           if (!value.isShuffled) {
             value.initGame();
           }
@@ -47,16 +52,18 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                               ),
                               Text(
                                 "El color escrito es el color pintado??",
-                                style:
-                                AppFont.getRoboto14Style(color: Colors.white),
+                                style: AppFont.getRoboto14Style(
+                                    color: Colors.white),
                               ),
                             ],
                           ),
-                          SizedBox(height: 20.0,),
+                          SizedBox(
+                            height: 20.0,
+                          ),
                           Text(
                             value.currentScore.toString(),
                             style:
-                            AppFont.getCircular26Style(color: Colors.white),
+                                AppFont.getCircular26Style(color: Colors.white),
                           )
                         ],
                       ),
@@ -84,9 +91,11 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                                   print(index);
                                   return Container(
                                       decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(14.0),
+                                          borderRadius:
+                                              BorderRadius.circular(14.0),
                                           border: Border.all(
-                                              color: Colors.black.withOpacity(0.3),
+                                              color:
+                                                  Colors.black.withOpacity(0.3),
                                               width: 5.0),
                                           color: Colors.white),
                                       child: Center(
@@ -98,10 +107,11 @@ class KnownColorScreen extends StatelessWidget with GameMixins {
                                       )));
                                 },
                                 cardController: _controller,
-                                swipeUpdateCallback:
-                                    (DragUpdateDetails details, Alignment align) {},
+                                swipeUpdateCallback: (DragUpdateDetails details,
+                                    Alignment align) {},
                                 swipeCompleteCallback:
-                                    (CardSwipeOrientation orientation, int index) {
+                                    (CardSwipeOrientation orientation,
+                                        int index) {
                                   value.userSelected(
                                       orientation == CardSwipeOrientation.LEFT,
                                       index,

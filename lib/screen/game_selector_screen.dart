@@ -1,9 +1,6 @@
+import 'package:behend/main.dart';
 import 'package:behend/provider/alarm_provider.dart';
-import 'package:behend/provider/setting_provider.dart';
-import 'package:behend/screen/games/easy_sort.dart';
-import 'package:behend/screen/games/known_color.dart';
-import 'package:behend/screen/games/search_path_screen.dart';
-import 'package:behend/screen/games/smiles_for_miles.dart';
+import 'package:behend/screen/games/BaseGameScreen.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
@@ -39,12 +36,6 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
     "Toca solo las caras sonrientes",
     "El color escrito es el color pintado?",
     "Juega al azar todos los días"
-  ];
-  final games = [
-    SearchPathScreen(),
-    EasySortScreen(),
-    SmilesForMiles(),
-    KnownColorScreen()
   ];
 
   final List<String> _images = [
@@ -127,12 +118,26 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                                 _selectedGameName
                               ]);
                             },
-                            trailing: _selectedGameType == position &&
-                                    (_selectedGameName ?? "").isNotEmpty
-                                ? Icon(Icons.check)
-                                : Container(
-                                    width: 1,
-                                  ),
+                            trailing: Row(mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                (_selectedGameType == position &&
+                                        (_selectedGameName ?? "").isNotEmpty
+                                    ? Icon(Icons.check)
+                                    : Container(
+                                        width: 1,
+                                      )),
+                                isInDebugMode
+                                    ? IconButton(
+                                        onPressed: () {
+                                          _startGame(position);
+                                        },
+                                        icon: Icon(Icons.play_circle_filled),
+                                      )
+                                    : Container(
+                                      width: 1,
+                                      )
+                              ],
+                            ),
                           );
                         }),
                   ),
@@ -143,5 +148,13 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
         },
       ),
     );
+  }
+
+  void _startGame(int position) {
+    if (position > 3) return;
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (BuildContext context) {
+      return BaseGameScreen(gameId: position,);
+    }));
   }
 }

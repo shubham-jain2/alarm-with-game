@@ -8,6 +8,8 @@ class KnownColorProvider extends ChangeNotifier with GameMixins {
   int _currentScore = 7;
   bool _isLastchance = false;
   int _addedCard = 7;
+
+  bool get gameShouldEnd => _addedCard >= 12 || _currentScore <= 0;
   bool isShuffled = false;
 
   int get currentScore => _currentScore;
@@ -55,20 +57,15 @@ class KnownColorProvider extends ChangeNotifier with GameMixins {
   }
 
   void userSelected(bool answer, int at, BuildContext context) {
+    if (gameShouldEnd) return;
     if (this._items[at].answer == answer) {
       doVibrationForCorrect();
       _currentScore -= 1;
       this._isLastchance = false;
-      if (_currentScore == 0) {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (BuildContext context) => AlarmEndScreen()));
-        return;
-      }
     } else {
       doVibrationForWrong();
       if (_addedCard == 12) {
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (BuildContext context) => AlarmEndScreen()));
+        gameEnd(context);
       } else {
         _currentScore += 1;
         _addedCard += 1;

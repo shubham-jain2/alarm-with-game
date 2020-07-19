@@ -328,10 +328,11 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                               selectedSoundName: _currentAlarm.soundName ?? "",
                             ))).then((value) {
                   if (value != null) {
-                    setState(() {
-                      _currentAlarm.soundName = value[1];
-                      _currentAlarm.soundFileUri = value[0];
-                    });
+                    if (value != null)
+                      setState(() {
+                        _currentAlarm.soundName = value[1];
+                        _currentAlarm.soundFileUri = value[0];
+                      });
                   }
                 });
               },
@@ -381,12 +382,17 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => GameSelectorScreen()),
+                  MaterialPageRoute(
+                      builder: (context) => GameSelectorScreen(
+                            selectedGameName: _currentAlarm.gameName,
+                            selectedGameType: _currentAlarm.gameType,
+                          )),
                 ).then((value) {
-                  setState(() {
-                    _currentAlarm.gameType = int.parse(value[0]);
-                    _currentAlarm.gameName = value[1];
-                  });
+                  if (value != null)
+                    setState(() {
+                      _currentAlarm.gameType = int.parse(value[0]);
+                      _currentAlarm.gameName = value[1];
+                    });
                 });
               },
             ),

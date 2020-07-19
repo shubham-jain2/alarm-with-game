@@ -1,15 +1,11 @@
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/BaseGameScreen.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/material.dart';
 
-class SmilesForMiles extends StatefulWidget {
-  @override
-  _SmilesForMilesState createState() => _SmilesForMilesState();
-}
-
-class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
+class SmilesForMilesState extends BaseGameScreenState {
   final happyFace = [
     AppImages.face1,
     AppImages.face2,
@@ -65,7 +61,7 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget getGameView(BuildContext context) {
     if (_gamesImages.isEmpty) {
       createFaces();
     }
@@ -146,11 +142,7 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
                                   } else {
                                     doVibrationForWrong();
                                     if (_addedCard == 7) {
-                                      Navigator.of(context).pushReplacement(
-                                          MaterialPageRoute(
-                                              builder: (BuildContext context) {
-                                        return AlarmEndScreen();
-                                      }));
+                                      gameEnd(context);
                                     } else {
                                       createFaces(byAdd: true);
                                     }
@@ -175,10 +167,7 @@ class _SmilesForMilesState extends State<SmilesForMiles> with GameMixins {
 
   void _checkGameEnd() {
     if (_currentScore == 0) {
-      Navigator.of(context)
-          .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-        return AlarmEndScreen();
-      }));
+      gameEnd(context);
     }
   }
 }

@@ -5,9 +5,10 @@ import 'package:behend/game_helper.dart';
 import 'package:behend/provider/alarm_manager.dart';
 import 'package:behend/provider/alarm_provider.dart';
 import 'package:behend/screen/alarm_end_screen.dart';
+import 'package:behend/screen/games/BaseGameScreen.dart';
 import 'package:behend/screen/games/easy_sort.dart';
 import 'package:behend/screen/games/known_color.dart';
-import 'package:behend/screen/games/search_path_screen.dart';
+import 'package:behend/screen/games/search_path.dart';
 import 'package:behend/screen/games/smiles_for_miles.dart';
 import 'package:behend/screen/stats_screen.dart';
 import 'package:behend/utils/app_font.dart';
@@ -276,33 +277,24 @@ class _AlarmAppearScreenState extends State<AlarmAppearScreen> {
 
   void _continue(AlarmProvider provider) {
     continueClicked(widget._currentAlarmId);
-    final games = [
-      SearchPathScreen(),
-      EasySortScreen(),
-      SmilesForMiles(),
-      KnownColorScreen()
-    ];
     updateScoreCard(hasAdd: true);
     AlarmEntity entity = provider.getAlarmById(widget._currentAlarmId);
-    if (entity == null || widget._currentAlarmId == null) {
-      Navigator.of(context)
-          .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
-        return games[Random().nextInt(4)];
-      }));
-    }
 
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (BuildContext context) {
+      if (entity == null ||
+          widget._currentAlarmId == null ||
+          entity.gameType > 3) {
+        return BaseGameScreen(gameId: Random().nextInt(4));
+      }
       if (entity.isReminder) {
         return AlarmEndScreen(
           currentAlarmId: widget._currentAlarmId,
         );
       }
-      if (entity.gameType != 4) {
-        return games[entity.gameType];
-      }
-
-      return games[Random().nextInt(4)];
+      return BaseGameScreen(
+        gameId: entity.gameType,
+      );
     }));
   }
 }
