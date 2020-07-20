@@ -25,7 +25,7 @@ class _CustomSwitchState extends State<CustomSwitch>
   void initState() {
     super.initState();
     _animationController =
-        AnimationController(vsync: this, duration: Duration(milliseconds: 100));
+        AnimationController(vsync: this, duration: Duration(milliseconds: 200));
     _circleAnimation = AlignmentTween(
             begin: widget.value ? Alignment.centerRight : Alignment.centerLeft,
             end: widget.value ? Alignment.centerLeft : Alignment.centerRight)
@@ -48,6 +48,7 @@ class _CustomSwitchState extends State<CustomSwitch>
             widget.onChanged(!widget.value);
           },
           child: Container(
+            alignment: _circleAnimation.value,
             width: 60.0,
             height: 35.0,
             decoration: BoxDecoration(
@@ -56,40 +57,21 @@ class _CustomSwitchState extends State<CustomSwitch>
                     ? AppColor.switchTrackColor
                     : widget.activeColor),
             child: Padding(
-              padding: const EdgeInsets.only(
-                  top: 4.0, bottom: 4.0, right: 4.0, left: 4.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  _circleAnimation.value == Alignment.centerRight
-                      ? Container(
-                          width: 25,
-                        )
-                      : Container(),
-                  Align(
-                    alignment: _circleAnimation.value,
-                    child: Container(
-                      width: 25.0,
-                      height: 25.0,
-                      child: Padding(
-                        padding: EdgeInsets.only(top: 5.0),
-                        child: _circleAnimation.value == Alignment.centerRight
-                            ? Image.asset(
-                                AppIcons.activeThumbImage1,
-                                color: widget.color,
-                              )
-                            : Image.asset(AppIcons.inactive_thumb),
-                      ),
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle, color: Colors.white),
-                    ),
+              padding: const EdgeInsets.all(4.0),
+              child: Container(
+                width: 25.0,
+                height: 25.0,
+                child: Padding(
+                  padding: EdgeInsets.only(top: 5.0),
+                  child: _circleAnimation.value == Alignment.centerLeft
+                      ? Image.asset(AppIcons.inactive_thumb)
+                      : Image.asset(
+                    AppIcons.activeThumbImage1,
+                    color: widget.color,
                   ),
-                  _circleAnimation.value == Alignment.centerLeft
-                      ? Container(
-                          width: 25,
-                        )
-                      : Container(),
-                ],
+                ),
+                decoration:
+                    BoxDecoration(shape: BoxShape.circle, color: Colors.white),
               ),
             ),
           ),
