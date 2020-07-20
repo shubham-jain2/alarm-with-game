@@ -7,6 +7,7 @@ import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/home_screen.dart';
+import 'package:behend/switch_example.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -243,6 +244,7 @@ class MyApp extends StatelessWidget {
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         //home: EasySortScreen(),
+//        home: SwitchExample(),
         home: HomeScreen(),
       ),
     );
