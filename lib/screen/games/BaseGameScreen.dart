@@ -39,6 +39,8 @@ abstract class BaseGameScreenState extends State<BaseGameScreen>
   gameEnd(BuildContext context) {
     if (!widget.isTestPlay) {
       return super.gameEnd(context);
+    }else{
+      Navigator.of(context).pop();
     }
   }
 
