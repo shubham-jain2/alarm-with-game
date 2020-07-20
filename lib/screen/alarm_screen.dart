@@ -36,7 +36,16 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
   bool _show = true;
   double _currentOffset = 100;
 
-  GlobalKey<AlarmRowWidgetState> alarmRowKey = GlobalKey();
+  final _alarmKeys = [];
+
+  GlobalKey<AlarmRowWidgetState> alarmRowKey(int position) {
+    if (_alarmKeys.length <= position) {
+      GlobalKey<AlarmRowWidgetState> tmp = GlobalKey();
+      _alarmKeys.add(tmp);
+    }
+    return _alarmKeys[position];
+  }
+
   GlobalKey<AlarmScreenAppBarState> alarmAppBarKey = GlobalKey();
   GlobalKey removeAlarmSCKey = GlobalKey();
 
@@ -128,17 +137,20 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                                             builder: (c) {
                                               return AlertDialog(
                                                 title: Text("Delete Alarm"),
-                                                content: Text("Do you really want to delete alarm"),
+                                                content: Text(
+                                                    "Do you really want to delete alarm"),
                                                 actions: <Widget>[
                                                   FlatButton(
                                                     onPressed: () {
-                                                      Navigator.of(context).pop(false);
+                                                      Navigator.of(context)
+                                                          .pop(false);
                                                     },
                                                     child: Text("Cancel"),
                                                   ),
                                                   FlatButton(
                                                     onPressed: () {
-                                                      Navigator.of(context).pop(true);
+                                                      Navigator.of(context)
+                                                          .pop(true);
                                                     },
                                                     child: Text("Ok"),
                                                   )
@@ -159,9 +171,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                                               context: context,
                                               provider: provider,
                                               position: position,
-                                              globalKey: position == 1
-                                                  ? alarmRowKey
-                                                  : null,
+                                              globalKey: alarmRowKey(position),
                                               removeAlarmSCKey: position == 1
                                                   ? removeAlarmSCKey
                                                   : null),
@@ -289,7 +299,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
   }
 
   void showRemoveAlarmShowCase() {
-    alarmRowKey.currentState.showRemoveAlarmShowCase();
+    alarmRowKey(1).currentState.showRemoveAlarmShowCase();
   }
 
   void showGoodLuckShowCase() {
