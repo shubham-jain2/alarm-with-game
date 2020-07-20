@@ -3,20 +3,12 @@ import 'dart:math';
 import 'package:behend/screen/games/BaseGameScreen.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
-import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/material.dart';
 
-import '../alarm_end_screen.dart';
-
 class SearchPathScreenState extends BaseGameScreenState {
-  final _startRandom = Random(DateTime
-      .now()
-      .millisecondsSinceEpoch);
-  final _directionRandom = Random(DateTime
-      .now()
-      .millisecondsSinceEpoch);
-  static final int _maxRounds = 20,
-      _minRounds = 3;
+  final _startRandom = Random(DateTime.now().millisecondsSinceEpoch);
+  final _directionRandom = Random(DateTime.now().millisecondsSinceEpoch);
+  static final int _maxRounds = 20, _minRounds = 3;
 
   var _gameBoardKey = GlobalKey();
 
@@ -100,9 +92,7 @@ class SearchPathScreenState extends BaseGameScreenState {
       _totalPathLength++;
     }
     _gameState = 2; //showing correct path
-    await _showIncorrectTilesForDuration(
-      Duration(milliseconds: _incorrectShowDurationOnStart),
-    );
+    await _showIncorrectTilesForDuration(_incorrectShowDurationOnStart);
     setState(() {
       _gameState = 3; //waiting for input
       _showNeutralTiles();
@@ -110,6 +100,8 @@ class SearchPathScreenState extends BaseGameScreenState {
   }
 
   int _gameState = 0;
+  int _redTileState = 0;
+  int _redTileFadeDuration = 0;
   int _validInputCount = 0;
   int _totalPathLength = 0;
 
@@ -142,8 +134,7 @@ class SearchPathScreenState extends BaseGameScreenState {
     if (validPath)
       await Future.delayed(Duration(milliseconds: 300));
     else
-      await _showIncorrectTilesForDuration(
-          Duration(milliseconds: _incorrectShowDurationOnEnd));
+      await _showIncorrectTilesForDuration(_incorrectShowDurationOnEnd);
 
     setState(() {
       _gameState = 5; //round finished
@@ -172,11 +163,22 @@ class SearchPathScreenState extends BaseGameScreenState {
     gameEnd(context);
   }
 
-  _showIncorrectTilesForDuration(Duration duration) async {
+  _showIncorrectTilesForDuration(int duration) async {
     setState(() {
+      _redTileState = 1; //fading in
+      _redTileFadeDuration = min(500, (duration / 2.0).floor());
       _showIncorrectTiles();
     });
-    await Future.delayed(duration);
+    await Future.delayed(Duration(milliseconds: _redTileFadeDuration));
+    final durationLeft = duration - _redTileFadeDuration;
+    if (durationLeft > 500) {
+      await Future.delayed(Duration(milliseconds: durationLeft - 500));
+    }
+    setState(() {
+      _redTileState = 2; //fading out
+      _redTileFadeDuration = min(500, durationLeft);
+    });
+    await Future.delayed(Duration(milliseconds: _redTileFadeDuration));
   }
 
   void _showIncorrectTiles() {
@@ -244,7 +246,7 @@ class SearchPathScreenState extends BaseGameScreenState {
                   child: Wrap(
                     children: <Widget>[
                       Container(
-                        decoration: BoxDecoration(border: Border.all()),
+//                        decoration: BoxDecoration(border: Border.all()),
                         child: GestureDetector(
                           onPanStart: (c) {
                             _panGestureOnBoard(c.localPosition);
@@ -296,33 +298,26 @@ class SearchPathScreenState extends BaseGameScreenState {
   }
 
   Widget _getTileWidget(int item) {
+    final tileSize = MediaQuery.of(context).size.width * 0.2;
     return Container(
-        height: MediaQuery
-            .of(context)
-            .size
-            .width * 0.2,
-        width: MediaQuery
-            .of(context)
-            .size
-            .width * 0.2,
+        height: tileSize,
+        width: tileSize,
         margin: EdgeInsets.all(2.0),
         child: Stack(
           children: <Widget>[
-            (item == 3
-                ? Image.asset(AppImages.memoryFalse,
-                height: MediaQuery
-                    .of(context)
-                    .size
-                    .width * 0.2,
-                fit: BoxFit.fill)
-                : item == 2
-                ? Image.asset(AppImages.memoryTrue,
-                height: MediaQuery
-                    .of(context)
-                    .size
-                    .width * 0.2,
-                fit: BoxFit.fill)
-                : Container()),
+            Container(
+              child: (item == 3
+                  ? AnimatedOpacity(
+                      duration: Duration(milliseconds: _redTileFadeDuration),
+                      child: Image.asset(AppImages.memoryFalse,
+                          height: tileSize, fit: BoxFit.fill),
+                      opacity: _redTileState == 1 ? 1.0 : 0.0,
+                    )
+                  : item == 2
+                      ? Image.asset(AppImages.memoryTrue,
+                          height: tileSize, fit: BoxFit.fill)
+                      : Container()),
+            ),
             Container(
                 margin: EdgeInsets.all(0.0),
                 decoration: BoxDecoration(
@@ -341,7 +336,7 @@ class SearchPathScreenState extends BaseGameScreenState {
 
       final boxHeight = box.size.height;
       final boxWidth = box.size.width;
-      int panY = (localPosition.dy / (boxHeight/ 4.0)).floor();
+      int panY = (localPosition.dy / (boxHeight / 4.0)).floor();
       int panX = (localPosition.dx / (boxWidth / 4.0)).floor();
       if (panY < 4 && panX < 4) _userActionOnTile(panY, panX);
 //      print("approx ${box.size.toString()} $localPosition x = $panX y = $panY");
