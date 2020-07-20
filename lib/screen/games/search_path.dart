@@ -9,9 +9,14 @@ import 'package:flutter/material.dart';
 import '../alarm_end_screen.dart';
 
 class SearchPathScreenState extends BaseGameScreenState {
-  final _startRandom = Random(DateTime.now().millisecondsSinceEpoch);
-  final _directionRandom = Random(DateTime.now().millisecondsSinceEpoch);
-  static final int _maxRounds = 20, _minRounds = 3;
+  final _startRandom = Random(DateTime
+      .now()
+      .millisecondsSinceEpoch);
+  final _directionRandom = Random(DateTime
+      .now()
+      .millisecondsSinceEpoch);
+  static final int _maxRounds = 20,
+      _minRounds = 3;
 
   var _gameBoardKey = GlobalKey();
 
@@ -236,34 +241,38 @@ class SearchPathScreenState extends BaseGameScreenState {
                 ),
                 Expanded(
                   flex: 9,
-                  child: Container(
-//                    decoration: BoxDecoration(border: Border.all()),
-                    child: GestureDetector(
-                      onPanStart: (c) {
-                        _panGestureOnBoard(c.localPosition);
-                      },
-                      onPanUpdate: (c) {
-                        _panGestureOnBoard(c.localPosition);
-                      },
-                      child: AnimatedOpacity(
-                        duration: Duration(milliseconds: _roundStartDelay),
-                        opacity: _gameState == 5 ? 0 : 1.0,
-                        child: Container(
+                  child: Wrap(
+                    children: <Widget>[
+                      Container(
+                        decoration: BoxDecoration(border: Border.all()),
+                        child: GestureDetector(
+                          onPanStart: (c) {
+                            _panGestureOnBoard(c.localPosition);
+                          },
+                          onPanUpdate: (c) {
+                            _panGestureOnBoard(c.localPosition);
+                          },
+                          child: AnimatedOpacity(
+                            duration: Duration(milliseconds: _roundStartDelay),
+                            opacity: _gameState == 5 ? 0 : 1.0,
+                            child: Container(
 //                          decoration: BoxDecoration(border: Border.all()),
-                          key: _gameBoardKey,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: this
-                                .items
-                                .asMap()
-                                .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
-                                .values
-                                .toList(),
+                              key: _gameBoardKey,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: this
+                                    .items
+                                    .asMap()
+                                    .map((i, e) => MapEntry(i, _getRowWidget(i, e)))
+                                    .values
+                                    .toList(),
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 )
               ],
@@ -288,20 +297,32 @@ class SearchPathScreenState extends BaseGameScreenState {
 
   Widget _getTileWidget(int item) {
     return Container(
-        height: MediaQuery.of(context).size.width * 0.2,
-        width: MediaQuery.of(context).size.width * 0.2,
+        height: MediaQuery
+            .of(context)
+            .size
+            .width * 0.2,
+        width: MediaQuery
+            .of(context)
+            .size
+            .width * 0.2,
         margin: EdgeInsets.all(2.0),
         child: Stack(
           children: <Widget>[
             (item == 3
                 ? Image.asset(AppImages.memoryFalse,
-                    height: MediaQuery.of(context).size.width * 0.2,
-                    fit: BoxFit.fill)
+                height: MediaQuery
+                    .of(context)
+                    .size
+                    .width * 0.2,
+                fit: BoxFit.fill)
                 : item == 2
-                    ? Image.asset(AppImages.memoryTrue,
-                        height: MediaQuery.of(context).size.width * 0.2,
-                        fit: BoxFit.fill)
-                    : Container()),
+                ? Image.asset(AppImages.memoryTrue,
+                height: MediaQuery
+                    .of(context)
+                    .size
+                    .width * 0.2,
+                fit: BoxFit.fill)
+                : Container()),
             Container(
                 margin: EdgeInsets.all(0.0),
                 decoration: BoxDecoration(
@@ -318,8 +339,10 @@ class SearchPathScreenState extends BaseGameScreenState {
     if (keyContext != null) {
       final box = keyContext.findRenderObject() as RenderBox;
 
-      int panY = (localPosition.dy / (box.size.height / 4.0)).floor();
-      int panX = (localPosition.dx / (box.size.width / 4.0)).floor();
+      final boxHeight = box.size.height;
+      final boxWidth = box.size.width;
+      int panY = (localPosition.dy / (boxHeight/ 4.0)).floor();
+      int panX = (localPosition.dx / (boxWidth / 4.0)).floor();
       if (panY < 4 && panX < 4) _userActionOnTile(panY, panX);
 //      print("approx ${box.size.toString()} $localPosition x = $panX y = $panY");
     }
