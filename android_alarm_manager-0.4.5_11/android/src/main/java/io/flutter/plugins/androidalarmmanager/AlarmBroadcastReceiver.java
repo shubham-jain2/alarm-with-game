@@ -27,6 +27,6 @@ public class AlarmBroadcastReceiver extends BroadcastReceiver {
   @Override
   public void onReceive(Context context, Intent intent) {
 //    AlarmService.enqueueAlarmProcessing(context, intent);
-    BackgroundAlarmService.Companion.startWithAction(context,"dummy","",198,Utils.ACTION_ALARM_SHOW_FULL);
+//    BackgroundAlarmService.Companion.startWithAction(context,"dummy","",198,Utils.ACTION_ALARM_SHOW_FULL);
   }
 }

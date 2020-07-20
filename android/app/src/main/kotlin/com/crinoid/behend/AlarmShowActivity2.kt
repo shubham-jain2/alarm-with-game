@@ -17,6 +17,7 @@ import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugins.androidalarmmanager.AlarmEntity
 import io.flutter.plugins.androidalarmmanager.BackgroundAlarmService
 import io.flutter.plugins.androidalarmmanager.Utils
 import io.flutter.view.FlutterMain
@@ -110,9 +111,9 @@ class AlarmShowActivity2 : AppCompatActivity() {
                     result.success(true)
                 }
                 call.method!!.contentEquals("getIntentArgs") -> {
-                    val currentAlarm = intent.getIntExtra("alarmId", -1)
+                    val currentAlarm = intent.getSerializableExtra("alarm") as AlarmEntity
                     val sharedData: HashMap<String, Int> = HashMap()
-                    sharedData["alarmId"] = currentAlarm
+                    sharedData["alarmId"] = currentAlarm.id
                     result.success(sharedData)
                 }
             }

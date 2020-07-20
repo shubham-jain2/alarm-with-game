@@ -328,11 +328,10 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                               selectedSoundName: _currentAlarm.soundName ?? "",
                             ))).then((value) {
                   if (value != null) {
-                    if (value != null)
-                      setState(() {
-                        _currentAlarm.soundName = value[1];
-                        _currentAlarm.soundFileUri = value[0];
-                      });
+                    setState(() {
+                      _currentAlarm.soundName = value[1];
+                      _currentAlarm.soundFileUri = value[0];
+                    });
                   }
                 });
               },
