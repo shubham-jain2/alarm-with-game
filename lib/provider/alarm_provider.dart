@@ -60,61 +60,6 @@ class AlarmProvider extends ChangeNotifier {
     return _savedAlarms;
   }
 
-  AlarmEntity _currentAlarm;
-
-  set currentAlarm(AlarmEntity value) {
-    _currentAlarm = value;
-  }
-
-  AlarmEntity get currentAlarm => _currentAlarm;
-
-  List<int> getRepeatDays() {
-    return _currentAlarm != null ? _currentAlarm.repeatDays : [];
-  }
-
-  String getTime() {
-    return _currentAlarm != null ? _currentAlarm.time : "";
-  }
-
-  void setTime(TimeOfDay tod) {
-    if (tod != null) {
-      final now = new DateTime.now();
-      final dt = DateTime(now.year, now.month, now.day, tod.hour, tod.minute);
-      final format = DateFormat.jm(); //"6:00 AM"
-      _currentAlarm.time = format.format(dt);
-      notifyListeners();
-    }
-  }
-
-  String getAlarmTitle() {
-    return _currentAlarm != null ? _currentAlarm.title : "";
-  }
-
-  String setAlarmTitle(String title) {
-    _currentAlarm.title = title;
-    notifyListeners();
-  }
-
-  void setRepeatfor(int day) {
-    if (_currentAlarm.repeatDays.contains(day)) {
-      _currentAlarm.repeatDays.remove(day);
-    } else {
-      _currentAlarm.repeatDays.add(day);
-    }
-    notifyListeners();
-  }
-
-  bool isReminder() {
-    return _currentAlarm == null ? false : _currentAlarm.isReminder;
-  }
-
-  void setalarmType(bool toReminder) {
-    _currentAlarm.isReminder = toReminder;
-    if (toReminder && _currentAlarm.gameType == null) {
-      _currentAlarm.gameType = Random().nextInt(4);
-    }
-    notifyListeners();
-  }
 
   void saveAlarm(BuildContext context, AlarmEntity _currentAlarm) {
     showDialog(

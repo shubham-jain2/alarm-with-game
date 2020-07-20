@@ -202,7 +202,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
             child: GestureDetector(
               onTap: () {
                 setState(() {
-                  _currentAlarm.setalarmType(true);
+                  _currentAlarm.setAlarmType(true);
                 });
               },
               child: Container(
@@ -230,7 +230,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
             child: GestureDetector(
               onTap: () {
                 setState(() {
-                  _currentAlarm.setalarmType(false);
+                  _currentAlarm.setAlarmType(false);
                 });
               },
               child: Container(
@@ -329,8 +329,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                             ))).then((value) {
                   if (value != null) {
                     setState(() {
-                      _currentAlarm.soundName = value[1];
-                      _currentAlarm.soundFileUri = value[0];
+                      _currentAlarm.setSound(value);
                     });
                   }
                 });
@@ -389,8 +388,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
                 ).then((value) {
                   if (value != null)
                     setState(() {
-                      _currentAlarm.gameType = int.parse(value[0]);
-                      _currentAlarm.gameName = value[1];
+                      _currentAlarm.setGame(value);
                     });
                 });
               },

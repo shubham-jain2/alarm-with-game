@@ -92,7 +92,7 @@ class AlarmEntity {
     return id;
   }
 
-  void setalarmType(bool toReminder) {
+  void setAlarmType(bool toReminder) {
     isReminder = toReminder;
     if (toReminder) {
       gameType = Random().nextInt(4);
@@ -169,5 +169,15 @@ class AlarmEntity {
 
   ValueKey getKey() {
     return ValueKey(id.toString() + title);
+  }
+
+  void setGame(value) {
+    gameType = int.parse(value[0]);
+    gameName = value[1];
+  }
+
+  void setSound(value) {
+    soundName = value[1];
+    soundFileUri = value[0];
   }
 }

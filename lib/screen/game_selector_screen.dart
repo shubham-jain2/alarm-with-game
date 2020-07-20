@@ -6,6 +6,7 @@ import 'package:behend/screen/home_screen.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
+import 'package:behend/utils/app_strings.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -24,13 +25,7 @@ class GameSelectorScreen extends StatefulWidget {
 
 class _GameSelectorScreenState extends State<GameSelectorScreen> {
   var _selectedGameName, _selectedGameType;
-  final List<String> _titles = [
-    "Memory Path",
-    "Easy Sort",
-    "Smiles for Miles",
-    "Known Color",
-    "Suprise Me"
-  ];
+
   final List<String> _subtitles = [
     "Memoriza el camino correcto",
     "Ordena los objetos a la derecha o a la izquierda",
@@ -99,11 +94,11 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
                     padding: EdgeInsets.only(top: 20.0),
                     child: ListView.builder(
                         shrinkWrap: true,
-                        itemCount: _titles.length,
+                        itemCount: AppStrings.gameTitles.length,
                         itemBuilder: (context, position) {
                           return ListTile(
                             title: Text(
-                              _titles[position],
+                              AppStrings.gameTitles[position],
                               style: AppFont.getCircular18Style(),
                             ),
                             subtitle: Text(
@@ -126,7 +121,7 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
 //                                );
                               setState(() {
                                 _selectedGameType = position;
-                                _selectedGameName = _titles[position];
+                                _selectedGameName = AppStrings.gameTitles[position];
                               });
                               Navigator.of(context).pop([
                                 _selectedGameType.toString(),
