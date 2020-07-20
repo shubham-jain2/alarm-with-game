@@ -96,7 +96,7 @@ abstract class BackgroundAlarmService : Service() {
     private val mPhoneStateListener = PhoneStateChangeListener()
     private fun handleAlarmShowAction(intent: Intent, notificationId: Int) {
         AlarmAlertWakeLock.acquireCpuWakeLock(this)
-        mTelephonyManager?.listen(mPhoneStateListener.init(), PhoneStateListener.LISTEN_CALL_STATE)
+//        mTelephonyManager?.listen(mPhoneStateListener.init(), PhoneStateListener.LISTEN_CALL_STATE)
         setUpExecuter(notificationId)
         flutterBackgroundExecutor.executeDartCallbackInBackgroundIsolate(intent, null)
     }
@@ -268,7 +268,7 @@ abstract class BackgroundAlarmService : Service() {
 
     private fun stopAlarm() {
         currentAlarm = null
-        mTelephonyManager!!.listen(mPhoneStateListener, PhoneStateListener.LISTEN_NONE)
+//        mTelephonyManager!!.listen(mPhoneStateListener, PhoneStateListener.LISTEN_NONE)
         stopForeground(true)
         AlarmKlaxon.stop(this)
         AlarmAlertWakeLock.releaseCpuLock()
