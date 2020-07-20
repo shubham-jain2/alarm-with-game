@@ -1,12 +1,10 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:behend/background_alarm_helper.dart';
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 const weekDays = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"];
 
@@ -59,7 +57,6 @@ class AlarmProvider extends ChangeNotifier {
     }
     return _savedAlarms;
   }
-
 
   void saveAlarm(BuildContext context, AlarmEntity _currentAlarm) {
     showDialog(
@@ -130,42 +127,21 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void onDeleteAt(int position, BuildContext context) {
-    showDialog(
-        context: context,
-        builder: (c) {
-          return AlertDialog(
-            title: Text("Delete Alarm"),
-            content: Text("Do you really want to delete alarm"),
-            actions: <Widget>[
-              FlatButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  notifyListeners();
-                },
-                child: Text("Cancel"),
-              ),
-              FlatButton(
-                onPressed: () {
-                  final alarmToDelete = _savedAlarms.removeAt(position);
-                  if (alarmToDelete != null) {
-                    //TODO fail safe check missing : should wait for cancel future to resolve before actually deleting
-                    alarmToDelete.active = false;
-                    setAlarmWithSystem(alarmToDelete);
-                    refreshSortId();
-                  }
-                  _saveAlarmModification();
-                  Scaffold.of(context).showSnackBar(SnackBar(
-                    duration: Duration(milliseconds: 200),
-                    content: Text("Item deleted"),
-                  ));
-                  Navigator.of(context).pop();
-                  notifyListeners();
-                },
-                child: Text("Ok"),
-              )
-            ],
-          );
-        });
+    final alarmToDelete = _savedAlarms.removeAt(position);
+    if (alarmToDelete != null) {
+      //TODO fail safe check missing : should wait for cancel future to resolve before actually deleting
+      alarmToDelete.active = false;
+      setAlarmWithSystem(alarmToDelete);
+      refreshSortId();
+    }
+    _saveAlarmModification();
+    Scaffold.of(context).showSnackBar(
+      SnackBar(
+        duration: Duration(milliseconds: 200),
+        content: Text("Item deleted"),
+      ),
+    );
+    notifyListeners();
   }
 
   AlarmEntity getAlarmById(int alarmId) {

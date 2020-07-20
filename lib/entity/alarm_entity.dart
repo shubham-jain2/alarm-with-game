@@ -1,12 +1,30 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:behend/utils/RandomString.dart';
 import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_images.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:behend/utils/prefrence_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
+const List<String> allGameImages = [
+  AppIcons.memory_path,
+  AppIcons.easySort,
+  AppIcons.smilesForMiles,
+  AppIcons.knownColor,
+  AppIcons.surpriseMe,
+  AppIcons.reminder
+];
+const List<Color> allGameColors = [
+  AppColor.appPinkColor,
+  AppColor.appRedColor,
+  AppColor.appBlueColor,
+  AppColor.appAmberColor,
+  AppColor.primaryColor,
+  AppColor.appBlueColor
+];
 
 class AlarmEntity {
   int id;
@@ -31,26 +49,13 @@ class AlarmEntity {
   String get gameIcon =>
       isReminder ? AppIcons.reminder : allGameImages[gameType];
 
-  // UI Prespective
-//  GameEntity game;
-  List<String> allGameImages = [
-    AppIcons.memory_path,
-    AppIcons.easySort,
-    AppIcons.smilesForMiles,
-    AppIcons.knownColor,
-    AppIcons.surpriseMe,
-    AppIcons.reminder
-  ];
-  List<Color> allGameColors = [
-    AppColor.appPinkColor,
-    AppColor.appRedColor,
-    AppColor.appBlueColor,
-    AppColor.appAmberColor,
-    AppColor.primaryColor,
-    AppColor.appBlueColor
-  ];
-
   AlarmEntity();
+  AlarmEntity.dummy() {
+    this.id = DateTime.now().millisecondsSinceEpoch;
+    this.title = randomAlpha(10);
+    repeatDays = [0];
+    gameType = 1;
+  }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();

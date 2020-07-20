@@ -118,8 +118,34 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                                         alarmEntity: alarms[position]);
                                   },
                                   child: Dismissible(
+                                      resizeDuration:
+                                          Duration(milliseconds: 500),
                                       direction: DismissDirection.endToStart,
                                       key: UniqueKey(),
+                                      confirmDismiss: (dir) {
+                                        return showDialog<bool>(
+                                            context: context,
+                                            builder: (c) {
+                                              return AlertDialog(
+                                                title: Text("Delete Alarm"),
+                                                content: Text("Do you really want to delete alarm"),
+                                                actions: <Widget>[
+                                                  FlatButton(
+                                                    onPressed: () {
+                                                      Navigator.of(context).pop(false);
+                                                    },
+                                                    child: Text("Cancel"),
+                                                  ),
+                                                  FlatButton(
+                                                    onPressed: () {
+                                                      Navigator.of(context).pop(true);
+                                                    },
+                                                    child: Text("Ok"),
+                                                  )
+                                                ],
+                                              );
+                                            });
+                                      },
                                       onDismissed: (value) {
                                         provider.onDeleteAt(position, context);
                                       },
@@ -351,8 +377,7 @@ class AlarmScreenAppBarState extends AppScreenState<AlarmScreenAppBar> {
                 ),
               ],
             ),
-            child: getAppBarWidget(
-                context, Image.asset(AppImages.logo)));
+            child: getAppBarWidget(context, Image.asset(AppImages.logo)));
       },
     );
   }
@@ -427,14 +452,14 @@ class AlarmRowWidget extends StatefulWidget {
   }
 }
 
-class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
-  final activeThumb = [
-    AppIcons.activeThumbImage1,
-    AppIcons.activeThumbImage2,
-    AppIcons.activeThumbImage3,
-    AppIcons.activeThumbImage4
-  ];
+const activeThumb = [
+  AppIcons.activeThumbImage1,
+  AppIcons.activeThumbImage2,
+  AppIcons.activeThumbImage3,
+  AppIcons.activeThumbImage4
+];
 
+class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
   Widget _buildChild(BuildContext context, ReorderableItemState state) {
     BoxDecoration decoration;
 
