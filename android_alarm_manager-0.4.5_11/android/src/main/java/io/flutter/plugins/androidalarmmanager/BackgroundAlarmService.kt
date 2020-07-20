@@ -121,7 +121,7 @@ abstract class BackgroundAlarmService : Service() {
 //                val title = call.argument<String>("title")!!
 //                val alarm = AlarmEntity(notificationId, title, sound)
                 Log.d(TAG, "handleAlarmShowAction called from dart with args ")
-                if (currentAlarm != null || isActivityRunning(getAlarmActivity())) {
+                if (isActivityRunning(getAlarmActivity())) {
                     showMissedAlarmNotification(alarm)
                 } else {
                     executeAlarm(alarm)
