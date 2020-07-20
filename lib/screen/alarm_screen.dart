@@ -461,26 +461,6 @@ const activeThumb = [
 
 class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
   Widget _buildChild(BuildContext context, ReorderableItemState state) {
-    BoxDecoration decoration;
-
-    if (state == ReorderableItemState.dragProxy ||
-        state == ReorderableItemState.dragProxyFinished) {
-      // slightly transparent background white dragging (just like on iOS)
-      decoration = BoxDecoration(color: Color(0xD0FFFFFF));
-    } else {
-      bool placeholder = state == ReorderableItemState.placeholder;
-      decoration = BoxDecoration(
-          /* border: Border(
-              top: widget.isFirst && !placeholder
-                  ? Divider.createBorderSide(context) //
-                  : BorderSide.none,
-              bottom: widget.isLast && placeholder
-                  ? BorderSide.none //
-                  : Divider.createBorderSide(context)),
-          color: placeholder ? null : Colors.white*/
-          );
-    }
-
     Widget content = Opacity(
       opacity: state == ReorderableItemState.placeholder ? 0.0 : 1.0,
       child: getWidget(context, widget.provider, widget.position),
