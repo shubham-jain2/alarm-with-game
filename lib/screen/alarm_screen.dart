@@ -136,23 +136,23 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                                             context: context,
                                             builder: (c) {
                                               return AlertDialog(
-                                                title: Text("Confirm"),
+                                                title: Text("Confirmación"),
                                                 content: Text(
-                                                    "Do you really want to delete alarm?"),
+                                                    "Realmente quieres eliminar esta alarma?"),
                                                 actions: <Widget>[
                                                   FlatButton(
                                                     onPressed: () {
                                                       Navigator.of(context)
                                                           .pop(false);
                                                     },
-                                                    child: Text("Cancel"),
+                                                    child: Text("Cancelar"),
                                                   ),
                                                   FlatButton(
                                                     onPressed: () {
                                                       Navigator.of(context)
                                                           .pop(true);
                                                     },
-                                                    child: Text("OK"),
+                                                    child: Text("Aceptar"),
                                                   )
                                                 ],
                                               );
@@ -201,11 +201,11 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                           builder: (BuildContext context) {
                             return AlertDialog(
                               title: Text("Error"),
-                              content: Text("Cannot add more alarms. Please delete any existing alarm first."),
+                              content: Text("No puedes añadir mas alarmas. Por favor elimina una alarma primero."),
                               actions: <Widget>[
                                 FlatButton(
                                   onPressed: () => Navigator.of(context).pop(),
-                                  child: Text("OK"),
+                                  child: Text("Aceptar"),
                                 ),
                               ],
                             );

@@ -32,8 +32,7 @@ void onAlarmTriggered(int alarmId) {
     });
     if (entity?.active ?? false) {
       bgChannel
-          .invokeMethod("playAlarmFullScreen",
-              entity.toJson())
+          .invokeMethod("playAlarmFullScreen", entity.toJson())
           .then((value) => print(value))
           .catchError((e) => print(e.toString()));
     } else {
@@ -74,16 +73,16 @@ String _convertSectoDay(int n) {
   var durationMsg = "";
 
   if (day > 0) {
-    durationMsg += "${day} days ";
+    durationMsg += "$day día${day > 1 ? 's' : ''} ";
   }
   if (hour > 0) {
-    durationMsg += "$hour hours ";
+    durationMsg += "$hour hora${hour > 1 ? 's' : ''} ";
   }
   if (minutes > 0) {
-    durationMsg += "$minutes minutes ";
+    durationMsg += "$minutes minuto${minutes > 1 ? 's' : ''} ";
   }
   if (seconds > 0) {
-    durationMsg += "$seconds seconds ";
+    durationMsg += "$seconds segundo${seconds > 1 ? 's' : ''} ";
   }
 
   return durationMsg;
@@ -104,7 +103,7 @@ Future<bool> _scheduleAlarm(AlarmEntity alarm, {showToast = false}) async {
           _convertSectoDay((difference.inMilliseconds / 1000).floor());
 
       Fluttertoast.showToast(
-        msg: 'Alarm set for ${durationMsg}from now',
+        msg: 'La alarma sonará en ${durationMsg}desde ahora',
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIos: 1,

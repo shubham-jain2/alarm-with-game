@@ -200,7 +200,7 @@ abstract class BackgroundAlarmService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             var currentChannel = mNotificationManager.getNotificationChannel(channelId)
             if (currentChannel == null) {
-                currentChannel = NotificationChannel(channelId, "Missed Alarms", NotificationManager.IMPORTANCE_LOW)
+                currentChannel = NotificationChannel(channelId, "Alarma Pérdida", NotificationManager.IMPORTANCE_LOW)
                 mNotificationManager.createNotificationChannel(currentChannel)
             }
         }
@@ -209,7 +209,7 @@ abstract class BackgroundAlarmService : Service() {
                 .setSmallIcon(R.drawable.ic_stat_icon)
                 .setLargeIcon(BitmapFactory.decodeResource(resources,
                         R.drawable.ic_launcher))
-                .setContentTitle("Missed Alarm - ${alarm.title}")
+                .setContentTitle("Alarma Pérdida - ${alarm.title}")
                 .setContentText(SimpleDateFormat("EEE hh:mm aa", Locale("es", "ES")).format(Date()))
         mBuilder.priority = NotificationCompat.PRIORITY_MIN
         mBuilder.setCategory(NotificationCompat.CATEGORY_ALARM)

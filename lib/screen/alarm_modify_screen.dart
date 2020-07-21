@@ -1,7 +1,6 @@
 import 'package:behend/entity/alarm_entity.dart';
 import 'package:behend/get_app_bar.dart';
 import 'package:behend/provider/alarm_provider.dart';
-import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/screen/game_selector_screen.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/screen/sound_selector_screen.dart';
@@ -403,21 +402,21 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
 
   void save(AlarmProvider provider, BuildContext context) {
     if (_alarmTitleController.text == "") {
-      showErrorDialogue("Title shouldn't be empty", context);
+      showErrorDialogue("El titulo no debe estar vacío", context);
       return;
     }
     if (_currentAlarm.repeatDays.isEmpty) {
-      showErrorDialogue("Select atleast day", context);
+      showErrorDialogue("Selecciona al menos un día", context);
       return;
     }
 
     if ((_currentAlarm.soundName??'').isEmpty) {
-      showErrorDialogue("Please Select a sound", context);
+      showErrorDialogue("Selecciona un Juego", context);
       return;
     }
 
     if (!_currentAlarm.isReminder && _currentAlarm.gameName == null) {
-      showErrorDialogue("Please Select a game", context);
+      showErrorDialogue("Selecciona un Sonido", context);
       return;
     }
 
@@ -444,7 +443,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
             actions: <Widget>[
               FlatButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: Text("Ok"),
+                child: Text("Aceptar"),
               )
             ],
           );

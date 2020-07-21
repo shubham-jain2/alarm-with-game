@@ -63,16 +63,16 @@ class AlarmProvider extends ChangeNotifier {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text("Guardar"),
-            content: Text("Do you really want to save this?"),
+            title: Text("Confirmación"),
+            content: Text("Realmente quieres guardar ésto?"),
             actions: <Widget>[
               FlatButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: Text("Cancel"),
+                child: Text("Cancelar"),
               ),
               FlatButton(
                 onPressed: () => _onSave(context, _currentAlarm),
-                child: Text("Ok"),
+                child: Text("Aceptar"),
               )
             ],
           );
