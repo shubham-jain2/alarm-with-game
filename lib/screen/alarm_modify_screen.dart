@@ -411,7 +411,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
       return;
     }
 
-    if (_currentAlarm.soundFileUri == -1) {
+    if ((_currentAlarm.soundName??'').isEmpty) {
       showErrorDialogue("Please Select a sound", context);
       return;
     }
