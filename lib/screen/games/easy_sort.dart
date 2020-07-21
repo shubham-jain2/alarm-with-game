@@ -73,7 +73,7 @@ class EasySortScreenState extends BaseGameScreenState {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.only(top: topGap / 2.0),
-                        decoration: BoxDecoration(border: Border.all()),
+//                        decoration: BoxDecoration(border: Border.all()),
                         child: Image.asset(
                           AppImages.easySortCardBG,
                           width: cardBgWidth,
@@ -82,7 +82,7 @@ class EasySortScreenState extends BaseGameScreenState {
                         ),
                       ),
                       Container(
-                        decoration: BoxDecoration(border: Border.all()),
+//                        decoration: BoxDecoration(border: Border.all()),
                         padding: EdgeInsets.only(top: topGap),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -99,7 +99,7 @@ class EasySortScreenState extends BaseGameScreenState {
                             Container(
                               height: cardWidth,
                               width: cardWidth,
-                              decoration: BoxDecoration(border: Border.all()),
+//                              decoration: BoxDecoration(border: Border.all()),
                               child: IgnorePointer(
                                 ignoring: true,
                                 child: AspectRatio(
