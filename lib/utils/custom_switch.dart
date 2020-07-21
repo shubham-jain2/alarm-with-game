@@ -19,24 +19,12 @@ class CustomSwitch extends StatefulWidget {
 class _CustomSwitchState extends State<CustomSwitch>
     with SingleTickerProviderStateMixin {
   Animation _moveAnimation;
-  Animation _colorAnimation;
   AnimationController _animationController;
 
   @override
   void initState() {
     super.initState();
-    _animationController =
-        AnimationController(vsync: this, duration: Duration(milliseconds: 200));
-    _moveAnimation = AlignmentTween(
-            begin: widget.value ? Alignment.centerRight : Alignment.centerLeft,
-            end: widget.value ? Alignment.centerLeft : Alignment.centerRight)
-        .animate(CurvedAnimation(
-            parent: _animationController, curve: Curves.linear));
-    _colorAnimation = ColorTween(
-            begin: widget.value ? widget.activeColor : AppColor.switchTrackColor,
-            end: widget.value ? AppColor.switchTrackColor : widget.activeColor)
-        .animate(CurvedAnimation(
-            parent: _animationController, curve: Curves.linear));
+    _setupAnimators();
   }
 
   @override
@@ -60,7 +48,9 @@ class _CustomSwitchState extends State<CustomSwitch>
               height: 35.0,
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20.0),
-                  color: _colorAnimation.value),
+                  color: _moveAnimation.value == Alignment.centerLeft
+                      ? AppColor.switchTrackColor
+                      : widget.activeColor),
               child: Padding(
                 padding: const EdgeInsets.all(4.0),
                 child: Container(
@@ -71,12 +61,12 @@ class _CustomSwitchState extends State<CustomSwitch>
                     child: _moveAnimation.value == Alignment.centerLeft
                         ? Image.asset(AppIcons.inactive_thumb)
                         : Image.asset(
-                      AppIcons.activeThumbImage1,
-                      color: widget.color,
-                    ),
+                            AppIcons.activeThumbImage1,
+                            color: widget.color,
+                          ),
                   ),
-                  decoration:
-                      BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle, color: Colors.white),
                 ),
               ),
             ),
@@ -90,5 +80,16 @@ class _CustomSwitchState extends State<CustomSwitch>
   void dispose() {
     _animationController.dispose();
     super.dispose();
+  }
+
+  void _setupAnimators() {
+    if (_animationController == null)
+      _animationController = AnimationController(
+          vsync: this, duration: Duration(milliseconds: 200));
+    _moveAnimation = AlignmentTween(
+            begin: widget.value ? Alignment.centerRight : Alignment.centerLeft,
+            end: widget.value ? Alignment.centerLeft : Alignment.centerRight)
+        .animate(CurvedAnimation(
+            parent: _animationController, curve: Curves.linear));
   }
 }
