@@ -136,9 +136,9 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                                             context: context,
                                             builder: (c) {
                                               return AlertDialog(
-                                                title: Text("Delete Alarm"),
+                                                title: Text("Confirm"),
                                                 content: Text(
-                                                    "Do you really want to delete alarm"),
+                                                    "Do you really want to delete alarm?"),
                                                 actions: <Widget>[
                                                   FlatButton(
                                                     onPressed: () {
@@ -152,7 +152,7 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                                                       Navigator.of(context)
                                                           .pop(true);
                                                     },
-                                                    child: Text("Ok"),
+                                                    child: Text("OK"),
                                                   )
                                                 ],
                                               );
@@ -200,12 +200,12 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                           context: context,
                           builder: (BuildContext context) {
                             return AlertDialog(
-                              title: Text("Info"),
-                              content: Text("30 Alarms limit has been reached"),
+                              title: Text("Error"),
+                              content: Text("Cannot add more alarms. Please delete any existing alarm first."),
                               actions: <Widget>[
                                 FlatButton(
                                   onPressed: () => Navigator.of(context).pop(),
-                                  child: Text("Ok"),
+                                  child: Text("OK"),
                                 ),
                               ],
                             );
