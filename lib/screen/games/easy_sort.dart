@@ -1,14 +1,12 @@
 import 'dart:math';
 
-import 'package:behend/screen/alarm_end_screen.dart';
 import 'package:behend/screen/games/BaseGameScreen.dart';
-import 'package:behend/utils/app_color.dart';
 import 'package:behend/utils/app_font.dart';
 import 'package:behend/utils/app_images.dart';
-import 'package:behend/utils/game_mixins.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tindercard/flutter_tindercard.dart';
+
 class EasySortScreenState extends BaseGameScreenState {
   CardController _controller = CardController();
   int _currentScore = 10;
@@ -23,6 +21,9 @@ class EasySortScreenState extends BaseGameScreenState {
         _game.add(Random().nextBool());
       }
     }
+    final cardWidth = MediaQuery.of(context).size.width * 0.5;
+    final cardBgWidth = cardWidth * 1.2;
+    final topGap = 110.0;//cardWidth * 0.5;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.0),
       decoration: BoxDecoration(
@@ -70,19 +71,19 @@ class EasySortScreenState extends BaseGameScreenState {
                   child: Stack(
                     alignment: Alignment.topCenter,
                     children: <Widget>[
-                      Positioned(
-                          top: 30,
-                          child: Container(
-//                            decoration: BoxDecoration(border: Border.all()),
-                            child: Image.asset(
-                              AppImages.easySortCardBG,
-                              width: 270,
-                              height: 270,
-                              fit: BoxFit.fitHeight,
-                            ),
-                          )),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 110.0),
+                      Container(
+                        padding: EdgeInsets.only(top: topGap / 2.0),
+                        decoration: BoxDecoration(border: Border.all()),
+                        child: Image.asset(
+                          AppImages.easySortCardBG,
+                          width: cardBgWidth,
+                          height: cardBgWidth,
+//                          fit: BoxFit.fitHeight,
+                        ),
+                      ),
+                      Container(
+                        decoration: BoxDecoration(border: Border.all()),
+                        padding: EdgeInsets.only(top: topGap),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
@@ -96,9 +97,9 @@ class EasySortScreenState extends BaseGameScreenState {
                                   _controller.triggerLeft();
                                 }),
                             Container(
-                              height: 250,
-                              width: 250,
-//                              decoration: BoxDecoration(border: Border.all()),
+                              height: cardWidth,
+                              width: cardWidth,
+                              decoration: BoxDecoration(border: Border.all()),
                               child: IgnorePointer(
                                 ignoring: true,
                                 child: AspectRatio(
@@ -108,12 +109,12 @@ class EasySortScreenState extends BaseGameScreenState {
                                     totalNum: _game.length,
                                     stackNum: 5,
                                     swipeEdge: 5.0,
-                                    maxWidth: 250,
-                                    maxHeight: 250,
+                                    maxWidth: cardWidth,
+                                    maxHeight: cardWidth,
                                     //MediaQuery.of(context).size.width * 0.9,
-                                    minWidth: 200,
+                                    minWidth: cardWidth - 50.0,
                                     //MediaQuery.of(context).size.width * 0.8,
-                                    minHeight: 200,
+                                    minHeight: cardWidth - 50.0,
                                     //MediaQuery.of(context).size.width * 0.8,
                                     cardBuilder: (context, index) {
                                       return _getCardWidget(index);
