@@ -186,7 +186,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
             }
 
             if (MainActivity.isOverlayPermissionEnabled(this)) {
-                val params = WindowManager.LayoutParams(2038, _flags or 128 or 262176 or (if (VERSION.SDK_INT >= 27) 16844137 else 524288) or (if (VERSION.SDK_INT >= 27) 16844138 else 2097152) or 1 or 4194304, -3)
+                val params = WindowManager.LayoutParams(2038, _flags or 128 or 262176 or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844137 else 524288) or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844138 else 2097152) or 1 or 4194304, -3)
                 params.systemUiVisibility = 1280
                 val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
                 val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
