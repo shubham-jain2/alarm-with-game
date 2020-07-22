@@ -185,15 +185,20 @@ class AlarmShowActivity2 : AppCompatActivity() {
                 _flags = _flags or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
             }
 
-            val params = WindowManager.LayoutParams(2038, _flags or 128 or 262176 or (if (VERSION.SDK_INT >= 27) 16844137 else 524288) or (if (VERSION.SDK_INT >= 27) 16844138 else 2097152) or 1 or 4194304, -3)
-            params.systemUiVisibility = 1280
-            val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-            val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val mView: View = inflater.inflate(R.layout.flutter_view_layout, null)
-            wm.addView(mView, params)
-            rootView = mView
-            flutterView = mView.findViewById(R.id.flutter_view)
-            flutterView!!.attachToFlutterEngine(flutterEngine!!)
+            if (MainActivity.isOverlayPermissionEnabled(this)) {
+                val params = WindowManager.LayoutParams(2038, _flags or 128 or 262176 or (if (VERSION.SDK_INT >= 27) 16844137 else 524288) or (if (VERSION.SDK_INT >= 27) 16844138 else 2097152) or 1 or 4194304, -3)
+                params.systemUiVisibility = 1280
+                val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+                val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                val mView: View = inflater.inflate(R.layout.flutter_view_layout, null)
+                wm.addView(mView, params)
+                rootView = mView
+                flutterView = mView.findViewById(R.id.flutter_view)
+                flutterView!!.attachToFlutterEngine(flutterEngine!!)
+            } else {
+                return false
+            }
+
         } catch (e: Exception) {
             e.printStackTrace()
             return false

@@ -12,8 +12,6 @@ import androidx.core.app.NotificationManagerCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import io.flutter.plugins.androidalarmmanager.AlarmEntity
-import io.flutter.plugins.androidalarmmanager.BackgroundAlarmService
 
 
 class MainActivity : FlutterActivity() {
@@ -46,7 +44,7 @@ class MainActivity : FlutterActivity() {
                 }
                 result.success(list)
             } else if (call.method!!.contentEquals("isOverlayPolicyAccessGranted")) {
-                result.success(isOverlayPermissionEnabled())
+                result.success(isOverlayPermissionEnabled(this))
             } else if (call.method!!.contentEquals("gotoOverlaySettings")) {
                 result.success(showOverlaySetting())
             } else if (call.method!!.contentEquals("isNotificationsAllowed")) {
@@ -148,16 +146,6 @@ class MainActivity : FlutterActivity() {
         sharedData["alarmId"] = currentAlarm
     }
 
-    private fun isOverlayPermissionEnabled(): Boolean {
-        if (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    !Settings.canDrawOverlays(this)
-                } else {
-                    return true
-                }) {
-            return false
-        }
-        return true
-    }
 
     private fun showOverlaySetting(): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -176,5 +164,18 @@ class MainActivity : FlutterActivity() {
     override fun onStart() {
         super.onStart()
 //        startActivity(BackgroundAlarmService.getActivityIntent(this, AlarmEntity(1,1,"asdf","")))
+    }
+
+    companion object {
+        fun isOverlayPermissionEnabled(context: Context): Boolean {
+            if (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        !Settings.canDrawOverlays(context)
+                    } else {
+                        return true
+                    }) {
+                return false
+            }
+            return true
+        }
     }
 }
