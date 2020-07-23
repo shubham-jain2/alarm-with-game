@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Build.VERSION
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
@@ -13,6 +14,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.initialization.InitializationStatus
+import com.google.android.gms.ads.initialization.OnInitializationCompleteListener
 import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
@@ -37,7 +40,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        MobileAds.initialize(applicationContext, getString(R.string.admob_app_id))
+        MobileAds.initialize(applicationContext) { p0 -> Log.d("asdf","$p0") }
 //        window.statusBarColor = 0
         setupFlutterEngine(getArgsFromIntent(intent))
         if (!setupOverlay()) {
