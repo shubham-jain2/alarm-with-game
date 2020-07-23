@@ -15,7 +15,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.5.37+27
+version: 1.5.38+28
 
 environment:
   sdk: ">=2.7.0 <3.0.0"
@@ -47,6 +47,8 @@ dependencies:
 
   android_alarm_manager:
     path: ./android_alarm_manager-0.4.5_11
+  firebase_analytics:
+    path: ./firebase_analytics-5_0_16
   flutter_swiper: 1.1.6
   flutter_tindercard: 0.1.8
   url_launcher: 5.4.10

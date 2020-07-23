@@ -1,0 +1,41 @@
+{
+  "project_info": {
+    "project_number": "3872863733",
+    "firebase_url": "https://behend-despertador-13287.firebaseio.com",
+    "project_id": "behend-despertador-13287",
+    "storage_bucket": "behend-despertador-13287.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:3872863733:android:0e3fbc2ed894181b14dcbc",
+        "android_client_info": {
+          "package_name": "com.crinoid.behend"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "3872863733-0sdpodb6eh8pbuk6f3gcjetuu2gj3son.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzMeuAiT5ncTONttXLJLrOEXHxuuQ4v6c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "3872863733-0sdpodb6eh8pbuk6f3gcjetuu2gj3son.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-5647368412830451~4087003020"
+    }
+  ],
+  "configuration_version": "1"
+}

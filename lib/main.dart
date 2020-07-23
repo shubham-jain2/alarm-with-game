@@ -9,6 +9,8 @@ import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/home_screen.dart';
 import 'package:behend/switch_example.dart';
 import 'package:behend/utils/app_preference_util.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_analytics/observer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_statusbarcolor/flutter_statusbarcolor.dart';
@@ -212,6 +214,9 @@ class _MyApp2State extends State<MyApp2> {
 }
 
 class MyApp extends StatelessWidget {
+  static final FirebaseAnalytics analytics = FirebaseAnalytics();
+  static final FirebaseAnalyticsObserver observer =
+  FirebaseAnalyticsObserver(analytics: analytics);
   // This widget is the root of your application.
 
   @override
@@ -246,6 +251,7 @@ class MyApp extends StatelessWidget {
         //home: EasySortScreen(),
 //        home: SwitchExample(),
         home: HomeScreen(),
+        navigatorObservers: <NavigatorObserver>[observer],
       ),
     );
   }
