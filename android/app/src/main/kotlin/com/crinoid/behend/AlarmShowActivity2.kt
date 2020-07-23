@@ -39,12 +39,13 @@ class AlarmShowActivity2 : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         MobileAds.initialize(applicationContext, getString(R.string.admob_app_id))
 //        window.statusBarColor = 0
-        updateStatusBarTransparency(false, true, false)
         setupFlutterEngine(getArgsFromIntent(intent))
         if (!setupOverlay()) {
+            updateStatusBarTransparency(false, true, false)
             setContentView(R.layout.view_alarm_show)
             flutterView = findViewById(R.id.flutter_view)
             flutterView?.attachToFlutterEngine(flutterEngine!!)
+            hideNavigationBar()
         }
         setUpScreen()
         setUpBannerAds()
@@ -69,6 +70,12 @@ class AlarmShowActivity2 : AppCompatActivity() {
             return args.toTypedArray()
         }
         return null
+    }
+
+    private fun hideNavigationBar() {
+        window.decorView.systemUiVisibility = window.decorView.systemUiVisibility or (View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
     }
 
     private fun setupFlutterEngine(args: Array<String>?) {
@@ -169,8 +176,8 @@ class AlarmShowActivity2 : AppCompatActivity() {
     private fun setupOverlay(): Boolean {
         try {
             if (MainActivity.isOverlayPermissionEnabled(this)) {
-                var flags = setUpScreen()
-                val params = WindowManager.LayoutParams(2038, flags or 128 or 262176 or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844137 else 524288) or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844138 else 2097152) or 1 or 4194304, -3)
+//                var flags = setUpScreen()
+                val params = WindowManager.LayoutParams(2038, 128 or 262176 or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844137 else 524288) or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844138 else 2097152) or 1 or 4194304, -3)
                 params.systemUiVisibility = 1280
                 val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
                 val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
@@ -208,6 +215,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
         } else {
             flags = flags or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
         }
+        window.addFlags(flags)
         return flags
     }
 

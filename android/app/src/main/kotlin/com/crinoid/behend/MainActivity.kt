@@ -12,6 +12,8 @@ import androidx.core.app.NotificationManagerCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugins.androidalarmmanager.AlarmEntity
+import io.flutter.plugins.androidalarmmanager.BackgroundAlarmService
 
 
 class MainActivity : FlutterActivity() {
