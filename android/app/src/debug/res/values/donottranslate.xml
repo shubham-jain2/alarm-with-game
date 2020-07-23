@@ -1,0 +1,6 @@
+<resources>
+<!--    TODO add production adunit id-->
+    <string name="banner_ad_unid_id">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="banner_ad_unid_id2">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+</resources>
