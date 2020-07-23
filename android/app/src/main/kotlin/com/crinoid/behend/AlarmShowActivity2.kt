@@ -46,6 +46,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
             flutterView = findViewById(R.id.flutter_view)
             flutterView?.attachToFlutterEngine(flutterEngine!!)
         }
+        setUpScreen()
         setUpBannerAds()
     }
 
@@ -167,26 +168,9 @@ class AlarmShowActivity2 : AppCompatActivity() {
 
     private fun setupOverlay(): Boolean {
         try {
-            if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-                setShowWhenLocked(true)
-                setTurnScreenOn(true)
-            } else {
-                this.window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                        WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
-            }
-            var _flags = (WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
-                    or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
-            if (VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val kg = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
-                if (kg.isKeyguardLocked) {
-                    kg.requestDismissKeyguard(this, null)
-                }
-            } else {
-                _flags = _flags or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
-            }
-
             if (MainActivity.isOverlayPermissionEnabled(this)) {
-                val params = WindowManager.LayoutParams(2038, _flags or 128 or 262176 or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844137 else 524288) or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844138 else 2097152) or 1 or 4194304, -3)
+                var flags = setUpScreen()
+                val params = WindowManager.LayoutParams(2038, flags or 128 or 262176 or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844137 else 524288) or (if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) 16844138 else 2097152) or 1 or 4194304, -3)
                 params.systemUiVisibility = 1280
                 val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
                 val inflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
@@ -204,6 +188,27 @@ class AlarmShowActivity2 : AppCompatActivity() {
             return false
         }
         return true;
+    }
+
+    private fun setUpScreen(): Int {
+        var flags = 0;
+        if (VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            flags = (WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                    or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+        }
+
+        if (VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val kg = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+            if (kg.isKeyguardLocked) {
+                kg.requestDismissKeyguard(this, null)
+            }
+        } else {
+            flags = flags or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
+        }
+        return flags
     }
 
     // hire will be tested if the channel lifecycle is resumed
