@@ -40,7 +40,7 @@ class AlarmShowActivity2 : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        MobileAds.initialize(applicationContext) { p0 -> Log.d("asdf","$p0") }
+        MobileAds.initialize(applicationContext) { p0 -> Log.d("asdf","${p0.adapterStatusMap}") }
 //        window.statusBarColor = 0
         setupFlutterEngine(getArgsFromIntent(intent))
         if (!setupOverlay()) {
