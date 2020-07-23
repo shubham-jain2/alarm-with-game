@@ -79,7 +79,10 @@
             tools:ignore="LockedOrientationActivity"
             android:showOnLockScreen="true"
             android:turnScreenOn="true"
-            tools:targetApi="o_mr1" />
+            tools:targetApi="o_mr1"
+            android:showWhenLocked="true"
+            android:resizeableActivity="false"
+            />
         <activity
             android:name=".AlarmShowActivity3"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
