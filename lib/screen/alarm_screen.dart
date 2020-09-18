@@ -19,8 +19,6 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_reorderable_list/flutter_reorderable_list.dart';
 import 'package:provider/provider.dart';
-import 'package:showcaseview/showcase.dart';
-import 'package:showcaseview/showcase_widget.dart';
 
 class AlarmScreen extends StatefulWidget {
   final VoidCallback callback;
@@ -58,19 +56,19 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(Duration(seconds: 2), () {
-        if (!AppPreferenceUtil().readBool(PreferenceKeys.helloMessageShown)) {
-          showConfigureShowCase();
-        } else if (!AppPreferenceUtil()
-            .readBool(PreferenceKeys.removeMessageShown)) {
-          showRemoveAlarmShowCase();
-        } else {
-          widget.callback();
-        }
-      });
-    });
-    //handleScroll();
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   Future.delayed(Duration(seconds: 2), () {
+    //     if (!AppPreferenceUtil().readBool(PreferenceKeys.helloMessageShown)) {
+    //       showConfigureShowCase();
+    //     } else if (!AppPreferenceUtil()
+    //         .readBool(PreferenceKeys.removeMessageShown)) {
+    //       showRemoveAlarmShowCase();
+    //     } else {
+    //       widget.callback();
+    //     }
+    //   });
+    // });
+    // handleScroll();
   }
 
   @override
@@ -78,9 +76,9 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
     if (result != null && result) {}
   }
 
-  void showRemoveAlarmToolTip() {
-    showRemoveAlarmShowCase();
-  }
+  // void showRemoveAlarmToolTip() {
+  //   showRemoveAlarmShowCase();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -99,94 +97,77 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
               body: Column(
 //                alignment: Alignment.topCenter,
                 children: <Widget>[
-                  ShowCaseWidget(
-                    builder: Builder(
-                      builder: (context) =>
-                          AlarmScreenAppBar(value: value, key: alarmAppBarKey),
-                    ),
-                    onFinish: showRemoveAlarmShowCase,
-                  ),
+                  AlarmScreenAppBar(value: value, key: alarmAppBarKey),
                   Expanded(
                     child: getFadingEdgeParent(
                         ReorderableList(
-                            onReorder: this._reorderCallback,
-                            onReorderDone: this._reorderDone,
-                            decoratePlaceholder: (Widget item, double opacity) {
-                              return DecoratedPlaceholder(
-                                  widget: item, offset: 0);
-                            },
-                            child: ListView.builder(
-                              padding: EdgeInsets.symmetric(),
-                              itemBuilder:
-                                  (BuildContext context, int position) {
-                                return GestureDetector(
-                                  key: alarms[position].getKey(),
-                                  onTap: () {
-                                    provider.forEdit = true;
-                                    pushAlarmViewScreen(context,
-                                        alarmEntity: alarms[position]);
+                          onReorder: this._reorderCallback,
+                          onReorderDone: this._reorderDone,
+                          decoratePlaceholder: (Widget item, double opacity) {
+                            return DecoratedPlaceholder(
+                                widget: item, offset: 0);
+                          },
+                          child: ListView.builder(
+                            padding: EdgeInsets.symmetric(),
+                            itemBuilder: (BuildContext context, int position) {
+                              return GestureDetector(
+                                // key: alarms[position].getKey(),
+                                onTap: () {
+                                  provider.forEdit = true;
+                                  pushAlarmViewScreen(context,
+                                      alarmEntity: alarms[position]);
+                                },
+                                child: Dismissible(
+                                  resizeDuration: Duration(milliseconds: 500),
+                                  direction: DismissDirection.endToStart,
+                                  key: UniqueKey(),
+                                  confirmDismiss: (dir) {
+                                    return showDialog<bool>(
+                                        context: context,
+                                        builder: (c) {
+                                          return AlertDialog(
+                                            title: Text("Confirmación"),
+                                            content: Text(
+                                                "Realmente quieres eliminar esta alarma?"),
+                                            actions: <Widget>[
+                                              FlatButton(
+                                                onPressed: () {
+                                                  Navigator.of(context)
+                                                      .pop(false);
+                                                },
+                                                child: Text("Cancelar"),
+                                              ),
+                                              FlatButton(
+                                                onPressed: () {
+                                                  Navigator.of(context)
+                                                      .pop(true);
+                                                },
+                                                child: Text("Aceptar"),
+                                              )
+                                            ],
+                                          );
+                                        });
                                   },
-                                  child: Dismissible(
-                                      resizeDuration:
-                                          Duration(milliseconds: 500),
-                                      direction: DismissDirection.endToStart,
-                                      key: UniqueKey(),
-                                      confirmDismiss: (dir) {
-                                        return showDialog<bool>(
-                                            context: context,
-                                            builder: (c) {
-                                              return AlertDialog(
-                                                title: Text("Confirmación"),
-                                                content: Text(
-                                                    "Realmente quieres eliminar esta alarma?"),
-                                                actions: <Widget>[
-                                                  FlatButton(
-                                                    onPressed: () {
-                                                      Navigator.of(context)
-                                                          .pop(false);
-                                                    },
-                                                    child: Text("Cancelar"),
-                                                  ),
-                                                  FlatButton(
-                                                    onPressed: () {
-                                                      Navigator.of(context)
-                                                          .pop(true);
-                                                    },
-                                                    child: Text("Aceptar"),
-                                                  )
-                                                ],
-                                              );
-                                            });
-                                      },
-                                      onDismissed: (value) {
-                                        provider.onDeleteAt(position, context);
-                                      },
-                                      child: ShowCaseWidget(
-                                        builder: Builder(
-                                          builder: (context) => AlarmRowWidget(
-                                              data: alarms[position],
-                                              isFirst: position == 0,
-                                              isLast:
-                                                  position == alarms.length - 1,
-                                              context: context,
-                                              provider: provider,
-                                              position: position,
-                                              globalKey: alarmRowKey(position),
-                                              removeAlarmSCKey: position == 1
-                                                  ? removeAlarmSCKey
-                                                  : null),
-                                        ),
-                                        onFinish: () {
-                                          AppPreferenceUtil().writeBool(
-                                              PreferenceKeys.removeMessageShown,
-                                              true);
-                                          widget.callback();
-                                        },
-                                      )),
-                                );
-                              },
-                              itemCount: alarms.length,
-                            )),
+                                  onDismissed: (value) {
+                                    provider.onDeleteAt(position, context);
+                                  },
+                                  child: AlarmRowWidget(
+                                      data: alarms[position],
+                                      isFirst: position == 0,
+                                      isLast: position == alarms.length - 1,
+                                      context: context,
+                                      provider: provider,
+                                      position: position,
+                                      globalKey: alarmRowKey(position),
+                                      removeAlarmSCKey: position == 1
+                                          ? removeAlarmSCKey
+                                          : null),
+                                ),
+                              );
+                            },
+                            itemCount: alarms.length,
+                          ),
+                        ),
                         context),
                   ),
                 ],
@@ -201,7 +182,8 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
                           builder: (BuildContext context) {
                             return AlertDialog(
                               title: Text("Error"),
-                              content: Text("No puedes añadir mas alarmas. Por favor elimina una alarma primero."),
+                              content: Text(
+                                  "No puedes añadir mas alarmas. Por favor elimina una alarma primero."),
                               actions: <Widget>[
                                 FlatButton(
                                   onPressed: () => Navigator.of(context).pop(),
@@ -293,14 +275,14 @@ class AlarmScreenState extends AppScreenState<AlarmScreen> {
     provider.updateAlarms(alarms);
   }
 
-  void showConfigureShowCase() {
-    //startShowCase([configureAlarmSCKey]);
-    alarmAppBarKey.currentState.showToolTip();
-  }
+  // void showConfigureShowCase() {
+  //   //startShowCase([configureAlarmSCKey]);
+  //   alarmAppBarKey.currentState.showToolTip();
+  // }
 
-  void showRemoveAlarmShowCase() {
-    alarmRowKey(1).currentState.showRemoveAlarmShowCase();
-  }
+  // void showRemoveAlarmShowCase() {
+  //   alarmRowKey(1).currentState.showRemoveAlarmShowCase();
+  // }
 
   void showGoodLuckShowCase() {
     alarmAppBarKey.currentState.showGoodLuckShowCase();
@@ -333,77 +315,26 @@ class AlarmScreenAppBarState extends AppScreenState<AlarmScreenAppBar> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        return Showcase.withWidget(
-            animationDuration: Duration(milliseconds: 700),
-            disableAnimation: true,
-            key: configureAlarmSCKey,
-            height: 100,
-            width: constraints.maxWidth / 2 - defaultToolAdjustValue,
-            overlayColor: Colors.transparent,
-            overlayOpacity: 0.0,
-            container: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Image.asset(
-                  AppIcons.arrowDropUpBlack,
-                  color: AppColor.showCaseBackgroundColor,
-                  scale: 1.7,
-                ),
-                Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColor.showCaseBackgroundColor,
-                    borderRadius: BorderRadius.all(Radius.circular(14.0)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.9),
-                        spreadRadius: 1,
-                        blurRadius: 1,
-                        offset: Offset(2, 3), // changes position of shadow
-                      ),
-                    ],
-                  ),
-                  child: Padding(
-                      padding: EdgeInsets.only(
-                          top: 28.0,
-                          bottom: 28.0,
-                          left: tipDefaultString ==
-                                  AppStrings.configureAlarmMessage
-                              ? 14.0
-                              : 22.0,
-                          right: tipDefaultString ==
-                                  AppStrings.configureAlarmMessage
-                              ? 14.0
-                              : 22.0),
-                      child: Text(
-                        tipDefaultString,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: AppColor.showTextColor,
-                            fontSize: tipDefaultFontSize,
-                            fontFamily: "Circular",
-                            fontWeight: FontWeight.bold),
-                      )),
-                ),
-              ],
-            ),
-            child: getAppBarWidget(context, Image.asset(AppImages.logo)));
+        return getAppBarWidget(
+          context,
+          Image.asset(AppImages.logo),
+        );
       },
     );
   }
 
-  void showConfigureShowCase() {
-    //startShowCase([configureAlarmSCKey]);
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      if (!isShowCaseUnderProcess) {
-        isShowCaseUnderProcess = true;
-        ShowCaseUtils.showCaseAvailable(context, [configureAlarmSCKey])
-            .then((value) {
-          // return callback
-        });
-      }
-    });
-  }
+  // void showConfigureShowCase() {
+  //   //startShowCase([configureAlarmSCKey]);
+  //   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+  //     if (!isShowCaseUnderProcess) {
+  //       isShowCaseUnderProcess = true;
+  //       ShowCaseUtils.showCaseAvailable(context, [configureAlarmSCKey])
+  //           .then((value) {
+  //         // return callback
+  //       });
+  //     }
+  //   });
+  // }
 
   void showToolTip() {
     startShowCase([configureAlarmSCKey]);
@@ -501,71 +432,19 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          (position == 1)
-              ? LayoutBuilder(
-                  builder: (BuildContext context, BoxConstraints constraints) {
-                    return Center(
-                      child: widget.removeAlarmSCKey != null
-                          ? (!AppPreferenceUtil()
-                                  .readBool(PreferenceKeys.removeMessageShown)
-                              ? Showcase.withWidget(
-                                  animationDuration:
-                                      Duration(milliseconds: 700),
-                                  disableAnimation: true,
-                                  key: widget.removeAlarmSCKey,
-                                  height: 100,
-                                  width: /*MediaQuery.of(context).size.width*/ constraints
-                                      .maxWidth,
-                                  overlayColor: Colors.transparent,
-                                  overlayOpacity: 0.0,
-                                  container: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        margin: EdgeInsets.only(
-                                            left: 8.0, top: 1.0),
-                                        width: /* MediaQuery.of(context).size.width*/ constraints
-                                                .maxWidth -
-                                            8,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                            color: AppColor
-                                                .showCaseBackgroundColor,
-                                            borderRadius: BorderRadius.all(
-                                                Radius.circular(14.0))),
-                                        child: Padding(
-                                            padding: const EdgeInsets.only(
-                                                top: 52.0,
-                                                bottom: 52.0,
-                                                left: 10,
-                                                right: 10),
-                                            child: Text(
-                                              AppStrings.removeAlarmMessage,
-                                              textAlign: TextAlign.center,
-                                              style: AppFont.getCircular14Style(
-                                                  color: AppColor.showTextColor,
-                                                  isBold: true),
-                                            )),
-                                      ),
-                                    ],
-                                  ),
-//                               shapeBorder: ,
-//                          showcaseBackgroundColor:,
-//                          descTextStyle: ,
-                                  //   description: AppStrings.configureAlarmMessage,
-                                  child: Center(child: Container()),
-                                )
-                              : Container())
-                          : Container(),
-                    );
-                  },
-                )
-              : Container(),
           Container(
-            decoration: BoxDecoration(),
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.25),
+                  spreadRadius: -6,
+                  blurRadius: 16,
+                  offset: Offset(0, 5),
+                ),
+              ],
+            ),
             child: Card(
-              elevation: 10.0, //entity.active ? 6.0 : 1.0,
+              elevation: 0.0, //entity.active ? 6.0 : 1.0,
               clipBehavior: Clip.hardEdge,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(14.0))),
@@ -708,20 +587,20 @@ class AlarmRowWidgetState extends AppScreenState<AlarmRowWidget> {
         childBuilder: _buildChild);
   }
 
-  void showRemoveAlarmShowCase() {
-    if (!AppPreferenceUtil().readBool(PreferenceKeys.removeMessageShown)) {
-      if (widget.removeAlarmSCKey != null) {
-        if (!isShowCaseUnderProcess) {
-          isShowCaseUnderProcess = true;
-          ShowCaseUtils.showCaseAvailable(context, [widget.removeAlarmSCKey])
-              .then((value) {
-            isShowCaseUnderProcess = false;
-            debugPrint("test 01");
+  // void showRemoveAlarmShowCase() {
+  //   if (!AppPreferenceUtil().readBool(PreferenceKeys.removeMessageShown)) {
+  //     if (widget.removeAlarmSCKey != null) {
+  //       if (!isShowCaseUnderProcess) {
+  //         isShowCaseUnderProcess = true;
+  //         ShowCaseUtils.showCaseAvailable(context, [widget.removeAlarmSCKey])
+  //             .then((value) {
+  //           isShowCaseUnderProcess = false;
+  //           debugPrint("test 01");
 
-            // return callback
-          });
-        }
-      }
-    }
-  }
+  //           // return callback
+  //         });
+  //       }
+  //     }
+  //   }
+  // }
 }

@@ -42,9 +42,12 @@ class AlarmEntity {
   // it starts from zero to alarms list size -1
   int sortOrder;
 
-  Color get gameColor => allGameColors[gameType];
+  Color get gameColor =>
+      (isReminder) ? AppColor.appBlueColor : allGameColors[gameType];
 
-  Color get shadeColor => allGameColors[gameType].withOpacity(0.15);
+  Color get shadeColor => (isReminder)
+      ? AppColor.appBlueColor.withOpacity(0.15)
+      : allGameColors[gameType].withOpacity(0.15);
 
   String get gameIcon =>
       isReminder ? AppIcons.reminder : allGameImages[gameType];

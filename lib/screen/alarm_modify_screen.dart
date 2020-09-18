@@ -36,7 +36,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
   Widget build(BuildContext context) {
     return Material(
       child: Container(
-        decoration: BoxDecoration(gradient: getLinerGradient()),
+        // decoration: BoxDecoration(gradient: getLinerGradient()),
         child: Consumer<AlarmProvider>(
           builder: (context, provider, child) {
             return Column(
@@ -127,20 +127,34 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
           context: context,
           initialTime: TimeOfDay(
               hour: TimeOfDay.now().hour, minute: TimeOfDay.now().minute + 1),
+          // builder: (BuildContext context, Widget child) {
+          //   return Theme(
+          //     data: ThemeData(
+          //       buttonTheme: ButtonThemeData(textTheme: ButtonTextTheme.accent),
+          //       primaryColor: Colors.white,
+          //       accentColor: AppColor.primaryColor,
+          //       splashColor: AppColor.primaryColor,
+          //       buttonColor: AppColor.primaryColor,
+          //     ),
+          //     child: MediaQuery(
+          //       data: MediaQuery.of(context)
+          //           .copyWith(alwaysUse24HourFormat: false),
+          //       child: child,
+          //     ),
+          //   );
+          // },
           builder: (BuildContext context, Widget child) {
             return Theme(
-              data: ThemeData(
-                buttonTheme: ButtonThemeData(textTheme: ButtonTextTheme.accent),
-                primaryColor: Colors.white,
-                accentColor: AppColor.primaryColor,
-                splashColor: AppColor.primaryColor,
-                buttonColor: AppColor.primaryColor,
+              data: ThemeData.light().copyWith(
+                // primaryColor: AppColor.primaryColor,
+                primaryColor: AppColor.appGreyColor,
+                colorScheme: ColorScheme.light(
+                  primary: AppColor.appGreyColor,
+                ),
+                buttonTheme:
+                    ButtonThemeData(textTheme: ButtonTextTheme.primary),
               ),
-              child: MediaQuery(
-                data: MediaQuery.of(context)
-                    .copyWith(alwaysUse24HourFormat: false),
-                child: child,
-              ),
+              child: child,
             );
           },
         ).then((value) {
@@ -410,7 +424,7 @@ class _AlarmModifyScreenState extends State<AlarmModifyScreen> {
       return;
     }
 
-    if ((_currentAlarm.soundName??'').isEmpty) {
+    if ((_currentAlarm.soundName ?? '').isEmpty) {
       showErrorDialogue("Selecciona un Juego", context);
       return;
     }

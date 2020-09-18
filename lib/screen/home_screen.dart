@@ -38,30 +38,33 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
   void onShowcaseEnd(bool result) {
     if (result != null && result) {}
   }
-@override
+
+  @override
   void initState() {
     super.initState();
     SystemChannels.lifecycle.setMessageHandler((msg) {
       debugPrint('_HomeScreenState SystemChannels> $msg');
-      if (msg == AppLifecycleState.resumed.toString()){
+      if (msg == AppLifecycleState.resumed.toString()) {
         FlutterStatusbarcolor.setStatusBarWhiteForeground(
             SettingProvider.activateColorfulTheme);
       }
       return Future.value("Ok");
     });
   }
+
   @override
   Widget build(BuildContext context) {
     if (!AppPreferenceUtil().readBool(PreferenceKeys.isFreshPreviously)) {
-      AppPreferenceUtil().writeString(PreferenceKeys.alarms,
+      AppPreferenceUtil().writeString(
+          PreferenceKeys.alarms,
           '[{"id": ${1},"title":"Levantarse","time":"08:00 AM","isReminder":false,"days":"[0,1,2,3,4]","isActive":false,"gameType":3,"gameName":"${AppStrings.gameTitles[3]}","sortOrder":0}'
-              ',{"id":${2},"title":"Siesta Rapida","time":"03:00 PM","isReminder":false,"days":"[0,1,2,3,4]","isActive":false,"gameType":2,"gameName":"${AppStrings.gameTitles[2]}","sortOrder":1}'
-              ',{"id":${3},"title":"Entrenar","time":"04:00 PM","isReminder":true,"days":"[0,2,4]","isActive":false,"gameType":1,"gameName":"${AppStrings.gameTitles[1]}","sortOrder":2}]');
+          ',{"id":${2},"title":"Siesta Rapida","time":"03:00 PM","isReminder":false,"days":"[0,1,2,3,4]","isActive":false,"gameType":2,"gameName":"${AppStrings.gameTitles[2]}","sortOrder":1}'
+          ',{"id":${3},"title":"Entrenar","time":"04:00 PM","isReminder":true,"days":"[0,2,4]","isActive":false,"gameType":1,"gameName":"${AppStrings.gameTitles[1]}","sortOrder":2}]');
       AppPreferenceUtil().writeBool(PreferenceKeys.isFreshPreviously, true);
       AppPreferenceUtil().writeInt(PreferenceKeys.unigueId, 3);
     }
 
-    return  Scaffold(
+    return Scaffold(
       backgroundColor: AppColor.appBackgroundColor,
       body: Container(
         decoration: _currentIndex == 2
@@ -94,10 +97,10 @@ class _HomeScreenState extends AppScreenState<HomeScreen> {
           onTap: (index) {
             FlutterStatusbarcolor.setStatusBarWhiteForeground(
                 index != 2 && SettingProvider.activateColorfulTheme);
-            if(index!=2){
+            if (index != 2) {
               SystemChannels.lifecycle.setMessageHandler((msg) {
                 debugPrint('_HomeScreenState SystemChannels> $msg');
-                if (msg == AppLifecycleState.resumed.toString()){
+                if (msg == AppLifecycleState.resumed.toString()) {
                   FlutterStatusbarcolor.setStatusBarWhiteForeground(
                       SettingProvider.activateColorfulTheme);
                 }
@@ -209,10 +212,10 @@ class SettingIconState extends AppScreenState<SettingIcon> {
                       borderRadius: BorderRadius.all(Radius.circular(10.0)),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.grey.withOpacity(0.9),
-                          spreadRadius: 1,
-                          blurRadius: 1,
-                          offset: Offset(2, 3), // changes position of shadow
+                          color: Colors.black.withOpacity(0.12),
+                          spreadRadius: 4,
+                          blurRadius: 10,
+                          offset: Offset(0, 0), // changes position of shadow
                         ),
                       ]),
                   child: Padding(
@@ -304,11 +307,11 @@ class StatsIconState extends AppScreenState<StatsIcon> {
                           borderRadius: BorderRadius.all(Radius.circular(14.0)),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.grey.withOpacity(0.9),
-                              spreadRadius: 1,
-                              blurRadius: 1,
+                              color: Colors.black.withOpacity(0.12),
+                              spreadRadius: 4,
+                              blurRadius: 10,
                               offset:
-                                  Offset(2, 3), // changes position of shadow
+                                  Offset(0, 0), // changes position of shadow
                             ),
                           ]),
                       child: Padding(
@@ -383,8 +386,13 @@ Widget getFadingEdgeParent(Widget child, BuildContext context) {
 LinearGradient getLinerGradient() {
   return LinearGradient(
       begin: Alignment.topCenter,
-      end: Alignment(0.0, -0.3055), //2 * (250/720) - 1
-      stops: [0.0, 1.0],
+      // end: Alignment(0.0, -0.3055), //2 * (250/720) - 1
+      end: Alignment(0.0, 1.6),
+      stops: [
+        0.0,
+        // 0.5,
+        0.4
+      ],
       colors: [
         SettingProvider.activateColorfulTheme
             ? AppColor.appBackgroundGradientStartColor

@@ -7,7 +7,8 @@ import 'package:behend/provider/setting_provider.dart';
 import 'package:behend/provider/stats_provider.dart';
 import 'package:behend/screen/alarm_appear_screen.dart';
 import 'package:behend/screen/home_screen.dart';
-import 'package:behend/switch_example.dart';
+import 'package:behend/screen/intro.dart';
+// import 'package:behend/switch_example.dart';
 import 'package:behend/utils/app_preference_util.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_analytics/observer.dart';
@@ -47,8 +48,8 @@ Future<void> main() async {
   // - https://www.dartlang.org/articles/libraries/zones
   runZonedGuarded<Future<Null>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-        statusBarIconBrightness: Brightness.dark));
+    SystemChrome.setSystemUIOverlayStyle(
+        SystemUiOverlayStyle(statusBarIconBrightness: Brightness.dark));
     await AndroidAlarmManager.initialize();
     SharedPreferences.getInstance().then((value) {
       AppPreferenceUtil(pref: value);
@@ -216,7 +217,7 @@ class _MyApp2State extends State<MyApp2> {
 class MyApp extends StatelessWidget {
   static final FirebaseAnalytics analytics = FirebaseAnalytics();
   static final FirebaseAnalyticsObserver observer =
-  FirebaseAnalyticsObserver(analytics: analytics);
+      FirebaseAnalyticsObserver(analytics: analytics);
   // This widget is the root of your application.
 
   @override
@@ -250,7 +251,8 @@ class MyApp extends StatelessWidget {
         ),
         //home: EasySortScreen(),
 //        home: SwitchExample(),
-        home: HomeScreen(),
+        // home: HomeScreen(), --
+        home: Intro(),
         navigatorObservers: <NavigatorObserver>[observer],
       ),
     );

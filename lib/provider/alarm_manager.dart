@@ -5,11 +5,11 @@ import 'package:flutter/services.dart';
 
 const CHANNEL_NAME = "com.crinoid.behend.intentargs";
 const PlatformChannel = const MethodChannel(CHANNEL_NAME);
+
 class AlarmManager extends ChangeNotifier {
   var currentArgs = {};
   BuildContext navContext;
   Map<String, dynamic> _ringtones;
-
 
   Map<String, dynamic> get ringtones => _ringtones;
 
@@ -36,7 +36,8 @@ class AlarmManager extends ChangeNotifier {
       if (call.method == "onNewIntent") {
         currentArgs = call.arguments;
         _handleIntent();
-        print("got new intent with ${call.arguments} show alarm now $showAlarm");
+        print(
+            "got new intent with ${call.arguments} show alarm now $showAlarm");
       }
       notifyListeners();
       return Future.value("ok");
@@ -54,8 +55,5 @@ class AlarmManager extends ChangeNotifier {
       _ringtones = Map<String, dynamic>.from(items);
       notifyListeners();
     }
-
   }
-
-
 }

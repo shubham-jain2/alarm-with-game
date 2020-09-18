@@ -33,7 +33,7 @@ class _SoundSelectorScreenState extends State<SoundSelectorScreen> {
         builder: (BuildContext context, AlarmManager value, Widget child) {
           value.getRingtones();
           return Container(
-            decoration: BoxDecoration(gradient: getLinerGradient()),
+            // decoration: BoxDecoration(gradient: getLinerGradient()),
             child: Column(children: [
               getAppBarWidget(
                   context,
@@ -49,8 +49,7 @@ class _SoundSelectorScreenState extends State<SoundSelectorScreen> {
                           color: AppColor.appGreyColor,
                         ),
                       ),
-                      Text("Sonido",
-                          style: AppFont.getCircular20Style()),
+                      Text("Sonido", style: AppFont.getCircular20Style()),
                       Container(
                         width: 20,
                       )
@@ -84,11 +83,10 @@ class _SoundSelectorScreenState extends State<SoundSelectorScreen> {
                                 leading: Image.asset(AppIcons.music),
                                 onTap: () {
                                   setState(() {
-                                    _selectedSoundValue = value
-                                        .ringtones.values
-                                        .toList()[index];
+                                    _selectedSoundValue =
+                                        value.ringtones.values.toList()[index];
                                     _selectedSoundName =
-                                    value.ringtones.keys.toList()[index];
+                                        value.ringtones.keys.toList()[index];
                                   });
                                   Navigator.of(context).pop([
                                     _selectedSoundValue,
@@ -96,11 +94,11 @@ class _SoundSelectorScreenState extends State<SoundSelectorScreen> {
                                   ]);
                                 },
                                 trailing: _selectedSoundName ==
-                                    value.ringtones.keys.toList()[index]
+                                        value.ringtones.keys.toList()[index]
                                     ? Icon(Icons.check)
                                     : Container(
-                                  width: 1,
-                                ),
+                                        width: 1,
+                                      ),
                               );
                             },
                             itemCount: value.ringtones == null

@@ -51,19 +51,20 @@ class _StatsScreenState extends State<StatsScreen> {
               backgroundColor: Colors.transparent,
               body: Column(
                 children: <Widget>[
-                  getAppBarWidget(
-                      context, Image.asset(AppImages.logo)),
+                  getAppBarWidget(context, Image.asset(AppImages.logo)),
                   Expanded(
-                    child: getFadingEdgeParent(ListView(
-                      padding: const EdgeInsets.only(top: 0.0),
-                      children: <Widget>[
-                        _getCrown(context, value),
-                        SizedBox(
-                          height: 10.0,
+                    child: getFadingEdgeParent(
+                        ListView(
+                          padding: const EdgeInsets.only(top: 0.0),
+                          children: <Widget>[
+                            _getCrown(context, value),
+                            SizedBox(
+                              height: 10.0,
+                            ),
+                            _getGraph(context, value)
+                          ],
                         ),
-                        _getGraph(context, value)
-                      ],
-                    ), context),
+                        context),
                   ),
                 ],
               ),
@@ -77,17 +78,27 @@ class _StatsScreenState extends State<StatsScreen> {
   Widget _getCrown(BuildContext context, StatsProvider provider) {
     return Container(
         decoration: BoxDecoration(
+          // boxShadow: [
+          //   BoxShadow(
+          //     color: AppColor.appDisable2Color.withOpacity(0.3),
+          //     blurRadius: 5.0,
+          //   ),
+          // ],
           boxShadow: [
             BoxShadow(
-              color: AppColor.appDisable2Color.withOpacity(0.3),
-              blurRadius: 5.0,
+              color: Colors.black.withOpacity(0.22),
+              spreadRadius: -6,
+              blurRadius: 16,
+              offset: Offset(0, 5),
             ),
           ],
         ),
         height: MediaQuery.of(context).size.height * 0.2,
-        padding: EdgeInsets.only(left: 20.0, right: 20.0),
+        // padding: EdgeInsets.only(left: 20.0, right: 20.0),
+        margin: EdgeInsets.only(left: 20.0, right: 20.0),
         child: Card(
-          elevation: 10.0,
+          // elevation: 10.0,
+          elevation: 0.0,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(15.0))),
           child: Padding(
@@ -136,11 +147,20 @@ class _StatsScreenState extends State<StatsScreen> {
     _height = min(_height, 450.0);
     return SingleChildScrollView(
       child: Container(
-        margin: EdgeInsets.only(bottom: 10.0),
-        padding: EdgeInsets.only(left: 20, right: 20.0, bottom: 10.0),
+        margin: EdgeInsets.only(left: 20, right: 20.0, bottom: 10.0),
+        padding: EdgeInsets.only(bottom: 10.0),
         height: _height,
+        decoration: BoxDecoration(boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.12),
+            spreadRadius: -6,
+            blurRadius: 16,
+            offset: Offset(0, 15),
+          ),
+        ]),
         child: Card(
-          elevation: 8.0,
+          // elevation: 8.0,
+          elevation: 0.0,
           clipBehavior: Clip.hardEdge,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(15.0))),

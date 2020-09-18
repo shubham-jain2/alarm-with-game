@@ -58,9 +58,9 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
       body: Consumer<AlarmProvider>(
         builder: (BuildContext context, AlarmProvider provider, Widget child) {
           return Container(
-            decoration: BoxDecoration(
-              gradient: getLinerGradient(),
-            ),
+            // decoration: BoxDecoration(
+            //   gradient: getLinerGradient(),
+            // ),
             child: Column(
               children: <Widget>[
                 getAppBarWidget(
@@ -121,7 +121,8 @@ class _GameSelectorScreenState extends State<GameSelectorScreen> {
 //                                );
                               setState(() {
                                 _selectedGameType = position;
-                                _selectedGameName = AppStrings.gameTitles[position];
+                                _selectedGameName =
+                                    AppStrings.gameTitles[position];
                               });
                               Navigator.of(context).pop([
                                 _selectedGameType.toString(),

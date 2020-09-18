@@ -18,8 +18,10 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   Widget build(BuildContext context) {
     return Material(
       child: Container(
-        decoration: BoxDecoration(
-            gradient: getLinerGradient(), color: Colors.black),
+        // decoration: BoxDecoration(
+        //   gradient: getLinerGradient(),
+        //   color: Colors.black,
+        // ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: Column(
@@ -51,8 +53,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Container(
                     margin: EdgeInsets.only(top: 10),
-                    padding:
-                    EdgeInsets.only(right: 10.0, left: 10, top: 10.0),
+                    padding: EdgeInsets.only(right: 10.0, left: 10, top: 10.0),
                     decoration: BoxDecoration(
                       color: AppColor.appBackgroundColor,
                       borderRadius: BorderRadius.all(
@@ -73,8 +74,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                                         "POLÍTICA DE PRIVACIDAD - A&L Software \n \n"),
                                     getTextSpanForNormal(
                                         "Fecha: 02/06/2020 \n \n"),
-                                    getTextSpanForBold(
-                                        "Introducción \n \n"),
+                                    getTextSpanForBold("Introducción \n \n"),
                                     getTextSpanForNormal(
                                         "El presente documento de Política de Privacidad establece los términos en que A&L Software usa y protege la información que es proporcionada por sus usuarios al momento de utilizar su aplicación"),
                                     getTextSpanForBold(" Behend. "),
