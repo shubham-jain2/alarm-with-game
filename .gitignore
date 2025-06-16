@@ -46,3 +46,6 @@ android_alarm_manager-0.4.5_11/android/.gradle/
 android_alarm_manager-0.4.5_11/android/build/
 flutter_export_environment.sh
 Generated.xcconfig
+
+# FVM Version Cache
+.fvm/
